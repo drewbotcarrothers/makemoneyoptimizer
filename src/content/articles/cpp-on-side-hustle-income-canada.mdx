@@ -2,6 +2,8 @@
 title: "CPP on Side Hustle Income in Canada (2026): What You Pay and How to Plan"
 description: "How CPP works on side hustle income in Canada for 2026: the 11.9% self-employed rate, the $3,500 exemption, CPP2, how a T4 job changes it, and worked examples."
 pubDate: 2026-11-03
+updatedDate: 2026-12-01
+updateNote: "Added the CRA's published 2027 CPP figures: 11.5% self-employed rate, $76,700 and $87,400 ceilings (checked December 1, 2026)"
 category: taxes-money
 tags: [taxes, cra, self-employment, side-hustle-money]
 featured: false
@@ -12,6 +14,9 @@ sources:
     publisher: "Canada Revenue Agency"
   - title: "Second additional CPP (CPP2) contribution rates and maximums"
     url: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html"
+    publisher: "Canada Revenue Agency"
+  - title: "T4127 Payroll Deductions Formulas, 124th Edition, effective January 1, 2027"
+    url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-27e.pdf"
     publisher: "Canada Revenue Agency"
   - title: "Line 22200 - Deduction for CPP or QPP contributions on self-employment income and other earnings"
     url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22200-deduction-cpp-qpp-contributions-on-self-employment-other-earnings.html"
@@ -48,6 +53,7 @@ import NextReads from '../../components/NextReads.astro';
 - **If you have a job too:** your T4 earnings use up the $3,500 exemption and count toward the ceilings first, so side income above $85,000 of combined earnings adds no CPP.
 - **Rule of thumb:** below the ceiling, each extra $1,000 of net side profit costs $119 in CPP before income tax.
 - **Partly given back:** half of base CPP is a non-refundable credit (line 31000); the rest is deducted from income (line 22200).
+- **2027 is cheaper per dollar:** the CRA lists an 11.5% self-employed rate for 2027, with ceilings of $76,700 and $87,400 (checked December 1, 2026).
 
 </QuickAnswer>
 
@@ -96,6 +102,32 @@ CPP (self-employed only, 2026) =
 | $85,000 or more | $8,460.90 | $832.00 | $9,292.90 |
 
 Every row is the formula above applied to the CRA's 2026 figures.
+
+## What changes for CPP on side hustle income in 2027?
+
+For 2027 the self-employed CPP rate falls from 11.9% to 11.5%, and both ceilings rise: the first to $76,700 and the second to $87,400 ([CRA](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html); [CRA CPP2](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html)). The CRA's January 2027 payroll formulas guide says the base CPP rate drops from 9.90% to 9.50% (4.75% each for employee and employer) from January 1, 2027, while the first additional and CPP2 rates do not change ([T4127, 124th edition](https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-27e.pdf)). Figures checked December 1, 2026.
+
+| CPP figure | 2026 | 2027 |
+| --- | --- | --- |
+| Basic exemption | $3,500 | $3,500 |
+| First ceiling (YMPE) | $74,600 | $76,700 |
+| Self-employed rate (both halves) | 11.9% | 11.5% |
+| Maximum self-employed CPP | $8,460.90 | $8,418.00 |
+| Second ceiling (YAMPE) | $85,000 | $87,400 |
+| Self-employed CPP2 rate | 8% | 8% |
+| Maximum self-employed CPP2 | $832.00 | $856.00 |
+
+Which year applies is set by when you earn the money. Profit you earn in 2026 goes on the return you file in spring 2027 and uses the 2026 column. The 2027 column is for setting aside cash from January 1, 2027.
+
+| Net self-employment profit (no job) | CPP 2026 (11.9%) | CPP 2027 (11.5%) | Difference |
+| --- | --- | --- | --- |
+| $5,000 | $178.50 | $172.50 | −$6.00 |
+| $10,000 | $773.50 | $747.50 | −$26.00 |
+| $20,000 | $1,963.50 | $1,897.50 | −$66.00 |
+| $30,000 | $3,153.50 | $3,047.50 | −$106.00 |
+| $50,000 | $5,533.50 | $5,347.50 | −$186.00 |
+
+Each 2027 row is 11.5% × (profit − $3,500), before CPP2. Below the 2027 ceiling, each extra $1,000 of net side profit costs $115 in CPP instead of $119. At the top, the higher ceilings mostly cancel the lower rate: the 2027 combined self-employed maximum is $8,418.00 + $856.00 = $9,274.00, against $9,292.90 for 2026. Quebec's QPP is separate; the same T4127 guide lists the 2027 QPP employee and employer rate at 6.30% each.
 
 ## How does a T4 job change CPP on your side hustle?
 
@@ -165,7 +197,7 @@ Use last year's T2125 or your year-to-date bookkeeping. A [simple record-keeping
 
 ### Step 2: Check your job's T4 earnings
 
-If your salary is above $85,000, your side CPP is $0. Between $74,600 and $85,000, use 8%. Below $74,600 (and above $3,500), use 11.9%.
+If your salary is above $85,000, your side CPP is $0. Between $74,600 and $85,000, use 8%. Below $74,600 (and above $3,500), use 11.9%. For income earned in 2027, the lines move to $87,400 and $76,700 and the lower rate is 11.5%.
 
 ### Step 3: Set your CPP percentage
 
@@ -176,6 +208,12 @@ My CPP set-aside rule (2026)
 - If $74,600 ≤ salary < $85,000 → 8% of each side payment
 - If salary < $74,600 → 11.9% of each side payment
 - No job? 11.9% of profit above $3,500
+
+My CPP set-aside rule (2027)
+- If salary ≥ $87,400 → CPP set-aside: 0%
+- If $76,700 ≤ salary < $87,400 → 8% of each side payment
+- If salary < $76,700 → 11.5% of each side payment
+- No job? 11.5% of profit above $3,500
 ```
 
 ### Step 4: Move it with every deposit
@@ -196,7 +234,7 @@ CPP owing counts toward the net tax owing that can trigger CRA quarterly instalm
 
 ## What should you keep in mind about these CPP numbers?
 
-All rates and ceilings are the CRA's 2026 figures, checked November 3, 2026; they change every January. The salary examples simplify Schedule 8, which also handles part-year situations (turning 18 or 70, CPP disability, death) and people aged 60 to 70 who are receiving CPP and may elect to stop contributing. Income-tax set-asides are placeholders. This is not tax, legal, or insurance advice.
+The 2026 rates and ceilings were checked November 3, 2026, and the 2027 figures on December 1, 2026; they change every January. The salary examples simplify Schedule 8, which also handles part-year situations (turning 18 or 70, CPP disability, death) and people aged 60 to 70 who are receiving CPP and may elect to stop contributing. Income-tax set-asides are placeholders. This is not tax, legal, or insurance advice.
 
 ## Which guides sit next to CPP on side hustle income?
 
@@ -219,6 +257,10 @@ All rates and ceilings are the CRA's 2026 figures, checked November 3, 2026; the
     {
       question: "Can I deduct CPP contributions on self-employment income?",
       answer: "Partly. Half of the base contribution is a non-refundable credit on line 31000, and the other half plus all enhanced and CPP2 contributions are deducted on line 22200.",
+    },
+    {
+      question: "What is the CPP rate for self-employed people in 2027?",
+      answer: "The CRA lists 11.5% for 2027, down from 11.9%, on net self-employment earnings between $3,500 and $76,700, plus 8% CPP2 between $76,700 and $87,400. The maximums are $8,418.00 and $856.00. Income earned in 2026 still uses the 2026 figures.",
     },
     {
       question: "How much CPP do I owe on $10,000 of side hustle profit?",
