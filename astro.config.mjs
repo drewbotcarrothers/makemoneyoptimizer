@@ -31,6 +31,7 @@ function lastmodFor(url) {
   const category = path.match(/^\/side-hustles\/category\/([^/]+)\/$/)?.[1];
   if (category) return newest((a) => a.category === category);
   if (path === '/' || path === '/side-hustles/') return newest(() => true);
+  if (path === '/tools/side-hustle-income-calculator/') return '2026-12-02';
   return undefined;
 }
 

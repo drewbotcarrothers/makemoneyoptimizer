@@ -44,6 +44,7 @@ export const NAV = [
   { href: '/side-hustles/', label: 'Side Hustles' },
   { href: '/side-hustles/categories/', label: 'Categories' },
   { href: '/guides/', label: 'Guides' },
+  { href: '/tools/side-hustle-income-calculator/', label: 'Calculator' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ] as const;
