@@ -257,6 +257,15 @@ li + li {
   gap: var(--space-1);
 }
 
+/* ?embed=1 hides the site chrome so a page can sit in an iframe. The class is set
+   by the inline script in BaseLayout before the body is painted. */
+html.is-embed .site-header,
+html.is-embed .site-footer,
+html.is-embed .skip-link,
+html.is-embed .no-embed {
+  display: none !important;
+}
+
 .nav a {
   text-decoration: none;
   color: var(--color-ink-muted);
@@ -308,6 +317,14 @@ li + li {
 @media (min-width: 768px) {
   .nav { display: flex; }
   .nav-toggle { display: none; }
+}
+
+/* The header is a single row. Hide the calculator link until there is room;
+   it stays in the footer and in the mobile menu. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .nav a[href="/tools/side-hustle-income-calculator/"] {
+    display: none;
+  }
 }
 
 .nav-mobile {

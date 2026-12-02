@@ -54,6 +54,11 @@ const jsonLd = props.jsonLd
 <!doctype html>
 <html lang="en-CA">
   <head>
+    <script is:inline>
+      if (new URLSearchParams(location.search).get('embed') === '1') {
+        document.documentElement.classList.add('is-embed');
+      }
+    </script>
     <BaseHead {...props} jsonLd={jsonLd} />
   </head>
   <body>

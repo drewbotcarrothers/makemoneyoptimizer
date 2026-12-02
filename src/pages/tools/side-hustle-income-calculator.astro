@@ -1,0 +1,500 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+import { AS_OF, GST_SMALL_SUPPLIER_THRESHOLD, PROVINCES, SOURCES } from '../../lib/side-hustle-tax-2026.mjs';
+
+const title = 'Side Hustle Income Calculator (Canada)';
+const description =
+  'Estimate 2026 side-hustle take-home in Canada from your rate, hours, expenses, province, and other employment income. An estimate, not tax advice.';
+const path = '/tools/side-hustle-income-calculator/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+  { name: 'Side hustle income calculator', href: path },
+];
+const embedSnippet = `<iframe title="Side Hustle Income Calculator (Canada)" src="${url}?embed=1" style="width:100%;max-width:720px;height:1180px;border:1px solid #e2e8f0;border-radius:12px;"></iframe>
+<p>Calculator by <a href="${url}">Make Money Optimizer</a>.</p>`;
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: title,
+  description,
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  inLanguage: 'en-CA',
+  provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+const checked = new Date(`${AS_OF}T00:00:00`).toLocaleDateString('en-CA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description} jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}>
+  <header class="page-hero">
+    <div class="container-narrow">
+      <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="eyebrow">Free tool</p>
+      <h1>Side Hustle Income Calculator (Canada)</h1>
+      <p class="lead">
+        Estimate gross side income, expenses, 2026 federal and provincial tax, CPP or QPP, and what to set aside.
+        This is an estimate, not tax advice.
+      </p>
+      <p class="byline no-embed">
+        By <a href="/about/andrew/">Andrew</a>
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-layout">
+        <form id="hustle-calc" class="calc-form" autocomplete="off">
+          <fieldset>
+            <legend>How you charge</legend>
+            <div class="mode-switch">
+              <label><input type="radio" name="mode" value="hourly" checked /> Hourly rate</label>
+              <label><input type="radio" name="mode" value="job" /> Price per job</label>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <label>
+              <span data-rate-label>Hourly rate (CAD)</span>
+              <input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="25" required />
+            </label>
+            <label>
+              <span data-units-label>Hours per week</span>
+              <input name="unitsPerWeek" type="number" inputmode="decimal" min="0" step="0.1" value="8" required />
+            </label>
+            <label>
+              <span>Weeks per year</span>
+              <input name="weeksPerYear" type="number" inputmode="decimal" min="0" max="52" step="1" value="50" required />
+            </label>
+            <label data-hours-per-job hidden>
+              <span>Hours per job <span class="form-hint">(optional, for hourly take-home)</span></span>
+              <input name="hoursPerJob" type="number" inputmode="decimal" min="0" step="0.1" value="" />
+            </label>
+            <label>
+              <span>Monthly supplies and other costs</span>
+              <input name="monthlyCosts" type="number" inputmode="decimal" min="0" step="0.01" value="0" />
+              <span class="form-hint">Not mileage, and not the platform fee below. Entered as a monthly average.</span>
+            </label>
+            <label>
+              <span>Platform or app fee (%)</span>
+              <input name="platformFeePercent" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" />
+              <span class="form-hint">Percent of gross revenue.</span>
+            </label>
+            <label>
+              <span>Business kilometres in the year</span>
+              <input name="businessKm" type="number" inputmode="decimal" min="0" step="1" value="0" />
+              <span class="form-hint">Costed at the 2026 CRA automobile allowance. Provinces: 73¢/km for the first 5,000 km, then 67¢. Territories: 77¢, then 71¢.</span>
+            </label>
+            <label>
+              <span>Province or territory on December 31</span>
+              <select name="provinceId">
+                {PROVINCES.map((p) => (
+                  <option value={p.id} selected={p.id === 'ON'}>{p.name}</option>
+                ))}
+              </select>
+            </label>
+            <label class="field-wide">
+              <span>Other employment income (CAD)</span>
+              <input name="otherEmployment" type="number" inputmode="decimal" min="0" step="1" value="50000" />
+              <span class="form-hint">Wages already on a T4. Treated as taxable income, and as pensionable earnings that use CPP or QPP room first.</span>
+            </label>
+          </div>
+          <p class="form-hint calc-example">
+            The fields start as an example: $25 an hour, 8 hours a week, 50 weeks, Ontario, and $50,000 of other employment. Nothing you type is sent anywhere. The math runs in your browser.
+          </p>
+        </form>
+
+        <div id="calc-results" class="calc-results" aria-live="polite">
+          <p class="result-kicker">Set aside for tax and <span data-out="planName">CPP</span></p>
+          <p class="result-figure" data-out="setAside">—</p>
+          <p class="result-sub" data-out="setAsidePct"></p>
+
+          <dl class="result-lines">
+            <div><dt>Gross side income</dt><dd data-out="gross">—</dd></div>
+            <div><dt>Platform or app fees</dt><dd data-out="platformFees">—</dd></div>
+            <div><dt>Supplies and other costs</dt><dd data-out="supplies">—</dd></div>
+            <div><dt>Mileage at the CRA allowance</dt><dd data-out="mileage">—</dd></div>
+            <div><dt>Net profit</dt><dd data-out="net">—</dd></div>
+            <div><dt>Federal income tax on the profit</dt><dd data-out="federalTax">—</dd></div>
+            <div><dt data-out="provincialLabel">Provincial income tax on the profit</dt><dd data-out="provincialTax">—</dd></div>
+            <div><dt>Combined income tax</dt><dd data-out="incomeTax">—</dd></div>
+            <div><dt data-out="pensionBaseLabel">CPP, both shares, up to the YMPE</dt><dd data-out="pensionBase">—</dd></div>
+            <div><dt data-out="pensionSecondLabel">CPP2, both shares, YMPE to YAMPE</dt><dd data-out="pensionSecond">—</dd></div>
+            <div><dt data-out="pensionEmployeeLabel">Employee share</dt><dd data-out="pensionEmployee">—</dd></div>
+            <div><dt data-out="pensionEmployerLabel">Employer share</dt><dd data-out="pensionEmployer">—</dd></div>
+            <div><dt>Take-home after tax and pension</dt><dd data-out="takeHome">—</dd></div>
+            <div><dt>Effective hourly take-home</dt><dd data-out="perHour">—</dd></div>
+          </dl>
+
+          <p class="gst-flag" data-out="gst" hidden></p>
+          <p class="loss-flag" data-out="loss" hidden></p>
+          <p class="result-note" data-out="placeNote"></p>
+          <p class="result-note">This is an estimate, not tax advice.</p>
+        </div>
+      </div>
+      <noscript>
+        <p class="callout">This calculator runs in your browser. Turn on JavaScript to see the estimate. No information is sent to a server either way.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container-narrow prose">
+      <h2>What are the assumptions and sources?</h2>
+      <p>
+        Figures were read from the pages below on {checked}. The income-tax line is federal tax plus provincial or territorial tax on the side profit, stacked on top of the other employment income you enter. The basic personal amount is the only credit applied. Ontario also includes the 2026 surtax, the basic tax reduction, and the Ontario health premium, because the CRA payroll guide publishes those formulas. Quebec federal tax is reduced by the 16.5% abatement, and the pension line is the QPP instead of the CPP.
+      </p>
+      <p>
+        CPP and QPP are both shares (employee and employer) on self-employment net income. Employment income uses the $3,500 basic exemption and the room under the {''}
+        <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html">2026 YMPE of $74,600</a>
+        {' '}first, then the second additional contribution up to the {''}
+        <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html">YAMPE of $85,000</a>.
+        The deduction and credit for those contributions are not subtracted from the income-tax line, so the set-aside is a cushion rather than a bill.
+      </p>
+      <p>
+        Mileage uses the CRA’s 2026 automobile allowance as a cost estimate. A self-employed vehicle claim on Form T2125 is actual expenses times the business-use percentage, with a kilometre log, not this allowance. The GST/HST flag turns on when the gross revenue in the form is over ${GST_SMALL_SUPPLIER_THRESHOLD.toLocaleString('en-CA')}. The CRA test is taxable supplies over four consecutive calendar quarters, or in a single calendar quarter. Taxi and ride-share drivers register from the first fare. Associates’ revenue counts. This is an estimate, not tax advice.
+      </p>
+      <ul>
+        {SOURCES.map((source) => (
+          <li>
+            <a href={source.url}>{source.title}</a> ({source.publisher}). {source.usedFor}.
+          </li>
+        ))}
+      </ul>
+      <p>
+        Provincial and territorial basic personal amounts, other than Quebec and Newfoundland and Labrador, come from the CRA’s 2026 TD1 forms and T4032 payroll tables: Alberta $22,769, British Columbia $13,216, Manitoba $15,780 (the full amount; TD1MB reduces it above $200,000 of net income), New Brunswick $13,664, Northwest Territories $18,198, Nova Scotia $11,932, Nunavut $19,659, Ontario $12,989, Prince Edward Island $15,000, Saskatchewan $20,381, and Yukon the same $16,452 to $14,829 range as the federal amount. Newfoundland and Labrador’s Department of Finance lists $13,094 for 2026. The CRA’s January 2026 payroll guide for that province still prints $11,188. Budget 2026 also announced a $15,000 amount; the finance rate table is the figure used here.
+      </p>
+
+      <p class="embed-credit">
+        Calculator by <a href={path}>Make Money Optimizer</a>.
+      </p>
+      <div class="no-embed">
+          <h2>Which guides explain the rules behind this calculator?</h2>
+          <p>
+            How much to set aside is in <a href="/side-hustles/how-much-tax-set-aside-side-hustle-canada/">how much tax to set aside from side hustle income</a>.
+            Reporting the profit is in <a href="/side-hustles/report-side-hustle-income-cra-canada/">how to report side hustle income to the CRA</a>.
+            Quarterly payments are in <a href="/side-hustles/cra-tax-instalments-side-hustle-canada/">CRA tax instalments for side hustlers</a>.
+            A printable list of the same rules is the <a href="/free-side-hustle-tax-checklist/">free side hustle tax checklist</a>.
+          </p>
+          <p>This is not tax, legal, or insurance advice.</p>
+
+          <h2>How can another site embed this calculator?</h2>
+          <p>
+            The calculator can be embedded with the snippet below. Keep the Make Money Optimizer credit link. The frame loads this page with <code>?embed=1</code>, which hides the site header and footer and still shows the credit.
+          </p>
+          <label class="embed-label" for="embed-snippet">Embed code</label>
+          <textarea id="embed-snippet" class="embed-snippet" readonly rows="6">{embedSnippet}</textarea>
+          <p>
+            <button class="btn btn-secondary" type="button" id="embed-copy">Copy embed code</button>
+          </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calculate } from '../../lib/side-hustle-tax-2026.mjs';
+
+  const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
+  const pct = new Intl.NumberFormat('en-CA', {
+    style: 'percent',
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+
+  const form = document.querySelector<HTMLFormElement>('#hustle-calc');
+  if (form) {
+    const out = (name: string) => document.querySelector<HTMLElement>(`[data-out="${name}"]`);
+    const text = (name: string, value: string) => {
+      const node = out(name);
+      if (node) node.textContent = value;
+    };
+    const moneyText = (name: string, value: number) => text(name, cad.format(value));
+
+    const rateLabel = document.querySelector('[data-rate-label]');
+    const unitsLabel = document.querySelector('[data-units-label]');
+    const hoursPerJob = document.querySelector<HTMLElement>('[data-hours-per-job]');
+
+    function render() {
+      const data = new FormData(form);
+      const mode = data.get('mode') === 'job' ? 'job' : 'hourly';
+      if (rateLabel) rateLabel.textContent = mode === 'job' ? 'Price per job (CAD)' : 'Hourly rate (CAD)';
+      if (unitsLabel) unitsLabel.textContent = mode === 'job' ? 'Jobs per week' : 'Hours per week';
+      if (hoursPerJob) hoursPerJob.hidden = mode !== 'job';
+
+      const result = calculate({
+        mode,
+        rate: String(data.get('rate') ?? ''),
+        unitsPerWeek: String(data.get('unitsPerWeek') ?? ''),
+        weeksPerYear: String(data.get('weeksPerYear') ?? ''),
+        hoursPerJob: String(data.get('hoursPerJob') ?? ''),
+        monthlyCosts: String(data.get('monthlyCosts') ?? ''),
+        platformFeePercent: String(data.get('platformFeePercent') ?? ''),
+        businessKm: String(data.get('businessKm') ?? ''),
+        provinceId: String(data.get('provinceId') ?? 'ON'),
+        otherEmployment: String(data.get('otherEmployment') ?? ''),
+      });
+
+      const plan = result.pensionPlan;
+      text('planName', plan);
+      moneyText('setAside', result.setAside);
+      const netPct = result.profit > 0 ? pct.format(result.setAsidePercentOfNet) : '0%';
+      const grossPct = result.gross > 0 ? pct.format(result.setAsidePercentOfGross) : '0%';
+      text(
+        'setAsidePct',
+        result.profit > 0
+          ? `${netPct} of net profit (${grossPct} of gross). Income tax is ${pct.format(result.incomeTaxPercentOfProfit)} of net profit.`
+          : 'No profit to set a percentage against.',
+      );
+      moneyText('gross', result.gross);
+      moneyText('platformFees', result.platformFees);
+      moneyText('supplies', result.supplies);
+      moneyText('mileage', result.mileage);
+      moneyText('net', result.net);
+      moneyText('federalTax', result.federalTax);
+      text('provincialLabel', `${result.provinceName} income tax on the profit`);
+      moneyText('provincialTax', result.provincialTax);
+      moneyText('incomeTax', result.incomeTax);
+      text('pensionBaseLabel', `${plan}, both shares, up to the YMPE`);
+      moneyText('pensionBase', result.pensionBase);
+      text('pensionSecondLabel', `${plan === 'QPP' ? 'Second additional QPP' : 'CPP2'}, both shares, YMPE to YAMPE`);
+      moneyText('pensionSecond', result.pensionSecond);
+      text('pensionEmployeeLabel', `${plan} employee share`);
+      moneyText('pensionEmployee', result.pensionEmployee);
+      text('pensionEmployerLabel', `${plan} employer share`);
+      moneyText('pensionEmployer', result.pensionEmployer);
+      moneyText('takeHome', result.takeHome);
+      if (result.takeHomePerHour != null) {
+        text('perHour', `${cad.format(result.takeHomePerHour)} over ${formatHours(result.hours)}`);
+      } else if (result.takeHomePerJob != null) {
+        text('perHour', `${cad.format(result.takeHomePerJob)} per job (add hours per job for an hourly figure)`);
+      } else {
+        text('perHour', 'Add hours to see an hourly figure');
+      }
+
+      const gst = out('gst');
+      if (gst) {
+        gst.hidden = !result.gstThresholdExceeded;
+        gst.textContent = result.gstThresholdExceeded
+          ? 'Gross revenue in this estimate is over the CRA $30,000 small-supplier threshold. That test looks at taxable supplies in four consecutive calendar quarters, or in a single quarter. Ride-share and taxi drivers register from the first fare.'
+          : '';
+      }
+      const loss = out('loss');
+      if (loss) {
+        loss.hidden = !result.loss;
+        loss.textContent = result.loss
+          ? 'Expenses are higher than gross income, so this estimate shows no tax and no CPP or QPP. It does not calculate a refund.'
+          : '';
+      }
+
+      const notes = [];
+      if (result.provinceId === 'QC') {
+        notes.push('Quebec federal tax includes the 16.5% abatement. The pension line is QPP, not CPP. QPIP is not included.');
+      }
+      if (result.provinceId === 'ON') {
+        notes.push('Ontario tax includes the 2026 surtax, the basic tax reduction, and the health premium.');
+      }
+      if (result.territory) {
+        notes.push('Mileage uses the higher 2026 territorial automobile allowance.');
+      }
+      text('placeNote', notes.join(' '));
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    render();
+  }
+
+  function formatHours(hours: number) {
+    const rounded = Math.round(hours * 10) / 10;
+    const label = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    return `${label} hour${rounded === 1 ? '' : 's'}`;
+  }
+
+  const copyButton = document.querySelector<HTMLButtonElement>('#embed-copy');
+  const snippet = document.querySelector<HTMLTextAreaElement>('#embed-snippet');
+  copyButton?.addEventListener('click', async () => {
+    if (!snippet) return;
+    snippet.select();
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      copyButton.textContent = 'Copied';
+    } catch {
+      copyButton.textContent = 'Select the code and copy it';
+    }
+  });
+</script>
+
+<style>
+  .calc-embed-hero {
+    padding-bottom: var(--space-4);
+  }
+  .byline {
+    margin: var(--space-3) 0 0;
+  }
+  .calc-layout {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 960px) {
+    .calc-layout {
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      align-items: start;
+    }
+    .calc-results {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-4));
+    }
+  }
+  :global(html.is-embed) .calc-results {
+    top: var(--space-4);
+  }
+  .calc-form fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+  }
+  .calc-form legend {
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+  .mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .mode-switch label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.55rem 0.8rem;
+    font-weight: 600;
+    background: var(--color-surface);
+  }
+  .mode-switch label:has(input:checked) {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-50);
+    color: var(--color-primary-800);
+  }
+  .field-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .field-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .calc-form label {
+    display: grid;
+    gap: var(--space-2);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .calc-form [hidden] {
+    display: none !important;
+  }
+  .calc-form input,
+  .calc-form select,
+  .embed-snippet {
+    font: inherit;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .calc-example {
+    margin-top: var(--space-4);
+  }
+  .calc-results {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+  }
+  .result-kicker {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-primary-800);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .result-figure {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    line-height: 1.1;
+    color: var(--color-ink);
+  }
+  .result-sub,
+  .result-note {
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+  }
+  .result-lines {
+    margin: var(--space-4) 0;
+  }
+  .result-lines div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+  .result-lines dt {
+    color: var(--color-ink-muted);
+  }
+  .result-lines dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .gst-flag,
+  .loss-flag {
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+  }
+  .gst-flag {
+    background: var(--color-warning-bg);
+    border: 1px solid var(--color-warning-border);
+    color: var(--color-warning-text);
+  }
+  .loss-flag {
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+  }
+  .embed-snippet {
+    width: 100%;
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .embed-label {
+    font-weight: 700;
+  }
+  .embed-credit {
+    font-size: var(--text-sm);
+  }
+</style>
