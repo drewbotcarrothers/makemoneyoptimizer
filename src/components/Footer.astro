@@ -14,6 +14,13 @@ const year = new Date().getFullYear();
       <p class="muted" style="color:#94a3b8;font-size:0.875rem;">
         {SITE.tagline} · {SITE.domain}
       </p>
+      <div class="footer-preferred">
+        <p class="footer-preferred-label">Add Make Money Optimizer as a favourite source on Google</p>
+        <div class="footer-preferred-btn" google-add-preferred-source-btn data-theme="dark"></div>
+        <noscript>
+          <a href={`https://www.google.com/preferences/favorites?q=${SITE.domain}`}>Add to favorites</a>
+        </noscript>
+      </div>
     </div>
     <div>
       <h2>Explore</h2>
