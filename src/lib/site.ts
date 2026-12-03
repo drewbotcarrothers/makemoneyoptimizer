@@ -11,6 +11,9 @@ export const SITE = {
   twitter: '@makemoneyopt',
 } as const;
 
+/** When false, AdSlot renders nothing (no placeholder boxes or reserved space). Flip to true to restore placements. */
+export const ADS_ENABLED = false;
+
 export const AUTHOR = {
   name: 'Andrew',
   path: '/about/andrew/',

@@ -50,7 +50,7 @@ All marked `sample: true` in frontmatter:
 
 ### Ads
 
-- Placeholder components: `AdSlot` (`data-ad-slot`) on home, hubs, and articles.
+- Placeholder components: `AdSlot` (`data-ad-slot`) on home, hubs, and articles. They are gated by `ADS_ENABLED` in `src/lib/site.ts` (currently `false`, so the component renders nothing). Set it to `true` to restore the reserved placements.
 - Prefer fewer, well-placed units (below hero, in-article) to protect Core Web Vitals and trust.
 - Update Privacy Policy before enabling ad cookies/networks.
 
@@ -109,10 +109,13 @@ Full pre-publish checklist: [docs/WRITING-A-POST.md](docs/WRITING-A-POST.md#9-pr
 
 ## Ad slot inventory (placeholders)
 
+Hidden while `ADS_ENABLED` is `false` in `src/lib/site.ts`. The `<AdSlot>` calls remain in the layouts so they can be turned back on without putting the components back.
+
 | Location | Component usage |
 |----------|-----------------|
 | Home below hero | `AdSlot` |
 | Side hustles hub | `AdSlot` |
+| Side hustles category hub | `AdSlot` |
 | Guides hub | `AdSlot` |
 | Article top / mid | `AdSlot` in `ArticleLayout` |
 
