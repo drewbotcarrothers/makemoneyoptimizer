@@ -50,6 +50,8 @@ const canonical = canonicalURL.endsWith('/') ? canonicalURL : `${canonicalURL}/`
 
   gtag('config', 'G-N123T7TZST');
 </script>
+<!-- Favorites button. Official tag is async, not defer: https://developers.google.com/search/docs/appearance/favorites -->
+<script is:inline async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <meta name="generator" content={Astro.generator} />
 <link rel="canonical" href={canonical} />
 {noindex ? (

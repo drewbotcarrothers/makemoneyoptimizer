@@ -837,6 +837,27 @@ a.card:hover {
   margin-bottom: var(--space-3);
 }
 
+/* Reserve the Google favorites button (40px tall, 140px min) so it does not shift the footer. */
+.footer-preferred-label {
+  margin: 0 0 var(--space-2);
+  max-width: 28rem;
+  color: #e2e8f0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.footer-preferred-btn {
+  display: inline-block;
+  min-width: 140px;
+  min-height: 40px;
+  vertical-align: middle;
+}
+
+.footer-preferred noscript a {
+  color: #e2e8f0;
+  text-decoration: underline;
+}
+
 .footer-links {
   list-style: none;
   padding: 0;
