@@ -80,7 +80,7 @@ Do not wait for “perfect traffic” before affiliates and an email list — th
 
 ### Philosophy
 - Fewer units, better UX → better retention and better chance at premium networks later.
-- Site already has `AdSlot` placeholders — wire one network at a time; don’t stack competitors.
+- Site already has `AdSlot` placeholders, currently hidden by `ADS_ENABLED` (`false` in `src/lib/site.ts`). Set that flag to `true` to show placements again, then wire one network at a time; don’t stack competitors.
 
 ### Ladder
 
@@ -192,7 +192,7 @@ Already present: `AdSlot`, disclosure page, newsletter stub, SEO/retention patte
 1. `/resources` (or `/shop`) landing for free + paid products  
 2. Frontmatter + components for “Recommended tool” cards with disclosure  
 3. Wire newsletter form to provider API or embed  
-4. Replace `AdSlot` with real ad scripts behind an env flag  
+4. Set `ADS_ENABLED` to `true` in `src/lib/site.ts`, then replace `AdSlot` placeholders with real ad scripts  
 5. Optional: `posts.json` / RSS used for cross-posting and partner kits  
 
 ---
