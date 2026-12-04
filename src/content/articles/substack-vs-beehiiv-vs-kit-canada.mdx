@@ -21,6 +21,7 @@ youtubeChapters:
   - { start: 193, title: "Which one to pick" }
   - { start: 229, title: "Canadian rules" }
   - { start: 254, title: "Recap & links" }
+videoExcerpt: "Start with the free plans. Substack is free at any list size. It never charges a monthly fee, but it takes ten percent of every paid subscription. beehiiv's free plan covers up to twenty five hundred subscribers. But it does not include paid subscriptions. To charge readers, you need the Lite plan. Kit's free plan covers up to ten thousand subscribers, and it can sell paid subscriptions. That is the surprise here. The cheapest way to charge readers is a free plan. Now the fee on each payment. Substack takes ten percent, plus Stripe's processing, plus point seven percent for Stripe Billing on recurring payments. beehiiv takes zero percent. But Stripe still charges two point nine percent plus thirty cents on a Canadian card."
 sources:
   - title: "How much does Substack cost?"
     url: "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost"
@@ -67,6 +68,7 @@ import AffiliateLink from '../../components/AffiliateLink.astro';
 import Faq from '../../components/Faq.astro';
 import QuickAnswer from '../../components/QuickAnswer.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
+import NextReads from '../../components/NextReads.astro';
 
 <QuickAnswer>
 
@@ -249,3 +251,5 @@ If you want to write emails for businesses rather than your own list, [email mar
     },
   ]}
 />
+
+<NextReads same={["newsletter-pricing-canada", "newsletter-startup-costs-canada"]} tax="usd-platform-income-tax-canada" />
