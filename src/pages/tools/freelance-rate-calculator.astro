@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+import { AS_OF, PROVINCES, SOURCES } from '../../lib/side-hustle-tax-2026.mjs';
+
+const title = 'Canadian Freelance Hourly Rate Calculator';
+const description =
+  'Calculate the minimum CAD hourly rate you need to charge as a Canadian freelancer after federal & provincial tax, both CPP/QPP shares, expenses, and unpaid weeks off.';
+const path = '/tools/freelance-rate-calculator/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Freelance rate calculator', href: path },
+];
+const embedSnippet = `<iframe title="Canadian Freelance Hourly Rate Calculator" src="${url}?embed=1" style="width:100%;max-width:720px;height:1060px;border:1px solid #e2e8f0;border-radius:12px;"></iframe>
+<p>Calculator by <a href="${url}">Make Money Optimizer</a>.</p>`;
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: title,
+  description,
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  inLanguage: 'en-CA',
+  provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+const checked = new Date(`${AS_OF}T00:00:00`).toLocaleDateString('en-CA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tool-freelance-rate.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
+  <header class="page-hero">
+    <div class="container-narrow">
+      <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="eyebrow">Free Canadian pricing tool</p>
+      <h1>Canadian Freelance Hourly Rate Calculator</h1>
+      <p class="lead">
+        Work backwards from the after-tax CAD income you actually want to keep. Accounts for 2026
+        federal and provincial tax brackets, both self-employed CPP/QPP shares, monthly overhead,
+        platform fees, and unpaid weeks off.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-layout">
+        <form id="rate-calc" class="calc-form" autocomplete="off">
+          <div class="field-grid">
+            <label>
+              <span>Target annual take-home from freelancing (CAD, after tax)</span>
+              <input name="targetTakeHome" type="number" inputmode="decimal" min="500" step="500" value="15000" required />
+            </label>
+            <label>
+              <span>Province or territory</span>
+              <select name="provinceId">
+                {PROVINCES.map((p) => (
+                  <option value={p.id} selected={p.id === 'ON'}>{p.name}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Billable client hours per week</span>
+              <input name="billableHours" type="number" inputmode="decimal" min="1" max="60" step="0.5" value="8" required />
+              <span class="form-hint">Exclude unpaid pitching, invoicing, and admin time.</span>
+            </label>
+            <label>
+              <span>Working weeks per year</span>
+              <input name="weeksPerYear" type="number" inputmode="decimal" min="1" max="52" step="1" value="46" required />
+              <span class="form-hint">52 minus vacation, holidays, and sick weeks.</span>
+            </label>
+            <label>
+              <span>Monthly business overhead (CAD)</span>
+              <input name="monthlyOverhead" type="number" inputmode="decimal" min="0" step="10" value="100" />
+              <span class="form-hint">Software, domain, accounting app, insurance, gear.</span>
+            </label>
+            <label>
+              <span>Platform / payment fee (%)</span>
+              <input name="platformFee" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="3" />
+              <span class="form-hint">e.g., 0% Interac e-Transfer, ~2.9% Stripe, 10% Upwork.</span>
+            </label>
+            <label class="field-wide">
+              <span>Other T4 employment income (CAD/yr)</span>
+              <input name="otherEmployment" type="number" inputmode="decimal" min="0" step="1000" value="60000" />
+              <span class="form-hint">Determines your marginal tax bracket and how much CPP/QPP room remains.</span>
+            </label>
+          </div>
+          <p class="form-hint calc-example">
+            Runs locally in your browser using 2026 federal + provincial tax and CPP/QPP brackets (checked {checked}).
+          </p>
+        </form>
+
+        <div id="rate-results" class="calc-results" aria-live="polite">
+          <p class="result-kicker">Minimum Billable Hourly Rate</p>
+          <p class="result-figure" data-out="hourlyRate">—</p>
+          <p class="result-sub" data-out="dayRateLine"></p>
+
+          <dl class="result-lines">
+            <div><dt>Billable hours per year</dt><dd data-out="annualHours">—</dd></div>
+            <div><dt>Required annual gross billing</dt><dd data-out="requiredGross">—</dd></div>
+            <div><dt>Annual platform &amp; payment fees</dt><dd data-out="platformFees">—</dd></div>
+            <div><dt>Annual business overhead</dt><dd data-out="overhead">—</dd></div>
+            <div><dt>Net taxable freelance profit</dt><dd data-out="netProfit">—</dd></div>
+            <div><dt>Federal + provincial income tax</dt><dd data-out="incomeTax">—</dd></div>
+            <div><dt data-out="pensionLabel">CPP/QPP (both shares)</dt><dd data-out="pensionTotal">—</dd></div>
+            <div><dt><strong>Annual net take-home</strong></dt><dd data-out="takeHome">—</dd></div>
+          </dl>
+
+          <p class="gst-flag" data-out="gstFlag" hidden></p>
+          <p class="result-note">
+            Estimate only, not tax advice. Charge GST/HST on top of this rate once you register.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted no-embed">
+    <div class="container-narrow prose">
+      <h2>Why employee hourly wages underprice Canadian freelance work</h2>
+      <p>
+        If you earn $35/hr at a T4 day job and quote $35/hr as a freelancer, you take home dramatically
+        less. Freelancers pay both the employee and employer shares of CPP/QPP, cover software and
+        liability insurance out of pocket, absorb non-billable pitching and invoicing hours, and receive
+        no paid vacation. Charging GST/HST (when registered) goes <strong>on top</strong> of your hourly rate,
+        never out of it.
+      </p>
+
+      <h2>Related Canadian freelancing guides &amp; tools</h2>
+      <ul>
+        <li><a href="/side-hustles/how-to-raise-side-hustle-rates-canada/">How to Raise Side Hustle Rates in Canada</a></li>
+        <li><a href="/side-hustles/freelance-contract-canada/">Freelance Contracts in Canada</a></li>
+        <li><a href="/side-hustles/how-to-invoice-clients-canada/">How to Invoice Clients in Canada</a></li>
+        <li><a href="/tools/gst-hst-threshold-calculator/">CRA $30,000 GST/HST Rolling Threshold Calculator</a></li>
+        <li><a href="/tools/side-hustle-income-calculator/">Side Hustle Income &amp; Tax Calculator (Canada)</a></li>
+      </ul>
+
+      <h2>Embed this calculator</h2>
+      <label class="embed-label" for="rate-embed-snippet">Embed code</label>
+      <textarea id="rate-embed-snippet" class="embed-snippet" rows="3" readonly>{embedSnippet}</textarea>
+      <button id="rate-embed-copy" type="button" class="btn btn-secondary">Copy embed code</button>
+
+      <h2>Sources</h2>
+      <ul>
+        {SOURCES.slice(0, 6).map((s) => (
+          <li><a href={s.url} rel="noopener noreferrer">{s.title}</a> — {s.publisher}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calculate, money } from '../../lib/side-hustle-tax-2026.mjs';
+
+  const form = document.querySelector<HTMLFormElement>('#rate-calc');
+  const results = document.querySelector<HTMLElement>('#rate-results');
+  const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 2 });
+  const cad0 = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+
+  if (form && results) {
+    const setText = (key: string, val: string) => {
+      const el = results.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = val;
+    };
+
+    function solveHourlyRate(params: {
+      targetTakeHome: number;
+      billableHours: number;
+      weeksPerYear: number;
+      monthlyOverhead: number;
+      platformFee: number;
+      provinceId: string;
+      otherEmployment: number;
+    }) {
+      let lo = 0;
+      let hi = Math.max(500, (params.targetTakeHome * 3.5 + params.monthlyOverhead * 12) / Math.max(1, params.billableHours * params.weeksPerYear));
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        const r = calculate({
+          mode: 'hourly',
+          rate: mid,
+          unitsPerWeek: params.billableHours,
+          weeksPerYear: params.weeksPerYear,
+          monthlyCosts: params.monthlyOverhead,
+          platformFeePercent: params.platformFee,
+          businessKm: 0,
+          provinceId: params.provinceId,
+          otherEmployment: params.otherEmployment,
+        });
+        if (r.takeHome < params.targetTakeHome) lo = mid;
+        else hi = mid;
+      }
+      const solvedRate = Math.ceil(hi * 100) / 100;
+      const finalRes = calculate({
+        mode: 'hourly',
+        rate: solvedRate,
+        unitsPerWeek: params.billableHours,
+        weeksPerYear: params.weeksPerYear,
+        monthlyCosts: params.monthlyOverhead,
+        platformFeePercent: params.platformFee,
+        businessKm: 0,
+        provinceId: params.provinceId,
+        otherEmployment: params.otherEmployment,
+      });
+      return { solvedRate, finalRes };
+    }
+
+    function render() {
+      const fd = new FormData(form!);
+      const targetTakeHome = Math.max(100, Number(fd.get('targetTakeHome')) || 100);
+      const billableHours = Math.max(1, Number(fd.get('billableHours')) || 1);
+      const weeksPerYear = Math.max(1, Math.min(52, Number(fd.get('weeksPerYear')) || 1));
+      const monthlyOverhead = Math.max(0, Number(fd.get('monthlyOverhead')) || 0);
+      const platformFee = Math.max(0, Math.min(40, Number(fd.get('platformFee')) || 0));
+      const provinceId = String(fd.get('provinceId') || 'ON');
+      const otherEmployment = Math.max(0, Number(fd.get('otherEmployment')) || 0);
+
+      const { solvedRate, finalRes } = solveHourlyRate({
+        targetTakeHome,
+        billableHours,
+        weeksPerYear,
+        monthlyOverhead,
+        platformFee,
+        provinceId,
+        otherEmployment,
+      });
+
+      const dayRate = money(solvedRate * 7.5);
+      const halfDay = money(solvedRate * 4);
+      setText('hourlyRate', `${cad.format(solvedRate)}/hr`);
+      setText('dayRateLine', `Equivalent to ${cad0.format(dayRate)} per 7.5-hour day (or ${cad0.format(halfDay)} per 4-hour half-day) before GST/HST.`);
+      setText('annualHours', `${Math.round(finalRes.hours)} billable hours`);
+      setText('requiredGross', cad0.format(finalRes.gross));
+      setText('platformFees', cad0.format(finalRes.platformFees));
+      setText('overhead', cad0.format(finalRes.supplies));
+      setText('netProfit', cad0.format(finalRes.net));
+      setText('incomeTax', cad0.format(finalRes.incomeTax));
+      setText('pensionLabel', `${finalRes.pensionPlan} (both shares)`);
+      setText('pensionTotal', cad0.format(finalRes.pensionTotal));
+      setText('takeHome', cad0.format(finalRes.takeHome));
+
+      const gstEl = results!.querySelector<HTMLElement>('[data-out="gstFlag"]');
+      if (gstEl) {
+        gstEl.hidden = !finalRes.gstThresholdExceeded;
+        gstEl.textContent = finalRes.gstThresholdExceeded
+          ? `Required gross billing (${cad0.format(finalRes.gross)}) crosses the CRA $30,000 GST/HST threshold. Add applicable GST/HST on top of your ${cad.format(solvedRate)}/hr rate once registered.`
+          : '';
+      }
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+
+  const copyBtn = document.querySelector('#rate-embed-copy');
+  const snippet = document.querySelector('#rate-embed-snippet');
+  copyBtn?.addEventListener('click', async () => {
+    if (!snippet) return;
+    snippet.select();
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      copyBtn.textContent = 'Copied';
+    } catch {
+      copyBtn.textContent = 'Select and copy above';
+    }
+  });
+</script>
+
+<style>
+  .calc-layout { display: grid; gap: var(--space-6); }
+  @media (min-width: 960px) {
+    .calc-layout { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); align-items: start; }
+    .calc-results { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  }
+  .field-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) {
+    .field-grid { grid-template-columns: 1fr 1fr; }
+    .field-wide { grid-column: 1 / -1; }
+  }
+  .calc-form label { display: grid; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); }
+  .calc-form input, .calc-form select, .embed-snippet {
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink);
+  }
+  .calc-results { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+  .result-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-800); text-transform: uppercase; letter-spacing: 0.04em; }
+  .result-figure { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1.1; color: var(--color-ink); }
+  .result-sub, .result-note { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  .result-lines { margin: var(--space-4) 0; }
+  .result-lines div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 0.45rem 0; border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .result-lines dt { color: var(--color-ink-muted); }
+  .result-lines dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .gst-flag { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--color-warning-text); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); margin-bottom: var(--space-3); }
+  .embed-snippet { width: 100%; margin: var(--space-2) 0 var(--space-3); }
+  .embed-label { font-weight: 700; }
+</style>

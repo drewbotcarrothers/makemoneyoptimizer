@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+
+const title = 'GST/HST $30,000 Threshold Calculator (Canada)';
+const description =
+  'Check whether your Canadian side hustle crossed the CRA $30,000 GST/HST small-supplier threshold in a single quarter or over four consecutive quarters, plus provincial tax rates.';
+const path = '/tools/gst-hst-threshold-calculator/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'GST/HST $30k threshold calculator', href: path },
+];
+const embedSnippet = `<iframe title="GST/HST $30,000 Threshold Calculator (Canada)" src="${url}?embed=1" style="width:100%;max-width:720px;height:980px;border:1px solid #e2e8f0;border-radius:12px;"></iframe>
+<p>Calculator by <a href="${url}">Make Money Optimizer</a>.</p>`;
+
+const RATES = [
+  { id: 'ON', name: 'Ontario', rate: 0.13, label: '13% HST', note: 'Single harmonized tax collected and remitted to CRA.' },
+  { id: 'BC', name: 'British Columbia', rate: 0.05, label: '5% GST (+ 7% BC PST on taxable goods/services)', note: 'BC PST is administered separately by the Province of B.C.' },
+  { id: 'AB', name: 'Alberta', rate: 0.05, label: '5% GST (no PST)', note: '5% federal GST only.' },
+  { id: 'QC', name: 'Quebec', rate: 0.05, label: '5% GST + 9.975% QST (14.975% combined)', note: 'Revenu Québec administers both GST and QST in Quebec.' },
+  { id: 'NS', name: 'Nova Scotia', rate: 0.14, label: '14% HST (as of April 1, 2025)', note: 'Single harmonized tax remitted to CRA.' },
+  { id: 'NB', name: 'New Brunswick', rate: 0.15, label: '15% HST', note: 'Single harmonized tax remitted to CRA.' },
+  { id: 'NL', name: 'Newfoundland and Labrador', rate: 0.15, label: '15% HST', note: 'Single harmonized tax remitted to CRA.' },
+  { id: 'PE', name: 'Prince Edward Island', rate: 0.15, label: '15% HST', note: 'Single harmonized tax remitted to CRA.' },
+  { id: 'MB', name: 'Manitoba', rate: 0.05, label: '5% GST (+ 7% Manitoba RST where applicable)', note: 'Manitoba RST is separate from CRA GST.' },
+  { id: 'SK', name: 'Saskatchewan', rate: 0.05, label: '5% GST (+ 6% SK PST where applicable)', note: 'Saskatchewan PST is separate from CRA GST.' },
+  { id: 'YT', name: 'Yukon', rate: 0.05, label: '5% GST', note: '5% federal GST only.' },
+  { id: 'NT', name: 'Northwest Territories', rate: 0.05, label: '5% GST', note: '5% federal GST only.' },
+  { id: 'NU', name: 'Nunavut', rate: 0.05, label: '5% GST', note: '5% federal GST only.' },
+];
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: title,
+  description,
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  inLanguage: 'en-CA',
+  provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tool-gst-hst.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
+  <header class="page-hero">
+    <div class="container-narrow">
+      <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="eyebrow">Free CRA rule checker</p>
+      <h1>GST/HST $30,000 Rolling Threshold Calculator</h1>
+      <p class="lead">
+        The CRA small-supplier test is <strong>not</strong> a calendar-year limit — it checks your
+        gross taxable revenue across any single calendar quarter or four consecutive calendar quarters.
+        Enter your last four quarters below to check your status.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-layout">
+        <form id="gst-calc" class="calc-form" autocomplete="off">
+          <div class="field-grid">
+            <label>
+              <span>Quarter 1 gross revenue (oldest of last 4)</span>
+              <input name="q1" type="number" inputmode="decimal" min="0" step="100" value="6500" required />
+            </label>
+            <label>
+              <span>Quarter 2 gross revenue</span>
+              <input name="q2" type="number" inputmode="decimal" min="0" step="100" value="7500" required />
+            </label>
+            <label>
+              <span>Quarter 3 gross revenue</span>
+              <input name="q3" type="number" inputmode="decimal" min="0" step="100" value="8200" required />
+            </label>
+            <label>
+              <span>Quarter 4 gross revenue (most recent)</span>
+              <input name="q4" type="number" inputmode="decimal" min="0" step="100" value="9000" required />
+            </label>
+            <label>
+              <span>Which calendar quarter is Quarter 4?</span>
+              <select name="q4Label">
+                <option value="Q1">Q1 (Jan 1 – Mar 31)</option>
+                <option value="Q2">Q2 (Apr 1 – Jun 30)</option>
+                <option value="Q3">Q3 (Jul 1 – Sep 30)</option>
+                <option value="Q4" selected>Q4 (Oct 1 – Dec 31)</option>
+              </select>
+            </label>
+            <label>
+              <span>Customer province / place of supply</span>
+              <select name="provinceId">
+                {RATES.map((r) => (
+                  <option value={r.id} selected={r.id === 'ON'}>{r.name} ({r.label.split(' ')[0]} {r.label.split(' ')[1]})</option>
+                ))}
+              </select>
+            </label>
+            <label class="field-wide checkbox-label">
+              <input type="checkbox" name="isRideshare" />
+              <span>I earn commercial rideshare or taxi fares (e.g., Uber, Lyft)</span>
+            </label>
+          </div>
+          <p class="form-hint calc-example">
+            Use gross taxable worldwide side-hustle revenue across all sole-proprietorship hustles combined (before expenses). Nothing is sent to a server.
+          </p>
+        </form>
+
+        <div id="gst-results" class="calc-results" aria-live="polite">
+          <p class="result-kicker">CRA Small-Supplier Status</p>
+          <p class="result-figure" data-out="statusHeadline">—</p>
+          <p class="result-sub" data-out="statusDetail"></p>
+
+          <dl class="result-lines">
+            <div><dt>4-quarter rolling total</dt><dd data-out="rollingTotal">—</dd></div>
+            <div><dt>Highest single quarter</dt><dd data-out="maxQuarter">—</dd></div>
+            <div><dt>Room left under $30,000</dt><dd data-out="roomLeft">—</dd></div>
+            <div><dt>Provincial tax rate</dt><dd data-out="rateLabel">—</dd></div>
+            <div><dt>Example tax on a $1,000 invoice</dt><dd data-out="invoiceExample">—</dd></div>
+          </dl>
+
+          <div class="gst-flag" data-out="actionBox" hidden></div>
+          <p class="result-note" data-out="provNote"></p>
+          <p class="result-note">
+            General Canadian education only — not tax or accounting advice. Confirm your place-of-supply and exempt-supply rules on canada.ca.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted no-embed">
+    <div class="container-narrow prose">
+      <h2>Why the $30,000 CRA rule catches side hustlers off guard</h2>
+      <p>
+        Three details trip up Canadian side hustlers every year:
+      </p>
+      <ol>
+        <li><strong>It is gross revenue, not net profit.</strong> Expenses do not lower you below $30,000.</li>
+        <li><strong>All your sole-proprietorship hustles count together.</strong> If you earn $18,000 freelancing and $14,000 on Etsy in four consecutive quarters, your combined total is $32,000.</li>
+        <li><strong>Single-quarter vs. 4-quarter timing differs.</strong> Crossing $30,000 inside one quarter ends small-supplier status on the exact day of the sale that pushed you over; crossing cumulatively over four quarters gives you one extra calendar month before registration takes effect (<a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html" rel="noopener noreferrer">CRA</a>).</li>
+      </ol>
+
+      <h2>Related CRA guides &amp; tools</h2>
+      <ul>
+        <li><a href="/side-hustles/gst-hst-registration-side-hustle-canada/">GST/HST Registration for Canadian Side Hustles</a></li>
+        <li><a href="/side-hustles/gst-hst-30000-threshold-myth-canada/">The $30,000 GST/HST Threshold Myth Explained</a></li>
+        <li><a href="/side-hustles/how-to-get-cra-business-number-canada/">How to Get a CRA Business Number</a></li>
+        <li><a href="/tools/side-hustle-income-calculator/">Side Hustle Income &amp; Tax Calculator (Canada)</a></li>
+        <li><a href="/free-side-hustle-tax-checklist/">Free Printable Canadian Side Hustle Tax Checklist</a></li>
+      </ul>
+
+      <h2>Embed this calculator</h2>
+      <label class="embed-label" for="gst-embed-snippet">Embed code</label>
+      <textarea id="gst-embed-snippet" class="embed-snippet" rows="3" readonly>{embedSnippet}</textarea>
+      <button id="gst-embed-copy" type="button" class="btn btn-secondary">Copy embed code</button>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html" rel="noopener noreferrer">When to register for and start charging the GST/HST</a> — Canada Revenue Agency</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html" rel="noopener noreferrer">Charge and collect the tax — Which rate to charge</a> — Canada Revenue Agency</li>
+        <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-specific-situations/taxi-ride-sharing-drivers.html" rel="noopener noreferrer">GST/HST for taxi and ride-sharing drivers</a> — Canada Revenue Agency</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ RATES }}>
+  const THRESHOLD = 30000;
+  const NEXT_START = {
+    Q1: 'May 1 (one full calendar month after Q1 ends on March 31)',
+    Q2: 'August 1 (one full calendar month after Q2 ends on June 30)',
+    Q3: 'November 1 (one full calendar month after Q3 ends on September 30)',
+    Q4: 'February 1 of the next year (one full calendar month after Q4 ends on December 31)',
+  };
+
+  const form = document.querySelector('#gst-calc');
+  const results = document.querySelector('#gst-results');
+  const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 });
+  const cad2 = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 2 });
+
+  if (form && results) {
+    const setText = (key, val) => {
+      const el = results.querySelector(`[data-out="${key}"]`);
+      if (el) el.textContent = val;
+    };
+
+    function render() {
+      const fd = new FormData(form);
+      const qs = ['q1', 'q2', 'q3', 'q4'].map((k) => Math.max(0, Number(fd.get(k)) || 0));
+      const total = qs.reduce((a, b) => a + b, 0);
+      const maxQ = Math.max(...qs);
+      const q4Label = String(fd.get('q4Label') || 'Q4');
+      const provinceId = String(fd.get('provinceId') || 'ON');
+      const isRideshare = fd.get('isRideshare') === 'on';
+      const prov = RATES.find((r) => r.id === provinceId) || RATES[0];
+
+      const singleBreach = maxQ > THRESHOLD;
+      const rollingBreach = total > THRESHOLD;
+
+      setText('rollingTotal', cad.format(total));
+      setText('maxQuarter', cad.format(maxQ));
+      setText('roomLeft', total >= THRESHOLD ? '$0 (crossed)' : cad.format(THRESHOLD - total));
+      setText('rateLabel', prov.label);
+      const exTax = prov.id === 'QC' ? 1000 * 0.14975 : 1000 * prov.rate;
+      setText('invoiceExample', cad2.format(exTax));
+      setText('provNote', prov.note);
+
+      const actionBox = results.querySelector('[data-out="actionBox"]');
+
+      if (isRideshare) {
+        setText('statusHeadline', 'Register from $1');
+        setText('statusDetail', 'Commercial rideshare and taxi drivers do not get the $30,000 small-supplier exemption.');
+        if (actionBox) {
+          actionBox.hidden = false;
+          actionBox.textContent =
+            'CRA requires rideshare drivers (Uber, Lyft) to register for a GST/HST account before or on the day of their first commercial fare, regardless of quarterly revenue.';
+        }
+      } else if (singleBreach) {
+        setText('statusHeadline', 'Must register now');
+        setText('statusDetail', 'A single quarter exceeded $30,000 — small-supplier status ended immediately on the crossing sale.');
+        if (actionBox) {
+          actionBox.hidden = false;
+          actionBox.textContent =
+            'Under CRA rules, when you exceed $30,000 in a single calendar quarter, you must charge GST/HST starting with the exact sale that put you over $30,000 and register within 29 days.';
+        }
+      } else if (rollingBreach) {
+        setText('statusHeadline', 'Registration required');
+        setText('statusDetail', 'Your 4-quarter rolling total exceeded $30,000 (without any single quarter crossing alone).');
+        if (actionBox) {
+          actionBox.hidden = false;
+          actionBox.textContent = `Under CRA rules, you cease to be a small supplier at the end of the month following ${q4Label}. Your effective registration date is no later than ${NEXT_START[q4Label]} (and you have 29 days from your first taxable sale after that date to apply).`;
+        }
+      } else {
+        setText('statusHeadline', 'Small supplier');
+        setText('statusDetail', `You are ${cad.format(THRESHOLD - total)} below the $30,000 CRA threshold across these four quarters.`);
+        if (actionBox) {
+          actionBox.hidden = true;
+          actionBox.textContent = '';
+        }
+      }
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+
+  const copyBtn = document.querySelector('#gst-embed-copy');
+  const snippet = document.querySelector('#gst-embed-snippet');
+  copyBtn?.addEventListener('click', async () => {
+    if (!snippet) return;
+    snippet.select();
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      copyBtn.textContent = 'Copied';
+    } catch {
+      copyBtn.textContent = 'Select and copy above';
+    }
+  });
+</script>
+
+<style>
+  .calc-layout { display: grid; gap: var(--space-6); }
+  @media (min-width: 960px) {
+    .calc-layout { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); align-items: start; }
+    .calc-results { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  }
+  .field-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) {
+    .field-grid { grid-template-columns: 1fr 1fr; }
+    .field-wide { grid-column: 1 / -1; }
+  }
+  .calc-form label { display: grid; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); }
+  .calc-form label.checkbox-label { display: flex; align-items: center; gap: var(--space-2); padding: 0.65rem 0.85rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); }
+  .calc-form input[type="number"], .calc-form select, .embed-snippet {
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink);
+  }
+  .calc-results { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+  .result-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-800); text-transform: uppercase; letter-spacing: 0.04em; }
+  .result-figure { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1.1; color: var(--color-ink); }
+  .result-sub, .result-note { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  .result-lines { margin: var(--space-4) 0; }
+  .result-lines div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 0.45rem 0; border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .result-lines dt { color: var(--color-ink-muted); }
+  .result-lines dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .gst-flag { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--color-warning-text); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); margin-bottom: var(--space-3); }
+  .embed-snippet { width: 100%; margin: var(--space-2) 0 var(--space-3); }
+  .embed-label { font-weight: 700; }
+</style>

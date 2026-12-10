@@ -14,6 +14,12 @@ export const SITE = {
 /** When false, AdSlot renders nothing (no placeholder boxes or reserved space). Flip to true to restore placements. */
 export const ADS_ENABLED = false;
 
+/** Paste a live Kit, Beehiiv, or Buttondown form POST URL here to activate inline email signup across the site. */
+export const NEWSLETTER_FORM_ACTION = '';
+
+/** Paste a live Formspree / Tally endpoint here to activate the contact form on /contact/. */
+export const CONTACT_FORM_ACTION = '';
+
 export const AUTHOR = {
   name: 'Andrew',
   path: '/about/andrew/',
@@ -46,8 +52,8 @@ export const NAV = [
   { href: '/start-here/', label: 'Start here' },
   { href: '/side-hustles/', label: 'Side Hustles' },
   { href: '/side-hustles/categories/', label: 'Categories' },
+  { href: '/tools/', label: 'Tools' },
   { href: '/guides/', label: 'Guides' },
-  { href: '/tools/side-hustle-income-calculator/', label: 'Calculator' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ] as const;

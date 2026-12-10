@@ -72,6 +72,7 @@ const collectionJsonLd = {
 <BaseLayout
   title={title}
   description={description}
+  ogImage={`/og/cat-${category.slug}.png`}
   jsonLd={[collectionJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
 >
   <header class="page-hero">

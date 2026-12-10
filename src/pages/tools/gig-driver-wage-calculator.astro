@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+import { AS_OF, PROVINCES, SOURCES } from '../../lib/side-hustle-tax-2026.mjs';
+
+const title = 'Gig Driver Real Hourly Wage Calculator (Canada)';
+const description =
+  'Calculate true Canadian hourly take-home pay for DoorDash, Uber Eats, Instacart, Skip, Uber, or Amazon Flex after fuel, vehicle wear, CPP/QPP, and provincial tax.';
+const path = '/tools/gig-driver-wage-calculator/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Gig driver wage calculator', href: path },
+];
+const embedSnippet = `<iframe title="Gig Driver Real Hourly Wage Calculator (Canada)" src="${url}?embed=1" style="width:100%;max-width:720px;height:1120px;border:1px solid #e2e8f0;border-radius:12px;"></iframe>
+<p>Calculator by <a href="${url}">Make Money Optimizer</a>.</p>`;
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: title,
+  description,
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
+  inLanguage: 'en-CA',
+  provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+const checked = new Date(`${AS_OF}T00:00:00`).toLocaleDateString('en-CA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tool-gig-wage.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
+  <header class="page-hero">
+    <div class="container-narrow">
+      <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="eyebrow">Free Canadian gig tool</p>
+      <h1>Gig Driver Real Hourly Wage Calculator (Canada)</h1>
+      <p class="lead">
+        Screen pay is not what you keep. Enter a typical Canadian shift on DoorDash, Uber Eats,
+        Instacart, Skip, Uber, or Amazon Flex to see your real net CAD/hr after kilometres, CPP/QPP,
+        and income tax — plus Ontario and B.C. engaged-time minimum wage floor checks.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-layout">
+        <form id="gig-calc" class="calc-form" autocomplete="off">
+          <fieldset>
+            <legend>Quick app preset (adjust any number below)</legend>
+            <div class="preset-row">
+              <button type="button" class="chip" data-preset="doordash">DoorDash shift</button>
+              <button type="button" class="chip" data-preset="ubereats">Uber Eats shift</button>
+              <button type="button" class="chip" data-preset="instacart">Instacart batch day</button>
+              <button type="button" class="chip" data-preset="uber">Uber rideshare</button>
+              <button type="button" class="chip" data-preset="flex">Amazon Flex block</button>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <label>
+              <span>Gross shift payout incl. tips (CAD)</span>
+              <input name="shiftGross" type="number" inputmode="decimal" min="0" step="0.5" value="95" required />
+              <span class="form-hint">Base pay + tips + promotions shown on your app screen.</span>
+            </label>
+            <label>
+              <span>Total hours online (including wait time)</span>
+              <input name="hoursOnline" type="number" inputmode="decimal" min="0.25" step="0.25" value="4" required />
+            </label>
+            <label>
+              <span>Engaged/active hours (optional, for ON/BC floor)</span>
+              <input name="hoursEngaged" type="number" inputmode="decimal" min="0" step="0.25" value="3" />
+              <span class="form-hint">Time actively accepting to drop-off (excludes waiting between offers).</span>
+            </label>
+            <label>
+              <span>Kilometres driven on shift</span>
+              <input name="shiftKm" type="number" inputmode="decimal" min="0" step="1" value="75" required />
+            </label>
+            <label>
+              <span>Vehicle cost method</span>
+              <select name="vehicleMode">
+                <option value="cra" selected>2026 CRA mileage allowance (73¢/km first 5,000 km)</option>
+                <option value="operating">Gas car operating cost only ($0.26/km CAA approx.)</option>
+                <option value="ev">EV / hybrid operating estimate ($0.14/km)</option>
+                <option value="ebike">E-bike / bicycle ($0.05/km maintenance)</option>
+                <option value="custom">Custom cost per km</option>
+              </select>
+            </label>
+            <label data-custom-km hidden>
+              <span>Custom cost per km (CAD)</span>
+              <input name="customPerKm" type="number" inputmode="decimal" min="0" step="0.01" value="0.30" />
+            </label>
+            <label>
+              <span>Shifts per week</span>
+              <input name="shiftsPerWeek" type="number" inputmode="decimal" min="1" max="14" step="1" value="3" required />
+            </label>
+            <label>
+              <span>Weeks per year</span>
+              <input name="weeksPerYear" type="number" inputmode="decimal" min="1" max="52" step="1" value="48" required />
+            </label>
+            <label>
+              <span>Province or territory</span>
+              <select name="provinceId">
+                {PROVINCES.map((p) => (
+                  <option value={p.id} selected={p.id === 'ON'}>{p.name}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Other T4 employment income (CAD/yr)</span>
+              <input name="otherEmployment" type="number" inputmode="decimal" min="0" step="500" value="50000" />
+              <span class="form-hint">Sets your marginal tax bracket and existing CPP/QPP room.</span>
+            </label>
+            <label class="field-wide">
+              <span>Other monthly gig costs (CAD — phone mount, commercial insurance rider, bags)</span>
+              <input name="monthlyExtras" type="number" inputmode="decimal" min="0" step="5" value="25" />
+            </label>
+          </div>
+          <p class="form-hint calc-example">
+            All math runs locally in your browser. Nothing is stored or transmitted.
+          </p>
+        </form>
+
+        <div id="gig-results" class="calc-results" aria-live="polite">
+          <p class="result-kicker">Your Take-Home Ticket (Net CAD / hour)</p>
+          <p class="result-figure" data-out="netPerHour">—</p>
+          <p class="result-sub" data-out="screenVsNet"></p>
+
+          <dl class="result-lines">
+            <div><dt>Screen pay per online hour</dt><dd data-out="grossPerHour">—</dd></div>
+            <div><dt>Gross pay per shift</dt><dd data-out="shiftGross">—</dd></div>
+            <div><dt>Vehicle cost per shift</dt><dd data-out="shiftVehicle">—</dd></div>
+            <div><dt>Other gig costs per shift</dt><dd data-out="shiftExtras">—</dd></div>
+            <div><dt>Net pre-tax profit per shift</dt><dd data-out="shiftNet">—</dd></div>
+            <div><dt>Estimated income tax per shift</dt><dd data-out="shiftTax">—</dd></div>
+            <div><dt data-out="pensionLabel">CPP/QPP per shift</dt><dd data-out="shiftPension">—</dd></div>
+            <div><dt><strong>Real take-home per shift</strong></dt><dd data-out="shiftTakeHome">—</dd></div>
+            <div><dt>Projected annual gross</dt><dd data-out="annualGross">—</dd></div>
+            <div><dt>Projected annual tax &amp; pension set-aside</dt><dd data-out="annualSetAside">—</dd></div>
+            <div><dt>Projected annual net take-home</dt><dd data-out="annualTakeHome">—</dd></div>
+          </dl>
+
+          <p class="floor-note" data-out="floorNote" hidden></p>
+          <p class="gst-flag" data-out="gstNote" hidden></p>
+          <p class="result-note">
+            Estimate only, not tax advice. Rideshare (Uber/Lyft) drivers must register for GST/HST from the first fare regardless of the $30,000 threshold.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted no-embed">
+    <div class="container-narrow prose">
+      <h2>How this Canadian gig wage calculator works</h2>
+      <p>
+        App screens show gross payouts before fuel, depreciation, maintenance, commercial insurance riders,
+        self-employed CPP/QPP (both shares), and federal + provincial income tax. This calculator projects
+        your shift across your annual schedule using 2026 Canadian federal and provincial tax brackets and
+        CPP/QPP ceilings (checked {checked}), then translates the annual tax and pension burden back to
+        every single shift and online hour.
+      </p>
+      <h3>Provincial platform-worker pay floors</h3>
+      <ul>
+        <li>
+          <strong>Ontario:</strong> Digital platform delivery and rideshare workers receive at least Ontario’s
+          general minimum wage (<strong>$17.95/hr</strong> from October 1, 2026) for <em>engaged time</em> only,
+          excluding tips (<a href="https://www.ontario.ca/page/rights-and-protections-digital-platform-workers" rel="noopener noreferrer">Government of Ontario</a>).
+        </li>
+        <li>
+          <strong>British Columbia:</strong> Online platform workers receive a minimum of <strong>$21.89 per engaged hour
+          plus $0.35/km</strong> (from June 1, 2026), excluding tips and waiting time (<a href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/wages/minimum-wage" rel="noopener noreferrer">Government of B.C.</a>).
+        </li>
+      </ul>
+
+      <h2>Related Canadian gig guides &amp; tools</h2>
+      <ul>
+        <li><a href="/side-hustles/uber-eats-vs-doordash-vs-skip-canada/">Uber Eats vs DoorDash vs Skip in Canada</a></li>
+        <li><a href="/side-hustles/doordash-dasher-review-canada/">DoorDash Dasher Review for Canadians</a></li>
+        <li><a href="/side-hustles/rideshare-driving-side-hustle-canada/">Rideshare Driving Side Hustle in Canada</a></li>
+        <li><a href="/side-hustles/take-home-ticket/">The Take-Home Ticket: Side Hustles Compared</a></li>
+        <li><a href="/tools/gst-hst-threshold-calculator/">CRA $30,000 GST/HST Rolling Threshold Calculator</a></li>
+        <li><a href="/free-side-hustle-tax-checklist/">Free Printable Canadian Side Hustle Tax Checklist</a></li>
+      </ul>
+
+      <h2>Embed this calculator</h2>
+      <p>Publishers and bloggers may embed this tool with attribution:</p>
+      <label class="embed-label" for="gig-embed-snippet">Embed code</label>
+      <textarea id="gig-embed-snippet" class="embed-snippet" rows="3" readonly>{embedSnippet}</textarea>
+      <button id="gig-embed-copy" type="button" class="btn btn-secondary">Copy embed code</button>
+
+      <h2>Sources</h2>
+      <ul>
+        {SOURCES.slice(0, 5).map((s) => (
+          <li><a href={s.url} rel="noopener noreferrer">{s.title}</a> — {s.publisher}</li>
+        ))}
+        <li><a href="https://www.ontario.ca/page/rights-and-protections-digital-platform-workers" rel="noopener noreferrer">Rights and protections for digital platform workers</a> — Government of Ontario</li>
+        <li><a href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/wages/minimum-wage" rel="noopener noreferrer">Minimum wage (online platform workers)</a> — Government of British Columbia</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { calculate, mileageCost, money, provinceById } from '../../lib/side-hustle-tax-2026.mjs';
+
+  const PRESETS: Record<string, { shiftGross: number; hoursOnline: number; hoursEngaged: number; shiftKm: number }> = {
+    doordash: { shiftGross: 90, hoursOnline: 4, hoursEngaged: 3, shiftKm: 80 },
+    ubereats: { shiftGross: 85, hoursOnline: 4, hoursEngaged: 2.8, shiftKm: 70 },
+    instacart: { shiftGross: 115, hoursOnline: 5, hoursEngaged: 4, shiftKm: 65 },
+    uber: { shiftGross: 150, hoursOnline: 5, hoursEngaged: 3.8, shiftKm: 135 },
+    flex: { shiftGross: 84, hoursOnline: 3, hoursEngaged: 3, shiftKm: 90 },
+  };
+
+  const form = document.querySelector<HTMLFormElement>('#gig-calc');
+  const results = document.querySelector<HTMLElement>('#gig-results');
+  const customKmLabel = document.querySelector<HTMLElement>('[data-custom-km]');
+  const cad = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 2 });
+
+  if (form && results) {
+    const setText = (key: string, val: string) => {
+      const el = results.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = val;
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset || ''];
+        if (!p) return;
+        (form.elements.namedItem('shiftGross') as HTMLInputElement).value = String(p.shiftGross);
+        (form.elements.namedItem('hoursOnline') as HTMLInputElement).value = String(p.hoursOnline);
+        (form.elements.namedItem('hoursEngaged') as HTMLInputElement).value = String(p.hoursEngaged);
+        (form.elements.namedItem('shiftKm') as HTMLInputElement).value = String(p.shiftKm);
+        render();
+      });
+    });
+
+    function render() {
+      const fd = new FormData(form!);
+      const shiftGross = Math.max(0, Number(fd.get('shiftGross')) || 0);
+      const hoursOnline = Math.max(0.25, Number(fd.get('hoursOnline')) || 0.25);
+      const hoursEngaged = Math.max(0, Number(fd.get('hoursEngaged')) || 0);
+      const shiftKm = Math.max(0, Number(fd.get('shiftKm')) || 0);
+      const vehicleMode = String(fd.get('vehicleMode') || 'cra');
+      const customPerKm = Math.max(0, Number(fd.get('customPerKm')) || 0);
+      const shiftsPerWeek = Math.max(1, Number(fd.get('shiftsPerWeek')) || 1);
+      const weeksPerYear = Math.max(1, Math.min(52, Number(fd.get('weeksPerYear')) || 1));
+      const provinceId = String(fd.get('provinceId') || 'ON');
+      const otherEmployment = Math.max(0, Number(fd.get('otherEmployment')) || 0);
+      const monthlyExtras = Math.max(0, Number(fd.get('monthlyExtras')) || 0);
+
+      if (customKmLabel) customKmLabel.hidden = vehicleMode !== 'custom';
+
+      const annualShifts = shiftsPerWeek * weeksPerYear;
+      const annualKm = shiftKm * annualShifts;
+      const province = provinceById(provinceId);
+
+      let annualVehicle = 0;
+      if (vehicleMode === 'cra') {
+        annualVehicle = mileageCost(annualKm, province.territory);
+      } else {
+        const perKm =
+          vehicleMode === 'operating'
+            ? 0.26
+            : vehicleMode === 'ev'
+              ? 0.14
+              : vehicleMode === 'ebike'
+                ? 0.05
+                : customPerKm;
+        annualVehicle = annualKm * perKm;
+      }
+
+      // Reuse verified 2026 Canadian tax + CPP/QPP engine
+      const res = calculate({
+        mode: 'job',
+        rate: shiftGross,
+        unitsPerWeek: shiftsPerWeek,
+        weeksPerYear,
+        hoursPerJob: hoursOnline,
+        monthlyCosts: monthlyExtras + (vehicleMode === 'cra' ? 0 : annualVehicle / 12),
+        platformFeePercent: 0,
+        businessKm: vehicleMode === 'cra' ? annualKm : 0,
+        provinceId,
+        otherEmployment,
+      });
+
+      const shiftVehicle = money(annualVehicle / annualShifts);
+      const shiftExtras = money((monthlyExtras * 12) / annualShifts);
+      const shiftNet = money(res.net / annualShifts);
+      const shiftTax = money(res.incomeTax / annualShifts);
+      const shiftPension = money(res.pensionTotal / annualShifts);
+      const shiftTakeHome = money(res.takeHome / annualShifts);
+      const grossPerHour = money(shiftGross / hoursOnline);
+      const netPerHour = money(shiftTakeHome / hoursOnline);
+      const keepPct = shiftGross > 0 ? Math.round((shiftTakeHome / shiftGross) * 100) : 0;
+
+      setText('netPerHour', `${cad.format(netPerHour)}/hr`);
+      setText(
+        'screenVsNet',
+        `You keep roughly ${keepPct}% of your ${cad.format(grossPerHour)}/hr screen rate after costs, ${res.pensionPlan}, and ${res.provinceName} + federal tax.`,
+      );
+      setText('grossPerHour', `${cad.format(grossPerHour)}/hr`);
+      setText('shiftGross', cad.format(shiftGross));
+      setText('shiftVehicle', `−${cad.format(shiftVehicle)}`);
+      setText('shiftExtras', `−${cad.format(shiftExtras)}`);
+      setText('shiftNet', cad.format(shiftNet));
+      setText('shiftTax', `−${cad.format(shiftTax)}`);
+      setText('pensionLabel', `${res.pensionPlan} (both shares) per shift`);
+      setText('shiftPension', `−${cad.format(shiftPension)}`);
+      setText('shiftTakeHome', cad.format(shiftTakeHome));
+      setText('annualGross', cad.format(res.gross));
+      setText('annualSetAside', cad.format(res.setAside));
+      setText('annualTakeHome', cad.format(res.takeHome));
+
+      const floorEl = results!.querySelector<HTMLElement>('[data-out="floorNote"]');
+      if (floorEl) {
+        if (provinceId === 'ON' && hoursEngaged > 0) {
+          const floorPay = money(hoursEngaged * 17.95);
+          floorEl.hidden = false;
+          floorEl.textContent = `Ontario floor reference: ${hoursEngaged} engaged hours × $17.95/hr = ${cad.format(floorPay)} minimum engaged pay before tips (waiting time excluded).`;
+        } else if (provinceId === 'BC' && hoursEngaged > 0) {
+          const floorPay = money(hoursEngaged * 21.89 + shiftKm * 0.35);
+          floorEl.hidden = false;
+          floorEl.textContent = `B.C. floor reference: ${hoursEngaged} engaged hours × $21.89 + ${shiftKm} km × $0.35 = ${cad.format(floorPay)} minimum engaged pay before tips.`;
+        } else {
+          floorEl.hidden = true;
+        }
+      }
+
+      const gstEl = results!.querySelector<HTMLElement>('[data-out="gstNote"]');
+      if (gstEl) {
+        gstEl.hidden = !res.gstThresholdExceeded;
+        gstEl.textContent = res.gstThresholdExceeded
+          ? `Projected annual gross (${cad.format(res.gross)}) exceeds the CRA $30,000 GST/HST small-supplier threshold.`
+          : '';
+      }
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+
+  const copyBtn = document.querySelector<HTMLButtonElement>('#gig-embed-copy');
+  const snippet = document.querySelector<HTMLTextAreaElement>('#gig-embed-snippet');
+  copyBtn?.addEventListener('click', async () => {
+    if (!snippet) return;
+    snippet.select();
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      copyBtn.textContent = 'Copied';
+    } catch {
+      copyBtn.textContent = 'Select and copy above';
+    }
+  });
+</script>
+
+<style>
+  .calc-layout { display: grid; gap: var(--space-6); }
+  @media (min-width: 960px) {
+    .calc-layout { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); align-items: start; }
+    .calc-results { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  }
+  .calc-form fieldset { border: 0; padding: 0; margin: 0 0 var(--space-4); }
+  .calc-form legend { font-weight: 700; margin-bottom: var(--space-2); }
+  .preset-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .preset-row button { cursor: pointer; }
+  .field-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) {
+    .field-grid { grid-template-columns: 1fr 1fr; }
+    .field-wide { grid-column: 1 / -1; }
+  }
+  .calc-form label { display: grid; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); }
+  .calc-form [hidden] { display: none !important; }
+  .calc-form input, .calc-form select, .embed-snippet {
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink);
+  }
+  .calc-results {
+    border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    background: var(--color-surface); padding: var(--space-5); box-shadow: var(--shadow-sm);
+  }
+  .result-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-800); text-transform: uppercase; letter-spacing: 0.04em; }
+  .result-figure { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1.1; color: var(--color-ink); }
+  .result-sub, .result-note { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  .result-lines { margin: var(--space-4) 0; }
+  .result-lines div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 0.45rem 0; border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .result-lines dt { color: var(--color-ink-muted); }
+  .result-lines dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .floor-note { background: var(--color-primary-50); border: 1px solid var(--color-primary-200); color: var(--color-primary-900); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
+  .gst-flag { background: var(--color-warning-bg); border: 1px solid var(--color-warning-border); color: var(--color-warning-text); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); }
+  .embed-snippet { width: 100%; margin: var(--space-2) 0 var(--space-3); }
+  .embed-label { font-weight: 700; }
+</style>

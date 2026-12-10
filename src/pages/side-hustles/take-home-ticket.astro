@@ -54,7 +54,12 @@ const jsonLd = [
   breadcrumbJsonLd(crumbs, SITE.url),
 ];
 ---
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/take-home-ticket.png"
+  jsonLd={jsonLd}
+>
   <header class="page-hero">
     <div class="container">
       <Breadcrumbs crumbs={crumbs.slice(0, -1)} lastIsCurrent={false} />

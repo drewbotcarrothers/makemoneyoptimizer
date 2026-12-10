@@ -349,9 +349,6 @@ Object.assign(EXTRA_MEMBERS, {
     { series: 'odd-jobs-apps', role: 'guide' },
   ],
   'snow-removal-price-sheet-driveway-size-canada': [{ series: 'snow-removal', role: 'guide' }],
-  'house-cleaning-quote-walkthrough-canada': [{ series: 'house-cleaning', role: 'guide' }],
-  'lawn-care-estimate-canada': [{ series: 'lawn-care', role: 'guide' }],
-  'dog-walking-routes-canada': [{ series: 'dog-walking', role: 'guide' }],
   'facebook-marketplace-listing-tips-canada': [
     { series: 'facebook-marketplace-flipping', role: 'guide' },
     { series: 'reselling', role: 'guide' },
@@ -359,10 +356,6 @@ Object.assign(EXTRA_MEMBERS, {
   'upwork-proposal-template-canada': [
     { series: 'freelance-writing', role: 'guide' },
     { series: 'virtual-assistant', role: 'guide' },
-  ],
-  'taskrabbit-first-jobs-canada': [
-    { series: 'odd-jobs-apps', role: 'guide' },
-    { series: 'handyman', role: 'guide' },
   ],
   'rover-profile-tips-canada': [{ series: 'dog-walking', role: 'guide' }],
   'etsy-listing-seo-canada': [{ series: 'etsy-shop', role: 'guide' }],
@@ -440,16 +433,6 @@ export function seriesGroupsFor<T extends { slug: string; data: { title: string;
 // Side hustles by city (Oct 2026, batch oct5 set 2). Kept as a separate block to limit merge conflicts.
 Object.assign(SERIES_NAMES, { 'by-city': 'Side hustles by city' });
 Object.assign(EXTRA_MEMBERS, {
-  'best-side-hustles-toronto-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-vancouver-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-calgary-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-montreal-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-ottawa-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-edmonton-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-winnipeg-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-halifax-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-victoria-canada': [{ series: 'by-city', role: 'guide' }],
-  'best-side-hustles-hamilton-canada': [{ series: 'by-city', role: 'guide' }],
 });
 
 // Set D seasonal posts (Nov 2026–Jan 2027), mapped by hand. Kept as a separate block to limit merge conflicts.
@@ -494,17 +477,6 @@ Object.assign(SERIES_NAMES, {
 Object.assign(SERIES_NAMES, { 'by-province': 'Side hustle rules by province' });
 Object.assign(EXTRA_MEMBERS, {
   'side-hustle-rules-by-province-canada': [{ series: 'by-province', role: 'start' }],
-  'side-hustle-rules-ontario-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-british-columbia-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-alberta-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-quebec-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-saskatchewan-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-manitoba-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-nova-scotia-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-new-brunswick-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-prince-edward-island-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-newfoundland-labrador-canada': [{ series: 'by-province', role: 'guide' }],
-  'side-hustle-rules-yukon-nwt-nunavut-canada': [{ series: 'by-province', role: 'guide' }],
 });
 // Province guides are rules references, not tax guides: keep them out of the 'taxes' series box.
 for (const slug of Object.keys(EXTRA_MEMBERS)) {
@@ -525,9 +497,6 @@ EXTRA_MEMBERS['christmas-light-installation-side-hustle-canada'].push({
 });
 
 Object.assign(EXTRA_MEMBERS, {
-  'christmas-light-installation-pricing-canada': [{ series: 'fall-winter', role: 'pricing' }],
-  'christmas-light-installation-startup-costs-canada': [{ series: 'fall-winter', role: 'costs' }],
-  'christmas-light-installation-first-clients-canada': [{ series: 'fall-winter', role: 'first' }],
   'bartending-serving-side-hustle-canada': [{ series: 'fall-winter', role: 'seasonal' }],
   'sports-referee-side-hustle-canada': [{ series: 'fall-winter', role: 'seasonal' }],
   'best-side-hustles-canada': [{ series: 'by-city', role: 'start' }],
@@ -586,7 +555,6 @@ Object.assign(EXTRA_MEMBERS, {
     { series: 'house-cleaning', role: 'guide' },
   ],
   'turo-host-canada': [{ series: 'turo', role: 'start' }],
-  'turo-host-costs-canada': [{ series: 'turo', role: 'costs' }],
   'rent-out-parking-space-canada': [{ series: 'rentals', role: 'start' }],
   'rent-out-storage-space-canada': [{ series: 'rentals', role: 'guide' }],
   'rent-out-room-basement-suite-canada': [{ series: 'rentals', role: 'guide' }],

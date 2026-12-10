@@ -1,56 +1,67 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../lib/site';
+import { CONTACT_FORM_ACTION, SITE } from '../lib/site';
+
+const hasForm = Boolean(CONTACT_FORM_ACTION);
 ---
 <BaseLayout
   title="Contact"
-  description="Contact Make Money Optimizer with topic ideas, corrections, or partnership questions. Simple mailto form for Canadian readers."
+  description="Contact Make Money Optimizer with corrections, Canadian topic requests, calculator embed questions, or partnership inquiries."
 >
   <header class="page-hero">
     <div class="container-narrow">
       <p class="eyebrow">Contact</p>
       <h1>Say hello</h1>
       <p class="lead">
-        Topic ideas, corrections, or partnership notes are welcome. For the fastest path, email us directly.
+        Spotted an outdated CRA figure, want to embed one of our free Canadian calculators, or have
+        a side-hustle topic request? Reach out directly.
       </p>
     </div>
   </header>
 
   <section class="section">
-    <div class="container-narrow">
-      <p>
-        Email: <a href={`mailto:${SITE.email}?subject=Make%20Money%20Optimizer%20inquiry`}>{SITE.email}</a>
-      </p>
-
-      <!-- Placeholder form: posts via mailto until a backend/form service is connected -->
-      <form
-        class="form-stack"
-        style="margin-top:2rem;"
-        method="get"
-        action={`mailto:${SITE.email}`}
-        enctype="text/plain"
-      >
-        <input type="hidden" name="subject" value="Make Money Optimizer inquiry" />
-        <label>
-          Your name
-          <input type="text" name="name" autocomplete="name" required />
-        </label>
-        <label>
-          Your email
-          <input type="email" name="email" autocomplete="email" required />
-        </label>
-        <label>
-          Message
-          <textarea name="body" rows="6" required placeholder="What should we cover next for Canadian side hustlers?"></textarea>
-        </label>
-        <p class="form-hint">
-          This placeholder opens your email client (mailto). We’ll replace it with a hosted form provider later.
+    <div class="container-narrow stack-lg">
+      <div class="callout">
+        <p>
+          <strong>Direct email:</strong>{' '}
+          <a href={`mailto:${SITE.email}?subject=Make%20Money%20Optimizer%20inquiry`}>{SITE.email}</a>
         </p>
-        <button class="btn btn-primary" type="submit">Open email draft</button>
-      </form>
+        <p style="margin-bottom:0;">
+          For corrections, please include the page URL, the figure that changed, and a link to the
+          official Canadian source (CRA, provincial government, or platform help page).
+        </p>
+      </div>
 
-      <p style="margin-top:2rem;">
-        Looking for policies? See <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, and
+      {hasForm && (
+        <form class="form-stack" method="post" action={CONTACT_FORM_ACTION}>
+          <label>
+            Your name
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label>
+            Your email
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="6" required placeholder="What should we cover or update next for Canadian side hustlers?"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+      )}
+
+      <div>
+        <h2>Common reasons readers write</h2>
+        <ul>
+          <li><strong>Fact or rate updates:</strong> provincial minimum wage floors, CRA thresholds, or app fee changes.</li>
+          <li><strong>Calculator embeds &amp; press:</strong> Canadian publishers, educators, and creators may embed any tool in our <a href="/tools/">free tools suite</a> with attribution.</li>
+          <li><strong>Topic requests:</strong> specific Canadian platforms, seasonal services, or tax questions you want broken down.</li>
+        </ul>
+      </div>
+
+      <p>
+        Looking for policies? See <a href="/how-we-create-content/">How we create content</a>,{' '}
+        <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, and{' '}
         <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.
       </p>
     </div>

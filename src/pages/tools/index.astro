@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+
+const title = 'Free Canadian Side Hustle Calculators & Tools';
+const description =
+  'Free browser-based Canadian side-hustle calculators: income & tax set-aside, gig driver real hourly wage, CRA $30,000 GST/HST threshold, freelance rate, and hustle matcher.';
+const path = '/tools/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: path },
+];
+
+const tools = [
+  {
+    badge: 'Tax & take-home',
+    title: 'Side Hustle Income & Tax Calculator (Canada)',
+    href: '/tools/side-hustle-income-calculator/',
+    desc: 'Estimate gross side income, CRA mileage allowance, 2026 federal and provincial tax across all 13 provinces and territories, CPP/QPP, and what to set aside.',
+    cta: 'Open income calculator →',
+  },
+  {
+    badge: 'Gig apps',
+    title: 'Gig Driver Real Hourly Wage Calculator (Canada)',
+    href: '/tools/gig-driver-wage-calculator/',
+    desc: 'Compare DoorDash, Uber Eats, Instacart, Skip, Uber, or Amazon Flex screen pay against vehicle costs, CPP, tax, and Ontario/B.C. minimum wage floors.',
+    cta: 'Calculate real hourly wage →',
+  },
+  {
+    badge: 'CRA $30k rule',
+    title: 'GST/HST $30,000 Rolling Threshold Calculator',
+    href: '/tools/gst-hst-threshold-calculator/',
+    desc: 'Enter your last four calendar quarters of revenue to check the CRA small-supplier test, exact registration trigger date, and provincial GST/HST/QST rates.',
+    cta: 'Check your 4 quarters →',
+  },
+  {
+    badge: 'Freelance pricing',
+    title: 'Canadian Freelance Hourly Rate Calculator',
+    href: '/tools/freelance-rate-calculator/',
+    desc: 'Work backwards from your target after-tax CAD income, unpaid weeks off, non-billable admin time, and provincial tax + CPP/QPP to set a profitable hourly rate.',
+    cta: 'Set your hourly rate →',
+  },
+  {
+    badge: '60-second quiz',
+    title: 'Canadian Side Hustle Matcher Quiz',
+    href: '/tools/side-hustle-matcher/',
+    desc: 'Answer five quick questions about your weekly hours, startup budget, vehicle, and skills to get ranked Canadian side-hustle matches with guides and costs.',
+    cta: 'Take the 60-second quiz →',
+  },
+  {
+    badge: 'Printable PDF',
+    title: 'Free Canadian Side Hustle Tax Checklist',
+    href: '/free-side-hustle-tax-checklist/',
+    desc: 'A printable, CRA-sourced checklist covering record keeping, Form T2125, deductions, the $30,000 GST/HST rule, CPP, instalments, and filing deadlines.',
+    cta: 'Get the free PDF →',
+  },
+  {
+    badge: 'Side-by-side',
+    title: 'The Take-Home Ticket: Hustles Compared',
+    href: '/side-hustles/take-home-ticket/',
+    desc: 'See how Canadian side hustles stack up per hour after fees, vehicle wear, and tax set-asides, with illustrative models and reported figures clearly labelled.',
+    cta: 'View Take-Home Tickets →',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url,
+    inLanguage: 'en-CA',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: tools.length,
+      itemListElement: tools.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: t.title,
+        url: `${SITE.url}${t.href}`,
+      })),
+    },
+  },
+  breadcrumbJsonLd(crumbs, SITE.url),
+];
+---
+<BaseLayout title={title} description={description} ogImage="/og/tool-hub.png" jsonLd={jsonLd}>
+  <header class="page-hero">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <p class="eyebrow">Free Canadian tools</p>
+      <h1>Side Hustle Calculators &amp; Tools for Canadians</h1>
+      <p class="lead">
+        Every tool runs entirely in your browser — nothing you enter is sent to a server. Tax brackets,
+        CPP/QPP rules, mileage allowances, and GST/HST thresholds are sourced directly from canada.ca
+        and provincial government pages.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid cols-3">
+        {tools.map((t) => (
+          <a class="card" href={t.href}>
+            <span class="badge">{t.badge}</span>
+            <h2>{t.title}</h2>
+            <p>{t.desc}</p>
+            <span class="card-link">{t.cta}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container-narrow prose">
+      <h2>Embed any calculator on your Canadian site or newsletter</h2>
+      <p>
+        Canadian personal finance blogs, educators, career centres, and creator newsletters are welcome
+        to embed any of our calculators for free using the copy-and-paste iframe snippet at the bottom of
+        each calculator page. Each embed runs client-side with zero tracking cookies and stays updated
+        with current CRA rates.
+      </p>
+      <p>
+        Need a custom preset or spot a provincial rule change? Let us know on the{' '}
+        <a href="/contact/">contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

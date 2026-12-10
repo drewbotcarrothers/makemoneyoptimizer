@@ -7,11 +7,20 @@ import { getPublishedArticles } from '../../lib/articles';
 import { CATEGORIES_INDEX, categoryCounts, categoryHref } from '../../lib/categories';
 
 const articles = await getPublishedArticles();
-const allTags = [...new Set(articles.flatMap((a) => a.data.tags || []))].sort();
 const cats = categoryCounts(articles);
+const PREVIEW_PER_CATEGORY = 6;
 const groups = cats
-  .map((c) => ({ ...c, posts: articles.filter((a) => a.data.category === c.slug) }))
-  .filter((g) => g.posts.length > 0);
+  .map((c) => {
+    const catPosts = articles.filter((a) => a.data.category === c.slug);
+    const bySlug = new Map(catPosts.map((a) => [a.slug, a]));
+    const popularPosts = c.popular
+      .map((slug) => bySlug.get(slug))
+      .filter((a): a is (typeof catPosts)[number] => Boolean(a));
+    const seen = new Set(popularPosts.map((a) => a.slug));
+    const preview = [...popularPosts, ...catPosts.filter((a) => !seen.has(a.slug))].slice(0, PREVIEW_PER_CATEGORY);
+    return { ...c, totalCount: catPosts.length, preview };
+  })
+  .filter((g) => g.totalCount > 0);
 
 const pageJsonLd = {
   '@context': 'https://schema.org',
@@ -32,15 +41,17 @@ const pageJsonLd = {
       <p class="eyebrow">Side Hustles hub</p>
       <h1>Find a side hustle that fits your life</h1>
       <p class="lead">
-        Explore online and offline options with clear trade-offs. Jump to a category below, or filter by tag,
-        then use related reads to keep browsing.
+        Explore online and offline Canadian options with dated CAD costs and clear trade-offs. Search
+        all {articles.length} guides instantly below, or jump straight into a category hub.
       </p>
       <p class="lead">
-        If you already know the season, start with <a href="/side-hustles/best-winter-side-hustles-canada/">winter side hustles</a>, <a href="/side-hustles/snow-removal-side-hustle-canada/">snow removal</a>, and the <a href="/side-hustles/snow-blower-buying-guide-canada/">snow blower buying guide</a>. A sidewalk route without a truck is <a href="/side-hustles/dog-walking-side-hustle-canada/">dog walking</a>. Couriers should read <a href="/side-hustles/uber-eats-vs-doordash-vs-skip-canada/">Uber Eats vs DoorDash vs Skip</a> and <a href="/side-hustles/t4a-t5018-platform-slips-side-hustle-canada/">platform slips</a> before filing. The record list is the <a href="/free-side-hustle-tax-checklist/">free tax checklist</a>, and a pitch that asks you to pay for a job belongs in <a href="/side-hustles/side-hustle-scams-canada/">side hustle scams</a>.
+        Not sure where to start? Try the <a href="/tools/side-hustle-matcher/">60-second hustle matcher</a>,
+        estimate real net pay with the <a href="/tools/side-hustle-income-calculator/">income &amp; tax calculator</a>,
+        or compare real hourly rates in the <a href="/side-hustles/take-home-ticket/">Take-Home Ticket</a>.
       </p>
       <div class="btn-group" style="margin-top:1rem;">
-        <a class="btn btn-primary" href="/guides/">Prefer how-to guides?</a>
-        <a class="btn btn-secondary" href="/about/">Why we write this way</a>
+        <a class="btn btn-primary" href="/tools/side-hustle-matcher/">Find your hustle (60-sec quiz)</a>
+        <a class="btn btn-secondary" href="/guides/">Prefer how-to guides?</a>
       </div>
     </div>
   </header>
@@ -49,6 +60,20 @@ const pageJsonLd = {
 
   <section class="section">
     <div class="container">
+      <div class="hub-search" role="search">
+        <label class="filter-label" for="hub-search-input">Search all {articles.length} Canadian guides</label>
+        <input
+          id="hub-search-input"
+          type="search"
+          class="hub-search-input"
+          placeholder="Try: DoorDash, snow removal, Etsy, bookkeeping, GST/HST, Toronto..."
+          autocomplete="off"
+          data-hub-search
+        />
+        <p class="muted hub-search-status" data-hub-search-status hidden></p>
+        <div class="card-grid cols-3" data-hub-search-results hidden></div>
+      </div>
+
       <p class="filter-label" id="category-chips-label">Browse by category</p>
       <nav class="filter-bar category-chips" aria-labelledby="category-chips-label">
         {cats.map((c) => (
@@ -59,103 +84,132 @@ const pageJsonLd = {
         <a class="chip" href={CATEGORIES_INDEX}>All categories →</a>
       </nav>
 
-      <details class="tag-filter-details">
-        <summary class="filter-label">Filter by tag</summary>
-        <div class="filter-bar" role="navigation" aria-label="Filter by tag" data-tag-filters>
-          <button type="button" class="chip is-active" data-tag="all" aria-pressed="true">All</button>
-          {allTags.map((tag) => (
-            <button type="button" class="chip" data-tag={tag} aria-pressed="false">#{tag}</button>
-          ))}
-        </div>
-      </details>
-
       <div data-article-groups>
         {groups.map((g) => (
-          <section class="category-group" id={g.slug} aria-labelledby={`group-${g.slug}`} data-category-group>
+          <section class="category-group" id={g.slug} aria-labelledby={`group-${g.slug}`}>
             <div class="category-group-header">
               <div>
                 <h2 id={`group-${g.slug}`}><span aria-hidden="true">{g.emoji}</span> {g.name}</h2>
                 <p>{g.description}</p>
               </div>
               <a class="card-link" href={categoryHref(g.slug)}>
-                View all {g.posts.length} in {g.name} →
+                View all {g.totalCount} in {g.name} →
               </a>
             </div>
             <div class="card-grid cols-3">
-              {g.posts.map((a) => (
-                <div data-tags={(a.data.tags || []).join(',')} data-article-item>
-                  <ArticleCard
-                    href={`/side-hustles/${a.slug}/`}
-                    title={a.data.title}
-                    description={a.data.description}
-                    category={a.data.category}
-                    tags={a.data.tags}
-                    sample={a.data.sample}
-                    date={a.data.pubDate}
-                  />
-                </div>
+              {g.preview.map((a) => (
+                <ArticleCard
+                  href={`/side-hustles/${a.slug}/`}
+                  title={a.data.title}
+                  description={a.data.description}
+                  category={a.data.category}
+                  tags={a.data.tags}
+                  sample={a.data.sample}
+                  date={a.data.pubDate}
+                />
               ))}
             </div>
           </section>
         ))}
       </div>
-      <p class="muted" data-empty-filter hidden>No articles match that tag. Choose All to reset.</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0;">
     <div class="container">
-      <Newsletter heading="New hustle breakdowns in your inbox (soon)" />
+      <Newsletter />
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const bar = document.querySelector('[data-tag-filters]');
-  const root = document.querySelector('[data-article-groups]');
-  const empty = document.querySelector('[data-empty-filter]');
-  if (bar && root) {
-    const chips = Array.from(bar.querySelectorAll('[data-tag]'));
-    const groups = Array.from(root.querySelectorAll('[data-category-group]')) as HTMLElement[];
+  const input = document.querySelector<HTMLInputElement>('[data-hub-search]');
+  const status = document.querySelector<HTMLElement>('[data-hub-search-status]');
+  const results = document.querySelector<HTMLElement>('[data-hub-search-results]');
+  const groups = document.querySelector<HTMLElement>('[data-article-groups]');
 
-    const apply = (tag: string) => {
-      let visible = 0;
-      groups.forEach((group) => {
-        let inGroup = 0;
-        group.querySelectorAll<HTMLElement>('[data-article-item]').forEach((card) => {
-          const tags = (card.getAttribute('data-tags') || '').split(',').filter(Boolean);
-          const show = tag === 'all' || tags.includes(tag);
-          card.toggleAttribute('hidden', !show);
-          if (show) inGroup += 1;
-        });
-        group.toggleAttribute('hidden', inGroup === 0);
-        visible += inGroup;
-      });
-      chips.forEach((chip) => {
-        const active = chip.getAttribute('data-tag') === tag;
-        chip.classList.toggle('is-active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
-      if (empty) empty.toggleAttribute('hidden', visible !== 0);
+  type PostEntry = {
+    title: string;
+    description: string;
+    slug: string;
+    categoryName: string;
+    tags: string[];
+  };
 
-      const url = new URL(window.location.href);
-      if (tag === 'all') url.searchParams.delete('tag');
-      else url.searchParams.set('tag', tag);
-      window.history.replaceState({}, '', url);
-    };
+  let cache: PostEntry[] | null = null;
+  let loading = false;
 
-    bar.addEventListener('click', (event) => {
-      const target = event.target as HTMLElement | null;
-      const chip = target?.closest('[data-tag]') as HTMLElement | null;
-      if (!chip) return;
-      apply(chip.getAttribute('data-tag') || 'all');
-    });
-
-    const initial = new URL(window.location.href).searchParams.get('tag') || 'all';
-    if (initial !== 'all') {
-      const details = bar.closest('details');
-      if (details) details.open = true;
+  async function loadPosts(): Promise<PostEntry[]> {
+    if (cache) return cache;
+    if (loading) return [];
+    loading = true;
+    try {
+      const res = await fetch('/posts.json');
+      const data = await res.json();
+      cache = Array.isArray(data.posts) ? data.posts : [];
+    } catch {
+      cache = [];
+    } finally {
+      loading = false;
     }
-    apply(initial);
+    return cache;
+  }
+
+  function escapeHtml(s: string) {
+    return s.replace(/[&<>"']/g, (ch) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch),
+    );
+  }
+
+  async function runSearch(raw: string) {
+    if (!status || !results || !groups) return;
+    const q = raw.trim().toLowerCase();
+    if (!q) {
+      status.hidden = true;
+      results.hidden = true;
+      results.innerHTML = '';
+      groups.hidden = false;
+      return;
+    }
+    const posts = await loadPosts();
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits = posts.filter((p) => {
+      const hay = `${p.title} ${p.description} ${p.categoryName} ${(p.tags || []).join(' ')}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    groups.hidden = true;
+    status.hidden = false;
+    status.textContent = hits.length
+      ? `Showing ${Math.min(hits.length, 30)} of ${hits.length} matching guides for "${raw.trim()}".`
+      : `No guides matched "${raw.trim()}". Try a broader keyword or browse a category below.`;
+    results.hidden = hits.length === 0;
+    results.replaceChildren();
+    for (const p of hits.slice(0, 30)) {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.setAttribute('href', `/side-hustles/${encodeURIComponent(p.slug)}/`);
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = p.categoryName;
+      const h3 = document.createElement('h3');
+      h3.textContent = p.title;
+      const desc = document.createElement('p');
+      desc.textContent = p.description;
+      const cta = document.createElement('span');
+      cta.className = 'card-link';
+      cta.textContent = 'Read guide →';
+      a.append(badge, h3, desc, cta);
+      results.append(a);
+    }
+  }
+
+  if (input) {
+    input.addEventListener('focus', () => { loadPosts(); }, { once: true });
+    input.addEventListener('input', () => { runSearch(input.value); });
+    const initialTag = new URL(window.location.href).searchParams.get('tag');
+    if (initialTag) {
+      input.value = initialTag.replace(/-/g, ' ');
+      runSearch(input.value);
+    }
   }
 </script>

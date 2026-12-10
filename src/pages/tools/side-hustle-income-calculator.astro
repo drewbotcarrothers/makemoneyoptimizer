@@ -37,7 +37,12 @@ const checked = new Date(`${AS_OF}T00:00:00`).toLocaleDateString('en-CA', {
 });
 ---
 
-<BaseLayout title={title} description={description} jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tool-income-calculator.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
   <header class="page-hero">
     <div class="container-narrow">
       <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>

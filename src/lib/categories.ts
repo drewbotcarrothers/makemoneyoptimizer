@@ -45,7 +45,6 @@ export const CATEGORIES: readonly Category[] = [
       'food-delivery-side-hustle-canada',
       'rideshare-driving-side-hustle-canada',
       'uber-eats-vs-doordash-vs-skip-canada',
-      'food-delivery-pricing-canada',
       'grocery-shopping-side-hustle-canada',
     ],
   },

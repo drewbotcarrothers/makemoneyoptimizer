@@ -32,7 +32,12 @@ const pageJsonLd = {
   citation: order.map((k) => SOURCES[k].url),
 };
 ---
-<BaseLayout title={title} description={description} jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tax-checklist.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
   <header class="page-hero">
     <div class="container-narrow">
       <div class="no-print"><Breadcrumbs crumbs={crumbs} /></div>

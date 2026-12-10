@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "indexnow": "node scripts/indexnow.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "audit:consolidation": "node scripts/audit-consolidation.mjs",
+    "og:generate": "python3 scripts/generate-og-images.py"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.1",

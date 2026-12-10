@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { sources = [] } = Astro.props;
+const isSponsoredUrl = (url: string) => /[?&](tag|ref|aff_id|utm_affiliate)=/i.test(url);
 ---
 
 {
@@ -24,7 +25,10 @@ const { sources = [] } = Astro.props;
       <ul>
         {sources.map((source) => (
           <li>
-            <a href={source.url} rel="noopener noreferrer">
+            <a
+              href={source.url}
+              rel={isSponsoredUrl(source.url) ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer'}
+            >
               {source.title}
             </a>
             <span> — {source.publisher}</span>

@@ -1,31 +1,50 @@
 ---
+import { AUTHOR, NEWSLETTER_FORM_ACTION } from '../lib/site';
+
 interface Props {
   heading?: string;
 }
-const { heading = 'Get practical Canadian side-income tips' } = Astro.props;
+const { heading = 'Free Canadian Side Hustle Toolkit' } = Astro.props;
+const liveForm = Boolean(NEWSLETTER_FORM_ACTION);
 ---
-<!-- NEWSLETTER STUB: wire to email provider (Buttondown, ConvertKit, Mailchimp) later -->
 <section class="newsletter" aria-labelledby="newsletter-heading">
-  <h2 id="newsletter-heading">{heading}</h2>
-  <p>
-    Occasional notes on ethical side hustles, tools worth testing, and Canadian tax/admin basics.
-    No spam, no “get rich” pitches. Signup coming soon — leave your email to join the waitlist UI.
-  </p>
-  <form class="newsletter-form" action="#" method="post" onsubmit="return false;">
-    <label class="sr-only" for="newsletter-email">Email address</label>
-    <input
-      id="newsletter-email"
-      type="email"
-      name="email"
-      placeholder="you@example.ca"
-      autocomplete="email"
-      required
-      disabled
-      aria-describedby="newsletter-note"
-    />
-    <button type="submit" disabled>Notify me (soon)</button>
-  </form>
-  <p id="newsletter-note" class="newsletter-note">
-    Placeholder form — not collecting emails yet. We’ll enable this when a provider is connected.
-  </p>
+  <h2 id="newsletter-heading">{liveForm ? heading : 'Run your numbers before you start'}</h2>
+  {liveForm ? (
+    <>
+      <p>
+        Practical notes on Canadian side hustles, CRA threshold changes, and new free calculators.
+        No spam, no “get rich” pitches.
+      </p>
+      <form class="newsletter-form" action={NEWSLETTER_FORM_ACTION} method="post">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input
+          id="newsletter-email"
+          type="email"
+          name="email"
+          placeholder="you@example.ca"
+          autocomplete="email"
+          required
+        />
+        <button type="submit">Get free guides</button>
+      </form>
+      <p class="newsletter-note">Unsubscribe any time. Canadian privacy-friendly updates only.</p>
+    </>
+  ) : (
+    <>
+      <p>
+        Skip the guesswork. Estimate your real after-tax take-home pay in your province, grab the printable
+        CRA side-hustle tax checklist, or match a hustle to your weekly schedule — all free in your browser.
+      </p>
+      <div class="btn-group" style="margin-top:1rem;">
+        <a class="btn btn-primary" href="/tools/side-hustle-income-calculator/">Income &amp; tax calculator</a>
+        <a class="btn btn-secondary" href="/free-side-hustle-tax-checklist/">Free CRA tax checklist (PDF)</a>
+        <a class="btn btn-secondary" href="/tools/side-hustle-matcher/">60-second hustle matcher</a>
+      </div>
+      <p class="newsletter-note">
+        Prefer updates? Subscribe on{' '}
+        <a href={AUTHOR.youtube.href} rel="noopener noreferrer">YouTube</a> or follow the{' '}
+        <a href="/rss.xml">RSS feed</a>.
+      </p>
+    </>
+  )}
 </section>

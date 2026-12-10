@@ -9,6 +9,7 @@ import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import GuideSeries from '../components/GuideSeries.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import ToolCallout from '../components/ToolCallout.astro';
 import { AUTHOR, SITE, authorSameAs, authorUrl } from '../lib/site';
 import { getPublishedArticles, relatedArticles } from '../lib/articles';
 import { breadcrumbJsonLd, categoryHref, getCategory } from '../lib/categories';
@@ -85,7 +86,16 @@ const crumbs = [
   { name: cat.name, href: catHref },
   { name: title, href: `/side-hustles/${slug}/` },
 ];
-const image = new URL('/og-default.svg', SITE.url).toString();
+const ogImagePath = youtubeId
+  ? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`
+  : `/og/cat-${cat.slug}.png`;
+const image = new URL(ogImagePath, SITE.url).toString();
+const imageObject = {
+  '@type': 'ImageObject',
+  url: image,
+  width: youtubeId ? 1280 : 1200,
+  height: youtubeId ? 720 : 630,
+};
 const dateModified = updatedDate || pubDate;
 
 const formatDate = (date: Date) =>
@@ -96,7 +106,7 @@ const articleJsonLd = {
   '@type': 'BlogPosting',
   headline: title,
   description,
-  image,
+  image: imageObject,
   datePublished: pubDate.toISOString(),
   dateModified: dateModified.toISOString(),
   author: {
@@ -163,6 +173,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
   title={title}
   description={description}
   ogType="article"
+  ogImage={ogImagePath}
   author={AUTHOR.name}
   publishedTime={pubDate.toISOString()}
   modifiedTime={dateModified.toISOString()}
@@ -203,7 +214,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
       {tags.length > 0 && (
         <div class="card-meta" style="margin-top:1rem;">
           {tags.map((tag) => (
-            <a class="chip" href={`/side-hustles/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+            <span class="chip">#{tag}</span>
           ))}
         </div>
       )}
@@ -229,6 +240,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
         </section>
       )}
       <slot />
+      <ToolCallout category={cat.slug} slug={slug} tags={tags} />
       <GuideSeries groups={seriesGroups} currentSlug={slug} />
       <Sources sources={sources} />
       <AffiliateDisclosure />
