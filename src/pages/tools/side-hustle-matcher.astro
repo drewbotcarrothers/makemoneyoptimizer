@@ -4,9 +4,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../lib/site';
 import { breadcrumbJsonLd } from '../../lib/categories';
 
-const title = 'Canadian Side Hustle Matcher Quiz (60 Seconds)';
+const title = 'Side Hustle Matcher Quiz (60 Seconds)';
 const description =
-  'Answer 5 quick questions about your weekly hours, startup budget, vehicle, and skills to find the best-fit Canadian side hustles with step-by-step guides.';
+  'Answer 5 quick questions about your weekly hours, startup budget, vehicle, and skills to match with the highest-upside side hustles and field playbooks.';
 const path = '/tools/side-hustle-matcher/';
 const url = `${SITE.url}${path}`;
 const crumbs = [
@@ -17,238 +17,134 @@ const crumbs = [
 
 const CATALOG = [
   {
-    name: 'Food Delivery (DoorDash / Uber Eats / Skip)',
-    slug: 'food-delivery-side-hustle-canada',
+    name: 'DoorDash & Food Delivery',
+    href: '/side-hustles/doordash-side-hustle/',
     calc: '/tools/gig-driver-wage-calculator/',
     budget: 'low',
     speed: 'fast',
     location: 'driving',
     skills: ['driving', 'hands-on'],
     minHours: 4,
-    costBand: '$0–$100 CAD',
+    costBand: '$0–$50',
     timeToPay: 'Days (first week)',
-    why: 'Fastest way to test extra cash on your own schedule if you already own a fuel-efficient car or e-bike in a busy zone.',
+    why: 'Fastest on-demand cash if you own a fuel-efficient car or e-bike and work dinner/weekend rushes with strict $/mile filters.',
   },
   {
-    name: 'Grocery Shopping (Instacart)',
-    slug: 'grocery-shopping-side-hustle-canada',
-    calc: '/tools/gig-driver-wage-calculator/',
+    name: 'Residential House Cleaning',
+    href: '/side-hustles/house-cleaning-side-hustle/',
+    calc: '/tools/freelance-rate-calculator/',
     budget: 'low',
     speed: 'fast',
-    location: 'driving',
-    skills: ['driving', 'organizing'],
-    minHours: 4,
-    costBand: '$0–$60 CAD',
-    timeToPay: 'Days (first week)',
-    why: 'Less driving per hour than restaurant delivery, with higher batch payouts on weekends and winter storms.',
+    location: 'local',
+    skills: ['hands-on', 'organizing'],
+    minHours: 6,
+    costBand: '$100–$300',
+    timeToPay: '1–2 weeks',
+    why: 'One of the highest-paying solo side hustles ($35–$65/hr direct) once you convert clients into bi-weekly flat-rate schedules.',
   },
   {
     name: 'Dog Walking & Pet Sitting',
-    slug: 'dog-walking-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
+    href: '/side-hustles/dog-walking-side-hustle/',
+    calc: '/tools/freelance-rate-calculator/',
     budget: 'low',
     speed: 'fast',
     location: 'local',
     skills: ['hands-on', 'people'],
     minHours: 4,
-    costBand: '$70–$250 CAD',
+    costBand: '$50–$200',
     timeToPay: '1–2 weeks',
-    why: 'Low startup kit, no car required in dense neighbourhoods, and repeat weekly clients build predictable cash flow.',
+    why: 'Start via Rover or neighbourhood referrals, price for quality owners, and build a walkable recurring midday route.',
+  },
+  {
+    name: 'Facebook Marketplace Flipping',
+    href: '/side-hustles/facebook-marketplace-flipping/',
+    calc: '/tools/side-hustle-matcher/',
+    budget: 'low',
+    speed: 'fast',
+    location: 'local',
+    skills: ['hands-on', 'organizing'],
+    minHours: 5,
+    costBand: '$0–$200',
+    timeToPay: 'Days',
+    why: 'Start free with household items or curb alerts, then flip high-demand furniture, tools, and fitness gear locally or onto eBay.',
+  },
+  {
+    name: 'Etsy Digital Products & Utility Templates',
+    href: '/side-hustles/etsy-digital-products/',
+    calc: '/tools/freelance-rate-calculator/',
+    budget: 'low',
+    speed: 'compound',
+    location: 'remote',
+    skills: ['creative', 'tech', 'organizing'],
+    minHours: 6,
+    costBand: '$15–$100',
+    timeToPay: '1–3 months',
+    why: 'High margins with zero inventory when you target boring business/spreadsheet utility niches and sell bundles instead of $3 printables.',
   },
   {
     name: 'Snow Removal (Seasonal Route)',
-    slug: 'snow-removal-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
+    href: '/side-hustles/snow-removal-side-hustle-canada/',
+    calc: '/tools/freelance-rate-calculator/',
     budget: 'medium',
     speed: 'fast',
     location: 'local',
     skills: ['hands-on'],
     minHours: 5,
-    costBand: '$100–$1,200 CAD',
+    costBand: '$100–$1,200',
     timeToPay: '1–2 weeks',
     why: 'High hourly return per driveway when clustered on one block; seasonal contracts smooth out light snowfall weeks.',
   },
   {
-    name: 'House Cleaning',
-    slug: 'house-cleaning-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'low',
-    speed: 'fast',
-    location: 'local',
-    skills: ['hands-on', 'organizing'],
-    minHours: 6,
-    costBand: '$120–$350 CAD',
-    timeToPay: '1–2 weeks',
-    why: 'Strong hourly pay ($35–$55+/hr direct) and recurring bi-weekly residential clients without needing a trade licence.',
-  },
-  {
-    name: 'Handyman & Odd Jobs',
-    slug: 'handyman-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'medium',
-    speed: 'fast',
-    location: 'local',
-    skills: ['hands-on'],
-    minHours: 5,
-    costBand: '$150–$600 CAD',
-    timeToPay: '1–2 weeks',
-    why: 'High demand for furniture assembly, TV mounting, caulking, and drywall patches using tools you may already own.',
-  },
-  {
-    name: 'Lawn Care & Yard Maintenance',
-    slug: 'lawn-care-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'medium',
-    speed: 'fast',
-    location: 'local',
-    skills: ['hands-on'],
-    minHours: 6,
-    costBand: '$300–$1,500 CAD',
-    timeToPay: '1–2 weeks',
-    why: 'Weekly recurring routes from spring through fall; easy to pair with snow removal in winter.',
-  },
-  {
-    name: 'Online Tutoring (Math, English, French, Test Prep)',
-    slug: 'online-tutoring-side-hustle-canada',
-    calc: '/tools/freelance-rate-calculator/',
-    budget: 'zero',
-    speed: 'fast',
-    location: 'remote',
-    skills: ['writing', 'people'],
-    minHours: 4,
-    costBand: '$0–$80 CAD',
-    timeToPay: '1–3 weeks',
-    why: 'Zero startup cost, high Canadian demand around school terms and French immersion, and strong hourly pay once direct.',
-  },
-  {
-    name: 'Freelance Writing & Content',
-    slug: 'freelance-writing-side-hustle-canada',
+    name: 'Online Freelancing (Writing, VA, Bookkeeping, Tutoring)',
+    href: '/side-hustles/category/freelancing/',
     calc: '/tools/freelance-rate-calculator/',
     budget: 'zero',
     speed: 'medium',
+    location: 'remote',
+    skills: ['writing', 'organizing', 'people', 'creative'],
+    minHours: 6,
+    costBand: '$0–$100',
+    timeToPay: '2–6 weeks',
+    why: 'Zero startup overhead from home — specialize in one clear B2B deliverable to escape race-to-the-bottom marketplaces.',
+  },
+  {
+    name: 'SEO Blogging & Content Creation (YouTube / UGC)',
+    href: '/side-hustles/seo-blogging-side-hustle-canada/',
+    calc: '/tools/freelance-rate-calculator/',
+    budget: 'low',
+    speed: 'compound',
     location: 'remote',
     skills: ['writing', 'creative'],
-    minHours: 6,
-    costBand: '$0–$100 CAD',
-    timeToPay: '2–6 weeks',
-    why: 'Start with zero overhead from home; scales well when specialized in B2B, finance, or technical topics.',
-  },
-  {
-    name: 'Virtual Assistant (Admin & Ops)',
-    slug: 'virtual-assistant-side-hustle-canada',
-    calc: '/tools/freelance-rate-calculator/',
-    budget: 'zero',
-    speed: 'medium',
-    location: 'remote',
-    skills: ['organizing', 'people'],
-    minHours: 6,
-    costBand: '$0–$100 CAD',
-    timeToPay: '2–4 weeks',
-    why: 'Turns everyday inbox, calendar, and spreadsheet skills into recurring monthly retainers for small businesses.',
-  },
-  {
-    name: 'Freelance Bookkeeping',
-    slug: 'freelance-bookkeeping-side-hustle-canada',
-    calc: '/tools/freelance-rate-calculator/',
-    budget: 'low',
-    speed: 'medium',
-    location: 'remote',
-    skills: ['organizing', 'tech'],
-    minHours: 6,
-    costBand: '$0–$300 CAD',
-    timeToPay: '3–8 weeks',
-    why: 'Sticky monthly retainers with Canadian small businesses once you learn QuickBooks Online, Xero, or Wave.',
-  },
-  {
-    name: 'Zapier & Workflow Automation',
-    slug: 'zapier-automation-side-hustle-canada',
-    calc: '/tools/freelance-rate-calculator/',
-    budget: 'zero',
-    speed: 'medium',
-    location: 'remote',
-    skills: ['tech', 'organizing'],
-    minHours: 6,
-    costBand: '$0–$100 CAD',
-    timeToPay: '3–6 weeks',
-    why: 'High project rates helping small businesses connect forms, CRMs, invoices, and spreadsheets without writing full apps.',
-  },
-  {
-    name: 'Social Media Management',
-    slug: 'social-media-manager-side-hustle-canada',
-    calc: '/tools/freelance-rate-calculator/',
-    budget: 'zero',
-    speed: 'medium',
-    location: 'remote',
-    skills: ['creative', 'writing', 'people'],
-    minHours: 6,
-    costBand: '$0–$100 CAD',
-    timeToPay: '2–6 weeks',
-    why: 'Local Canadian businesses gladly pay monthly retainers for consistent short-form video, Reels, and Google updates.',
-  },
-  {
-    name: 'Facebook Marketplace Flipping',
-    slug: 'facebook-marketplace-flipping-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'low',
-    speed: 'fast',
-    location: 'local',
-    skills: ['hands-on', 'organizing'],
-    minHours: 5,
-    costBand: '$50–$300 CAD',
-    timeToPay: 'Days to 2 weeks',
-    why: 'Start by selling unused household items for $0, then reinvest into local tools, furniture, or seasonal gear flips.',
-  },
-  {
-    name: 'Etsy Shop / Digital Printables',
-    slug: 'etsy-shop-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'low',
-    speed: 'compound',
-    location: 'remote',
-    skills: ['creative', 'tech'],
-    minHours: 6,
-    costBand: '$30–$200 CAD',
-    timeToPay: '1–3 months',
-    why: 'Build digital templates or niche goods once and sell repeatedly across Canada and the US with minimal ongoing fulfilment.',
-  },
-  {
-    name: 'Notion Templates & Digital Products',
-    slug: 'notion-templates-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'zero',
-    speed: 'compound',
-    location: 'remote',
-    skills: ['tech', 'organizing', 'creative'],
-    minHours: 5,
-    costBand: '$0–$60 CAD',
-    timeToPay: '1–3 months',
-    why: 'Near-zero marginal cost and global reach; pairs naturally with short-form video or YouTube tutorials.',
-  },
-  {
-    name: 'AI Data Annotation & Evaluation',
-    slug: 'ai-data-annotation-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'zero',
-    speed: 'fast',
-    location: 'remote',
-    skills: ['writing', 'tech'],
-    minHours: 4,
-    costBand: '$0 CAD',
-    timeToPay: '1–3 weeks',
-    why: 'Flexible remote task work with zero client pitching once you pass a platform assessment (work availability fluctuates).',
-  },
-  {
-    name: 'YouTube / Niche Content Channel',
-    slug: 'youtube-side-hustle-canada',
-    calc: '/tools/side-hustle-income-calculator/',
-    budget: 'low',
-    speed: 'compound',
-    location: 'remote',
-    skills: ['creative', 'writing'],
     minHours: 8,
-    costBand: '$0–$250 CAD',
-    timeToPay: '6–12+ months',
-    why: 'Slowest to first dollar, highest long-term ceiling via AdSense, sponsorships, and digital products.',
+    costBand: '$50–$200',
+    timeToPay: '3–12 months',
+    why: 'Slowest to first dollar, highest long-term compounding upside via brand deals, affiliate tools, and owned audiences.',
+  },
+  {
+    name: 'AI Automation, Data Annotation & Paid Research',
+    href: '/side-hustles/category/tech-ai-assets/',
+    calc: '/tools/freelance-rate-calculator/',
+    budget: 'zero',
+    speed: 'medium',
+    location: 'remote',
+    skills: ['tech', 'writing', 'organizing'],
+    minHours: 5,
+    costBand: '$0–$100',
+    timeToPay: '1–4 weeks',
+    why: 'Flexible remote income ranging from Prolific/DataAnnotation task pay to high-ticket Zapier/n8n workflow automation.',
+  },
+  {
+    name: 'Local SEO & Social Media Management',
+    href: '/side-hustles/category/marketing-sales/',
+    calc: '/tools/freelance-rate-calculator/',
+    budget: 'zero',
+    speed: 'medium',
+    location: 'remote',
+    skills: ['creative', 'people', 'writing'],
+    minHours: 6,
+    costBand: '$0–$100',
+    timeToPay: '2–6 weeks',
+    why: 'Monthly retainers ($400–$1,500+/client) helping local businesses fix Google Business Profiles and post consistent content.',
   },
 ];
 
@@ -261,8 +157,8 @@ const pageJsonLd = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
   isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' },
-  inLanguage: 'en-CA',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  inLanguage: 'en',
   provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
 };
 ---
@@ -275,11 +171,11 @@ const pageJsonLd = {
   <header class="page-hero">
     <div class="container-narrow">
       <Breadcrumbs crumbs={crumbs} />
-      <p class="eyebrow">Interactive Canadian matcher</p>
-      <h1>Find Your Best-Fit Canadian Side Hustle in 60 Seconds</h1>
+      <p class="eyebrow">Interactive matcher</p>
+      <h1>Find Your Best-Fit Side Hustle in 60 Seconds</h1>
       <p class="lead">
-        Pick the five options that match your week right now. We rank practical Canadian side hustles
-        by fit — with startup CAD budgets, realistic time to first dollar, and step-by-step guides.
+        Pick the five options that fit your week right now. We rank real, proven side hustles by
+        fit — with realistic startup budgets, speed to first dollar, and Field Playbooks.
       </p>
     </div>
   </header>
@@ -291,18 +187,18 @@ const pageJsonLd = {
           <span>1. Where do you want to work?</span>
           <select name="location">
             <option value="remote" selected>From home / online (laptop)</option>
-            <option value="local">In my neighbourhood (no car required / local)</option>
-            <option value="driving">Driving / delivery (I have a car or e-bike)</option>
+            <option value="local">Locally in my neighbourhood</option>
+            <option value="driving">Driving / delivery (car or e-bike)</option>
             <option value="any">Open to anything</option>
           </select>
         </label>
 
         <label>
-          <span>2. Startup budget (CAD)</span>
+          <span>2. Startup budget</span>
           <select name="budget">
             <option value="zero">$0 — must start completely free</option>
-            <option value="low" selected>Under $250 CAD</option>
-            <option value="medium">Up to $1,500 CAD for gear/tools</option>
+            <option value="low" selected>Under $250</option>
+            <option value="medium">Up to $1,500 for gear/tools</option>
           </select>
         </label>
 
@@ -318,12 +214,12 @@ const pageJsonLd = {
         <label>
           <span>4. Strongest skill or preference</span>
           <select name="skill">
-            <option value="organizing" selected>Organizing, admin, spreadsheets, details</option>
+            <option value="organizing" selected>Organizing, admin, details</option>
             <option value="writing">Writing, teaching, explaining</option>
-            <option value="hands-on">Hands-on, outdoors, physical work</option>
+            <option value="hands-on">Hands-on, physical, local work</option>
             <option value="tech">Tech, automation, software</option>
-            <option value="creative">Design, video, marketing, creative</option>
-            <option value="people">Working directly with people / pets</option>
+            <option value="creative">Design, video, marketing</option>
+            <option value="people">Working with people / pets</option>
             <option value="driving">Driving &amp; flexible app shifts</option>
           </select>
         </label>
@@ -344,12 +240,11 @@ const pageJsonLd = {
 
   <section class="section section-muted">
     <div class="container-narrow prose">
-      <h2>Next step after picking one hustle</h2>
+      <h2>Pick one hustle — execute for 30 days</h2>
       <p>
-        Pick <strong>one</strong> hustle for 30 days instead of juggling three at once. Before you buy gear,
-        run your province’s tax and CPP set-aside in our{' '}
-        <a href="/tools/side-hustle-income-calculator/">Canadian Side Hustle Income Calculator</a> and save
-        the <a href="/free-side-hustle-tax-checklist/">free printable CRA tax checklist</a>.
+        The #1 mistake beginners make is bouncing between five ideas in two weeks. Pick your #1
+        match above, read the full Field Playbook, run your real net pay in our{' '}
+        <a href="/tools/">free calculators</a>, and give it 30 focused days.
       </p>
     </div>
   </section>
@@ -359,12 +254,6 @@ const pageJsonLd = {
   const BUDGET_RANK = { zero: 0, low: 1, medium: 2 };
   const form = document.querySelector('#matcher-form');
   const container = document.querySelector('#matcher-results');
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (ch) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch),
-    );
-  }
 
   function render() {
     if (!form || !container) return;
@@ -397,7 +286,7 @@ const pageJsonLd = {
     container.replaceChildren();
     const heading = document.createElement('h2');
     heading.style.marginBottom = '1rem';
-    heading.textContent = 'Your top 4 Canadian side-hustle matches';
+    heading.textContent = 'Your top 4 side-hustle matches';
     const grid = document.createElement('div');
     grid.className = 'card-grid cols-2';
 
@@ -426,8 +315,8 @@ const pageJsonLd = {
 
       const guideLink = document.createElement('a');
       guideLink.className = 'btn btn-primary';
-      guideLink.setAttribute('href', ['/side-hustles', encodeURIComponent(item.slug), ''].join('/'));
-      guideLink.textContent = 'Read Canadian guide →';
+      guideLink.setAttribute('href', item.href);
+      guideLink.textContent = 'Open playbook →';
 
       const calcLink = document.createElement('a');
       calcLink.className = 'btn btn-secondary';
@@ -461,19 +350,10 @@ const pageJsonLd = {
   @media (min-width: 768px) {
     .matcher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .matcher-grid label {
-    display: grid;
-    gap: var(--space-2);
-    font-weight: 600;
-    font-size: var(--text-sm);
-  }
+  .matcher-grid label { display: grid; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); }
   .matcher-grid select {
-    font: inherit;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    color: var(--color-ink);
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink);
   }
   .matcher-card h3 { margin-top: var(--space-2); }
 </style>

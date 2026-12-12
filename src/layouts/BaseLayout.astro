@@ -27,7 +27,6 @@ const orgJsonLd = {
   email: SITE.email,
   logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
   description: SITE.description,
-  areaServed: 'CA',
 };
 
 const websiteJsonLd = {
@@ -36,7 +35,7 @@ const websiteJsonLd = {
   name: SITE.name,
   url: `${SITE.url}/`,
   description: SITE.description,
-  inLanguage: 'en-CA',
+  inLanguage: 'en',
   publisher: {
     '@type': 'Organization',
     name: SITE.name,
@@ -52,7 +51,7 @@ const jsonLd = props.jsonLd
   : [orgJsonLd, websiteJsonLd];
 ---
 <!doctype html>
-<html lang="en-CA">
+<html lang="en">
   <head>
     <script is:inline>
       if (new URLSearchParams(location.search).get('embed') === '1') {

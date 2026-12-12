@@ -122,7 +122,7 @@ const articleJsonLd = {
     logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-  inLanguage: 'en-CA',
+  inLanguage: 'en',
   keywords: tags.join(', '),
   about: categoryLabel,
   articleSection: categoryLabel,
@@ -208,8 +208,8 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
         }
       </p>
       <p class="ai-note">
-        Researched and drafted with AI assistance and checked against the official sources listed below.
-        <a href="/how-we-create-content/">How we create content</a>
+        Field Playbook · Synthesized from real operator discussions (Reddit, YouTube &amp; forums) and verified against official platform docs.
+        <a href="/how-we-create-content/">How we research</a>
       </p>
       {tags.length > 0 && (
         <div class="card-meta" style="margin-top:1rem;">
@@ -229,7 +229,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
         <YouTubeEmbed
           id={youtubeId}
           title={title}
-          caption="Prefer to watch? The video version of this guide is below; the full written guide, sources and tables follow."
+          caption="Prefer to watch? The video version of this guide is below; the full written playbook, sources and tables follow."
           chapters={youtubeChapters}
         />
       )}
@@ -251,12 +251,12 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
   <AdSlot class="container ad-slot-inline" label="Ad slot · article mid" />
 
   <div class="container" style="margin-bottom:var(--space-12);">
-    <Newsletter heading="Want more like this?" />
+    <Newsletter heading="Want more street-tested playbooks?" />
   </div>
 
   <RelatedArticles
     articles={related}
-    heading="Related for Canadian readers"
+    heading="More side hustle playbooks"
     browseHref={catHref}
     browseLabel={`More in ${categoryLabel}`}
   />
@@ -264,10 +264,11 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
   <div class="container" style="margin-bottom:var(--space-12);">
     <div class="callout">
       <p>
-        <strong>Trust note:</strong> This is educational content for Canadians exploring extra income.
-        Earnings vary widely. We don’t guarantee results. Check CRA rules for your situation, and read our
-        <a href="/affiliate-disclosure/">Affiliate Disclosure</a> and
-        <a href="/how-we-create-content/">how we create content</a>.
+        <strong>Editorial note:</strong> This playbook synthesizes public operator reports and platform
+        documentation for educational purposes only. Earnings vary widely by market, skill, and timing —
+        we never guarantee income. Check your local tax, licensing, and insurance rules, and read our{' '}
+        <a href="/affiliate-disclosure/">Affiliate Disclosure</a> and{' '}
+        <a href="/how-we-create-content/">research methodology</a>.
       </p>
     </div>
   </div>

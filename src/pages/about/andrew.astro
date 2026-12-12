@@ -9,12 +9,6 @@ const personJsonLd = {
   url: authorUrl,
   jobTitle: AUTHOR.jobTitle,
   description: AUTHOR.bio,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Toronto',
-    addressRegion: 'ON',
-    addressCountry: 'CA',
-  },
   worksFor: {
     '@type': 'Organization',
     name: SITE.name,
@@ -25,7 +19,7 @@ const personJsonLd = {
 };
 
 const pageDescription =
-  'Andrew is a personal finance expert, DIY investor, and life optimizer in Toronto who writes Make Money Optimizer’s Canadian side-hustle guides.';
+  'Andrew is the founder of Make Money Optimizer, consolidating real operator advice from Reddit, YouTube, and official platform docs into side-hustle playbooks and free calculators.';
 ---
 
 <BaseLayout
@@ -36,7 +30,7 @@ const pageDescription =
 >
   <header class="page-hero">
     <div class="container-narrow">
-      <p class="eyebrow">Author</p>
+      <p class="eyebrow">Founder</p>
       <h1>Andrew</h1>
       <p class="lead">{AUTHOR.bio}</p>
     </div>
@@ -45,16 +39,17 @@ const pageDescription =
   <section class="section">
     <div class="container-narrow legal stack-lg">
       <div>
-        <h2>What Andrew writes here</h2>
+        <h2>What Andrew builds here</h2>
         <p>
-          On {SITE.name}, Andrew explains Canadian side hustles in plain language: who a hustle suits,
-          what it costs, and which official rules to read before you spend money. The guides are
-          researched and drafted with AI assistance, then checked against primary sources.
-          Read <a href="/how-we-create-content/">how we create content</a>.
+          On {SITE.name}, Andrew publishes street-tested side-hustle playbooks and browser-based
+          take-home calculators for a global audience. Rather than repeating hype or inventing
+          personal stories, every playbook synthesizes real practitioner discussions from Reddit,
+          YouTube breakdowns, and official platform rules. Read{' '}
+          <a href="/how-we-create-content/">how we research</a>.
         </p>
       </div>
       <div>
-        <h2>Andrew also runs these sister sites</h2>
+        <h2>Other projects</h2>
         <ul>
           {
             AUTHOR.sisterSites.map((site) => (
@@ -72,8 +67,8 @@ const pageDescription =
         </p>
       </div>
       <div class="btn-group">
-        <a class="btn btn-primary" href="/side-hustles/">Browse side hustles</a>
-        <a class="btn btn-secondary" href="/about/">About the site</a>
+        <a class="btn btn-primary" href="/side-hustles/">Browse playbooks</a>
+        <a class="btn btn-secondary" href="/tools/">Try free calculators</a>
       </div>
     </div>
   </section>

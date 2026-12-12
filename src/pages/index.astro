@@ -9,8 +9,8 @@ import CategoryGrid from '../components/CategoryGrid.astro';
 import { CATEGORIES_INDEX, categoryCounts } from '../lib/categories';
 
 const articles = await getPublishedArticles();
-const featured = articles.filter((a) => a.data.featured).slice(0, 3);
-const latest = articles.slice(0, 3);
+const featured = articles.filter((a) => a.data.featured).slice(0, 6);
+const displayFeatured = featured.length >= 3 ? featured : articles.slice(0, 6);
 const cats = categoryCounts(articles);
 
 const pageJsonLd = {
@@ -23,202 +23,146 @@ const pageJsonLd = {
 };
 ---
 <BaseLayout
-  title={`${SITE.name} — How to Start Side Hustles in Canada`}
+  title={`${SITE.name} — Street-Tested Side Hustle Playbooks`}
   description={SITE.description}
   jsonLd={pageJsonLd}
 >
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Canadian-focused · Ethical · Practical</p>
-        <h1>How to make money with specific side hustles</h1>
+        <p class="eyebrow">Global Field Playbooks · Multi-Source Operator Consensus</p>
+        <h1>Real side hustle playbooks distilled from what actually works</h1>
         <p class="lead">
-          Make Money Optimizer shows Canadians how named side hustles actually work: need-to-know details,
-          best practices, and tips — plus clear costs. Take-home pay and tax notes are secondary.
-          No fake earnings screenshots, no “guaranteed income.”
+          Stop piecing together side-hustle advice from scattered Reddit threads, YouTube ride-alongs,
+          trade forums, and buried fee tables. Make Money Optimizer cross-checks real practitioners,
+          worker reviews, earnings telemetry, and official platform rules — so you know what to start,
+          what it really nets, and which traps to skip.
         </p>
         <div class="btn-group" style="margin-top:1.5rem;">
-          <a class="btn btn-primary" href="/start-here/">New? Start here</a>
-          <a class="btn btn-secondary" href="/side-hustles/">Browse side hustles</a>
+          <a class="btn btn-primary" href="/tools/side-hustle-matcher/">Find your hustle (60-sec quiz)</a>
+          <a class="btn btn-secondary" href="/side-hustles/">Browse playbooks</a>
         </div>
         <div class="trust-row">
-          <span><strong>Built for CA readers</strong> — CRA sources &amp; dated CAD costs</span>
-          <span><strong>Free Canadian tools</strong> — 5 browser-based calculators &amp; checklists</span>
+          <span><strong>Multi-source verified</strong> — Reddit, YouTube, forums, telemetry &amp; official docs</span>
+          <span><strong>Zero guru hype</strong> — real net pay, live traps, free browser calculators</span>
         </div>
       </div>
       <aside class="hero-card" aria-labelledby="how-heading">
-        <h2 id="how-heading">How we help you start</h2>
+        <h2 id="how-heading">Inside every Field Playbook</h2>
         <ol>
-          <li>Pick a hustle that matches your time, skills, and gear.</li>
-          <li>Read the how-to: signup steps, starter costs, best practices, and tips.</li>
-          <li>Run your province’s tax &amp; take-home math before you spend a dollar.</li>
+          <li><strong>The Street Verdict:</strong> Gross vs. net pay range, startup cost, and who should skip it.</li>
+          <li><strong>Proven Operator Tips:</strong> 7–10 specific habits &amp; pricing rules with impact tags.</li>
+          <li><strong>What Nobody Tells You:</strong> Policy traps, fee math, and live review complaints — with fixes.</li>
         </ol>
         <p style="margin:1.25rem 0 0;font-size:0.875rem;color:var(--color-ink-subtle);">
-          New here? Try the <a href="/tools/side-hustle-matcher/">60-second side hustle matcher</a>,
-          run the <a href="/tools/side-hustle-income-calculator/">income &amp; tax calculator</a>,
-          or read <a href="/side-hustles/best-winter-side-hustles-canada/">winter side hustles</a>.
+          Pilot flagships: <a href="/side-hustles/doordash-side-hustle/">DoorDash</a>,{' '}
+          <a href="/side-hustles/house-cleaning-side-hustle/">House Cleaning</a>, and{' '}
+          <a href="/side-hustles/etsy-digital-products/">Etsy Digital Products</a> ·{' '}
+          <a href="/how-we-create-content/">Our research method</a>
         </p>
       </aside>
     </div>
   </section>
 
+  <section class="section section-muted" aria-labelledby="sources-heading" style="padding: var(--space-8) 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: var(--space-2);">
+        <div>
+          <h2 id="sources-heading">Why our playbooks beat generic side-hustle blogs</h2>
+          <p>Every guide synthesizes at least 3 independent source layers — never recycled hype or fake anecdotes.</p>
+        </div>
+        <a class="btn btn-secondary" href="/how-we-create-content/">See methodology →</a>
+      </div>
+      <div class="source-strip">
+        <div class="source-pillar">
+          <h3>Operator Communities</h3>
+          <p>Active subreddits, blue-collar trade forums, and official seller communities for real street tactics.</p>
+        </div>
+        <div class="source-pillar">
+          <h3>Ride-Alongs &amp; Podcasts</h3>
+          <p>Unfiltered YouTube shift logs and long-form founder interviews showing actual pricing and ramp-up time.</p>
+        </div>
+        <div class="source-pillar">
+          <h3>Telemetry &amp; Market Data</h3>
+          <p>Gig earnings reports (Gridwise), BLS wage benchmarks, IRS/CRA mileage rates, and live street pricing.</p>
+        </div>
+        <div class="source-pillar">
+          <h3>Docs &amp; Review Mining</h3>
+          <p>Official fee/policy updates plus recent 1–3 star worker reviews to catch hidden bans and payout traps early.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <AdSlot class="container ad-slot-inline" label="Ad slot · home below hero" />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Flagship Field Playbooks</h2>
+          <p>Deep, multi-source playbooks synthesizing real operator tips, live traps, and 30-day launch plans.</p>
+        </div>
+        <a class="btn btn-secondary" href="/side-hustles/">View all playbooks →</a>
+      </div>
+      <div class="card-grid cols-3">
+        {displayFeatured.map((a) => (
+          <ArticleCard
+            href={`/side-hustles/${a.slug}/`}
+            title={a.data.title}
+            description={a.data.description}
+            category={a.data.category}
+            tags={a.data.tags}
+            sample={a.data.sample}
+            date={a.data.pubDate}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="section section-muted" aria-labelledby="free-tools-heading">
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 id="free-tools-heading">Free Canadian side-hustle calculators &amp; tools</h2>
-          <p>Run real provincial tax, CPP/QPP, mileage, and GST/HST numbers in your browser — no sign-up required.</p>
+          <h2 id="free-tools-heading">Free side-hustle calculators &amp; decision tools</h2>
+          <p>Run real net-pay numbers in your browser before spending a dollar — supports USD, CAD, GBP, AUD, and EUR.</p>
         </div>
         <a class="btn btn-secondary" href="/tools/">All free tools →</a>
       </div>
       <div class="card-grid cols-3">
-        <a class="card" href="/tools/side-hustle-income-calculator/">
-          <span class="badge">Calculator</span>
-          <h3>Side Hustle Income &amp; Tax Calculator</h3>
-          <p>Estimate net profit, CRA mileage, federal &amp; provincial tax, CPP/QPP, and what to set aside in CAD.</p>
-          <span class="card-link">Open calculator →</span>
+        <a class="card" href="/tools/side-hustle-matcher/">
+          <span class="badge">60-sec quiz</span>
+          <h3>Side Hustle Matcher Quiz</h3>
+          <p>Answer 5 quick questions about your weekly hours, budget, vehicle, and skills to find your best-fit hustles.</p>
+          <span class="card-link">Take the quiz →</span>
         </a>
         <a class="card" href="/tools/gig-driver-wage-calculator/">
           <span class="badge">Gig apps</span>
           <h3>Gig Driver Real Hourly Wage Calculator</h3>
-          <p>See what DoorDash, Uber Eats, Instacart, or Uber actually pay per hour after fuel, wear, and tax.</p>
+          <p>See what DoorDash, Uber Eats, Instacart, or Uber actually pay per hour after fuel, mileage wear, and taxes.</p>
           <span class="card-link">Check real hourly pay →</span>
         </a>
-        <a class="card" href="/tools/gst-hst-threshold-calculator/">
-          <span class="badge">CRA rule</span>
-          <h3>GST/HST $30,000 Threshold Calculator</h3>
-          <p>Check the CRA rolling 4-quarter small-supplier rule, registration trigger date, and provincial rates.</p>
-          <span class="card-link">Check your 4 quarters →</span>
-        </a>
         <a class="card" href="/tools/freelance-rate-calculator/">
-          <span class="badge">Pricing</span>
-          <h3>Canadian Freelance Hourly Rate Calculator</h3>
-          <p>Work backwards from target take-home income after Canadian taxes, CPP/QPP, overhead, and time off.</p>
+          <span class="badge">Freelance pricing</span>
+          <h3>Freelance Hourly Rate Calculator</h3>
+          <p>Work backwards from your target take-home income after taxes, overhead, admin time, and unpaid weeks off.</p>
           <span class="card-link">Calculate your rate →</span>
         </a>
-        <a class="card" href="/tools/side-hustle-matcher/">
-          <span class="badge">60-sec quiz</span>
-          <h3>Canadian Side Hustle Matcher</h3>
-          <p>Answer 5 quick questions about your time, budget, and vehicle to find the best-fit Canadian hustles.</p>
-          <span class="card-link">Take the quiz →</span>
-        </a>
-        <a class="card" href="/free-side-hustle-tax-checklist/">
-          <span class="badge">Printable PDF</span>
-          <h3>Free Side Hustle Tax Checklist</h3>
-          <p>One-page CRA checklist covering Form T2125, deductions, instalments, and filing dates.</p>
-          <span class="card-link">Get the checklist →</span>
-        </a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>Featured side hustles & guides</h2>
-          <p>Hand-picked how-to guides with Canadian steps, costs, tips, and sources.</p>
-        </div>
-        <a class="btn btn-secondary" href="/side-hustles/">View all</a>
-      </div>
-      <div class="card-grid cols-3">
-        {featured.map((a) => (
-          <ArticleCard
-            href={`/side-hustles/${a.slug}/`}
-            title={a.data.title}
-            description={a.data.description}
-            category={a.data.category}
-            tags={a.data.tags}
-            sample={a.data.sample}
-            date={a.data.pubDate}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-muted" aria-labelledby="browse-categories-heading">
+  <section class="section" aria-labelledby="browse-categories-heading">
     <div class="container">
       <div class="section-header">
         <div>
           <h2 id="browse-categories-heading">Browse by category</h2>
-          <p>Pick the kind of work that fits your time, skills, and budget, from gig apps to taxes.</p>
+          <p>Eight global side-hustle tracks built around our 100+ hustle field roadmap.</p>
         </div>
         <a class="btn btn-secondary" href={CATEGORIES_INDEX}>All categories</a>
       </div>
       <CategoryGrid categories={cats} />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-narrow prose">
-      <h2>Next steps from the guides readers open first</h2>
-      <p>
-        Winter routes and delivery apps are the guides most people open first. From <a href="/side-hustles/snow-removal-side-hustle-canada/">snow removal</a>, the next read is the <a href="/side-hustles/snow-blower-buying-guide-canada/">snow blower buying guide</a> once a shovel route is too slow, or <a href="/side-hustles/dog-walking-side-hustle-canada/">dog walking</a> if you want a sidewalk route without a truck. Neighbours who already own a sheet are in <a href="/side-hustles/backyard-rink-flooding-side-hustle-canada/">backyard rink care</a>. The season overview is <a href="/side-hustles/best-winter-side-hustles-canada/">best winter side hustles</a>.
-      </p>
-      <p>
-        Couriers comparing apps should read <a href="/side-hustles/uber-eats-vs-doordash-vs-skip-canada/">Uber Eats vs DoorDash vs Skip</a>, then <a href="/side-hustles/t4a-t5018-platform-slips-side-hustle-canada/">T4A, T5018 and platform slips</a> before filing. A blog starts with <a href="/side-hustles/seo-blogging-side-hustle-canada/">SEO blogging</a> and <a href="/side-hustles/hostinger-vs-namecheap-vs-wordpress-com-canada/">Hostinger vs Namecheap vs WordPress.com</a>. A skill you already have points to <a href="/side-hustles/freelance-writing-side-hustle-canada/">freelance writing</a> or <a href="/side-hustles/online-tutoring-side-hustle-canada/">online tutoring</a>. A machine purchase starts with the <a href="/side-hustles/3d-printer-laser-engraver-buying-guide-canada/">3D printer and laser engraver buying guide</a>, not the first ad.
-      </p>
-      <p>
-        Keep records with the <a href="/free-side-hustle-tax-checklist/">free side hustle tax checklist</a>, compare filing tools in <a href="/side-hustles/wealthsimple-tax-vs-turbotax-vs-hr-block-canada/">Wealthsimple Tax vs TurboTax vs H&amp;R Block</a>, and treat any pitch that asks you to pay for a job as a <a href="/side-hustles/side-hustle-scams-canada/">side hustle scam</a> until it proves otherwise. The hubs those guides live in are <a href="/side-hustles/category/local-services/">local services</a>, <a href="/side-hustles/category/online-freelancing/">online freelancing</a>, <a href="/side-hustles/category/content-creation/">content creation</a>, <a href="/side-hustles/category/digital-products/">digital products</a>, <a href="/side-hustles/category/reselling-ecommerce/">reselling</a>, <a href="/side-hustles/category/marketing-for-hire/">marketing for hire</a>, <a href="/side-hustles/category/tech-ai/">tech and AI</a>, and <a href="/side-hustles/category/taxes-money/">taxes and money</a>. Who writes the guides is on <a href="/about/andrew/">Andrew</a>. The site overview is <a href="/about/">about</a>, and questions go to <a href="/contact/">contact</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>Explore by path</h2>
-          <p>Category hubs make it easy to browse more than one idea without bouncing.</p>
-        </div>
-      </div>
-      <div class="card-grid cols-3">
-        <a class="card" href="/side-hustles/">
-          <span class="badge">Hub</span>
-          <h3>Side Hustles</h3>
-          <p>Online and offline ways to earn extra — freelancing, reselling, gigs, tutoring, and more.</p>
-          <span class="card-link">Open hub →</span>
-        </a>
-        <a class="card" href="/guides/">
-          <span class="badge">Hub</span>
-          <h3>Guides</h3>
-          <p>How-to frameworks, checklists, and decision help so you can test ideas responsibly.</p>
-          <span class="card-link">Open guides →</span>
-        </a>
-        <a class="card" href="/contact/">
-          <span class="badge">Trust</span>
-          <h3>Questions or feedback?</h3>
-          <p>Tell us what Canadian side-income topics you want covered next.</p>
-          <span class="card-link">Contact us →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>Latest on the site</h2>
-          <p>Fresh reads and internal links to keep exploring.</p>
-        </div>
-      </div>
-      <div class="card-grid cols-3">
-        {latest.map((a) => (
-          <ArticleCard
-            href={`/side-hustles/${a.slug}/`}
-            title={a.data.title}
-            description={a.data.description}
-            category={a.data.category}
-            tags={a.data.tags}
-            sample={a.data.sample}
-            date={a.data.pubDate}
-          />
-        ))}
-      </div>
     </div>
   </section>
 

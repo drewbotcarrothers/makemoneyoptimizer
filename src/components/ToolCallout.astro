@@ -5,9 +5,7 @@ interface Props {
   tags?: string[];
 }
 
-const { category, slug = '', tags = [] } = Astro.props;
-
-const isGst = slug.includes('gst-hst') || tags.includes('gst-hst');
+const { category } = Astro.props;
 
 type ToolRec = {
   eyebrow: string;
@@ -23,57 +21,37 @@ let rec: ToolRec;
 
 if (category === 'gig-apps') {
   rec = {
-    eyebrow: 'Free Canadian calculator',
-    title: 'What does this gig actually pay per hour after gas, wear & CRA tax?',
-    body: 'Plug in your province, hours online, kilometres driven, and tips to see your real net CAD/hr — including Ontario and B.C. engaged-time minimum wage floor checks.',
+    eyebrow: 'Free interactive calculator',
+    title: 'What does this gig actually pay per hour after fuel, wear & taxes?',
+    body: 'Enter your shift earnings, online hours, miles or kilometres driven, and vehicle costs (USD, CAD, GBP, AUD, or EUR) to see your real net hourly take-home.',
     primaryHref: '/tools/gig-driver-wage-calculator/',
     primaryLabel: 'Open Gig Driver Wage Calculator →',
-    secondaryHref: '/side-hustles/take-home-ticket/',
-    secondaryLabel: 'Compare Take-Home Tickets',
+    secondaryHref: '/tools/side-hustle-matcher/',
+    secondaryLabel: 'Compare Other Side Hustles',
   };
-} else if (category === 'taxes-money' && isGst) {
+} else if (['freelancing', 'marketing-sales', 'tech-ai-assets'].includes(category)) {
   rec = {
-    eyebrow: 'Free CRA threshold tool',
-    title: 'Did you cross the $30,000 CRA GST/HST small-supplier threshold?',
-    body: 'Enter your last four quarters of Canadian side-hustle revenue to check the rolling 4-quarter rule, see your exact registration trigger date, and view provincial GST/HST/QST rates.',
-    primaryHref: '/tools/gst-hst-threshold-calculator/',
-    primaryLabel: 'Check Your GST/HST Threshold →',
-    secondaryHref: '/free-side-hustle-tax-checklist/',
-    secondaryLabel: 'Download Free Tax Checklist (PDF)',
-  };
-} else if (category === 'taxes-money') {
-  rec = {
-    eyebrow: 'Free Canadian tax tool',
-    title: 'Calculate how much tax and CPP/QPP to set aside in your province',
-    body: 'Estimate federal and provincial income tax, both CPP/QPP shares, and CRA mileage deductions in your browser — nothing you type is sent anywhere.',
-    primaryHref: '/tools/side-hustle-income-calculator/',
-    primaryLabel: 'Open Side Hustle Tax Calculator →',
-    secondaryHref: '/free-side-hustle-tax-checklist/',
-    secondaryLabel: 'Free Printable Tax Checklist (PDF)',
-  };
-} else if (['online-freelancing', 'marketing-for-hire', 'tech-ai'].includes(category)) {
-  rec = {
-    eyebrow: 'Free Canadian pricing tool',
-    title: 'Calculate the freelance hourly rate you need after Canadian tax & CPP',
-    body: 'Work backwards from your target take-home income, unpaid weeks off, billable hours, and provincial tax brackets so you do not underprice your services.',
+    eyebrow: 'Free pricing calculator',
+    title: 'Calculate the freelance rate you actually need after taxes & time off',
+    body: 'Work backwards from your target take-home income, non-billable admin hours, vacation weeks, and overhead in USD, CAD, GBP, AUD, or EUR.',
     primaryHref: '/tools/freelance-rate-calculator/',
     primaryLabel: 'Open Freelance Rate Calculator →',
-    secondaryHref: '/tools/gst-hst-threshold-calculator/',
-    secondaryLabel: 'Check $30k GST/HST Rule',
-  };
-} else {
-  rec = {
-    eyebrow: 'Free Canadian tools',
-    title: 'Estimate your real Canadian take-home pay before you start',
-    body: 'Model your hourly or per-job rate, supplies, mileage, and provincial tax + CPP/QPP set-aside — or take our 60-second matcher quiz to compare side hustles.',
-    primaryHref: '/tools/side-hustle-income-calculator/',
-    primaryLabel: 'Run Side Hustle Calculator →',
     secondaryHref: '/tools/side-hustle-matcher/',
     secondaryLabel: 'Try 60-Second Hustle Matcher',
   };
+} else {
+  rec = {
+    eyebrow: 'Free side hustle tools',
+    title: 'Not sure if this hustle fits your schedule and budget?',
+    body: 'Answer 5 quick questions in our Side Hustle Matcher Quiz to compare the best high-demand hustles for your hours, startup budget, and skills.',
+    primaryHref: '/tools/side-hustle-matcher/',
+    primaryLabel: 'Take the 60-Second Matcher Quiz →',
+    secondaryHref: '/tools/',
+    secondaryLabel: 'Browse All Free Calculators',
+  };
 }
 ---
-<aside class="tool-callout" aria-label="Interactive Canadian calculator">
+<aside class="tool-callout" aria-label="Interactive calculator">
   <p class="eyebrow" style="margin-bottom:0.35rem;">{rec.eyebrow}</p>
   <h2 class="tool-callout-title">{rec.title}</h2>
   <p class="tool-callout-body">{rec.body}</p>

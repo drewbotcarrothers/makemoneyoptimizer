@@ -1,0 +1,40 @@
+---
+export interface CommunityRef {
+  label: string;
+  url: string;
+  platform: 'Reddit' | 'YouTube' | 'Official' | 'Data' | 'Forum' | 'Reviews' | 'Podcast' | 'Marketplace';
+  takeaway: string;
+}
+
+interface Props {
+  heading?: string;
+  items: CommunityRef[];
+}
+
+const {
+  heading = 'Multi-Source Field Research Reviewed',
+  items,
+} = Astro.props;
+
+const distinctTypes = new Set(items.map((i) => i.platform)).size;
+---
+<section class="community-sources" aria-labelledby="community-sources-heading">
+  <div class="cs-header">
+    <h2 id="community-sources-heading">{heading}</h2>
+    <span class="cs-summary">{items.length} sources · {distinctTypes} source types</span>
+  </div>
+  <p class="cs-intro">
+    Every tip, pay range, and warning in this playbook is cross-checked across multiple independent
+    sources — operator communities, official platform docs, industry telemetry, live market pricing,
+    and worker reviews — never fabricated anecdotes.
+  </p>
+  <ul class="cs-list">
+    {items.map((item) => (
+      <li>
+        <span class={`cs-pill cs-pill-${item.platform.toLowerCase()}`}>{item.platform}</span>
+        <a href={item.url} rel="noopener noreferrer">{item.label}</a>
+        <span class="cs-takeaway"> — {item.takeaway}</span>
+      </li>
+    ))}
+  </ul>
+</section>

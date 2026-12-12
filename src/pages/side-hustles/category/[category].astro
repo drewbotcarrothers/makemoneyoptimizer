@@ -33,21 +33,19 @@ const others = categoryCounts(all).filter((c) => c.slug !== category.slug);
 const path = categoryHref(category.slug);
 const pageUrl = `${SITE.url}${path}`;
 const bySlug = new Map(posts.map((a) => [a.slug, a]));
-const popular = category.popular.map((slug) => {
-  const a = bySlug.get(slug);
-  if (!a) throw new Error(`categories.ts popular slug "${slug}" is not a published ${category.slug} post`);
-  return a;
-});
-const countLabel = `${posts.length} ${posts.length === 1 ? 'guide' : 'guides'}`;
+const popular = category.popular
+  .map((slug) => bySlug.get(slug))
+  .filter((a): a is (typeof posts)[number] => Boolean(a));
+const countLabel = `${posts.length} ${posts.length === 1 ? 'playbook' : 'playbooks'}`;
 
 const crumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Side Hustles', href: '/side-hustles/' },
+  { name: 'Playbooks', href: '/side-hustles/' },
   { name: category.name, href: path },
 ];
 
-const title = `${category.name} Side Hustles in Canada`;
-const description = `${category.description} Canadian guides with costs in CAD, CRA basics, and sources.`;
+const title = `${category.name} Side Hustle Playbooks`;
+const description = `${category.description}`;
 
 const collectionJsonLd = {
   '@context': 'https://schema.org',
@@ -55,7 +53,7 @@ const collectionJsonLd = {
   name: title,
   description,
   url: pageUrl,
-  inLanguage: 'en-CA',
+  inLanguage: 'en',
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/` },
   mainEntity: {
     '@type': 'ItemList',
@@ -81,22 +79,14 @@ const collectionJsonLd = {
       <p class="eyebrow"><span aria-hidden="true">{category.emoji}</span> Category</p>
       <h1>{category.name}</h1>
       <p class="lead">{category.intro}</p>
-      {category.slug === 'gig-apps' && (
-        <p class="lead">
-          After you pick an app, read <a href="/side-hustles/uber-eats-vs-doordash-vs-skip-canada/">Uber Eats vs DoorDash vs Skip</a> and <a href="/side-hustles/t4a-t5018-platform-slips-side-hustle-canada/">T4A, T5018 and platform slips</a> before you file. The printable record list is the <a href="/free-side-hustle-tax-checklist/">free side hustle tax checklist</a>. Any onboarding message that asks you to pay for a route or a bag deposit outside the app is covered in <a href="/side-hustles/side-hustle-scams-canada/">side hustle scams</a>. The money rules live in <a href="/side-hustles/category/taxes-money/">Taxes &amp; Money</a>.
-        </p>
-      )}
-      <p class="post-count">{countLabel} in this category</p>
+      <p class="post-count">{countLabel} live in this track</p>
     </div>
   </header>
 
   {popular.length > 0 && (
     <section class="section" style="padding-bottom:0;" aria-labelledby="popular-heading">
       <div class="container">
-        <h2 id="popular-heading">Most popular in this category</h2>
-        <p class="muted">
-          New to side hustles? Read <a href="/start-here/">Start here</a> first, then open one of these guides.
-        </p>
+        <h2 id="popular-heading">Start here in {category.name}</h2>
         <ol class="popular-list">
           {popular.map((a) => (
             <li>
@@ -113,10 +103,15 @@ const collectionJsonLd = {
   <section class="section">
     <div class="container">
       {posts.length === 0 ? (
-        <p>
-          Guides for this category are on the way. Meanwhile, browse
-          <a href={CATEGORIES_INDEX}>all categories</a>.
-        </p>
+        <div class="callout">
+          <p>
+            <strong>New Field Playbooks in research:</strong> We are publishing 3–5 deeply researched,
+            Reddit &amp; YouTube operator playbooks per week across our 100+ hustle roadmap. Meanwhile,
+            try the <a href="/tools/side-hustle-matcher/">60-second side hustle matcher</a>, browse our{' '}
+            <a href="/side-hustles/">live flagship playbooks</a>, or check{' '}
+            <a href={CATEGORIES_INDEX}>all categories</a>.
+          </p>
+        </div>
       ) : (
         <div class="card-grid cols-3">
           {posts.map((a) => (
@@ -140,7 +135,7 @@ const collectionJsonLd = {
       <div class="section-header">
         <div>
           <h2>Explore other categories</h2>
-          <p>Compare a neighbouring path before you commit to one.</p>
+          <p>Compare neighbouring side-hustle tracks before committing to one.</p>
         </div>
         <a class="btn btn-secondary" href={CATEGORIES_INDEX}>All categories</a>
       </div>

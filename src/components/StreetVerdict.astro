@@ -1,0 +1,69 @@
+---
+interface Props {
+  verdict: string;
+  earningsRange: string;
+  startupCost: string;
+  timeToFirstDollar: string;
+  ceiling: string;
+  bestFor: string;
+  skipIf: string;
+  topRule: string;
+  sourcesReviewed?: string;
+}
+
+const {
+  verdict,
+  earningsRange,
+  startupCost,
+  timeToFirstDollar,
+  ceiling,
+  bestFor,
+  skipIf,
+  topRule,
+  sourcesReviewed,
+} = Astro.props;
+---
+<section class="street-verdict" aria-label="Street Consensus Verdict">
+  <div class="sv-header">
+    <span class="sv-badge">Street Verdict</span>
+    <p class="sv-headline">{verdict}</p>
+  </div>
+
+  <dl class="sv-metrics">
+    <div>
+      <dt>Reported pay range</dt>
+      <dd>{earningsRange}</dd>
+    </div>
+    <div>
+      <dt>Startup cost</dt>
+      <dd>{startupCost}</dd>
+    </div>
+    <div>
+      <dt>Time to first dollar</dt>
+      <dd>{timeToFirstDollar}</dd>
+    </div>
+    <div>
+      <dt>Income ceiling</dt>
+      <dd>{ceiling}</dd>
+    </div>
+  </dl>
+
+  <div class="sv-fit">
+    <div class="sv-fit-good">
+      <strong>Best for:</strong> {bestFor}
+    </div>
+    <div class="sv-fit-skip">
+      <strong>Skip if:</strong> {skipIf}
+    </div>
+  </div>
+
+  <p class="sv-top-rule">
+    <strong>#1 operator rule:</strong> {topRule}
+  </p>
+
+  {sourcesReviewed && (
+    <p class="sv-sources">
+      <strong>Sources synthesized:</strong> {sourcesReviewed}
+    </p>
+  )}
+</section>

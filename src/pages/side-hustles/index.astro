@@ -25,33 +25,29 @@ const groups = cats
 const pageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Side Hustles for Canadians',
+  name: 'Side Hustle Field Playbooks',
   description:
-    'Browse practical Canadian side hustle ideas — freelancing, reselling, gig work, tutoring, and more.',
+    'Street-tested side hustle playbooks distilled from Reddit, YouTube breakdowns, and real operator data.',
   url: 'https://makemoneyoptimizer.com/side-hustles/',
 };
 ---
 <BaseLayout
-  title="Side Hustles for Canadians"
-  description="Browse ethical, practical side hustle ideas for Canadians — freelancing, reselling, delivery gigs, tutoring, and related guides. No fake income claims."
+  title="Side Hustle Field Playbooks"
+  description="Browse street-tested side hustle playbooks distilled from Reddit threads, YouTube operator breakdowns, and real pay math — zero hype."
   jsonLd={pageJsonLd}
 >
   <header class="page-hero">
     <div class="container">
-      <p class="eyebrow">Side Hustles hub</p>
-      <h1>Find a side hustle that fits your life</h1>
+      <p class="eyebrow">Field Playbooks</p>
+      <h1>Find a side hustle that actually pays</h1>
       <p class="lead">
-        Explore online and offline Canadian options with dated CAD costs and clear trade-offs. Search
-        all {articles.length} guides instantly below, or jump straight into a category hub.
-      </p>
-      <p class="lead">
-        Not sure where to start? Try the <a href="/tools/side-hustle-matcher/">60-second hustle matcher</a>,
-        estimate real net pay with the <a href="/tools/side-hustle-income-calculator/">income &amp; tax calculator</a>,
-        or compare real hourly rates in the <a href="/side-hustles/take-home-ticket/">Take-Home Ticket</a>.
+        Every playbook distills real operator consensus from Reddit communities, YouTube
+        breakdowns, and official platform rules — so you see realistic pay, proven tips, and
+        beginner traps in one place.
       </p>
       <div class="btn-group" style="margin-top:1rem;">
         <a class="btn btn-primary" href="/tools/side-hustle-matcher/">Find your hustle (60-sec quiz)</a>
-        <a class="btn btn-secondary" href="/guides/">Prefer how-to guides?</a>
+        <a class="btn btn-secondary" href="/tools/">Try free calculators</a>
       </div>
     </div>
   </header>
@@ -61,12 +57,12 @@ const pageJsonLd = {
   <section class="section">
     <div class="container">
       <div class="hub-search" role="search">
-        <label class="filter-label" for="hub-search-input">Search all {articles.length} Canadian guides</label>
+        <label class="filter-label" for="hub-search-input">Search playbooks</label>
         <input
           id="hub-search-input"
           type="search"
           class="hub-search-input"
-          placeholder="Try: DoorDash, snow removal, Etsy, bookkeeping, GST/HST, Toronto..."
+          placeholder="Try: DoorDash, house cleaning, dog walking, Facebook Marketplace, Etsy..."
           autocomplete="off"
           data-hub-search
         />
@@ -93,7 +89,7 @@ const pageJsonLd = {
                 <p>{g.description}</p>
               </div>
               <a class="card-link" href={categoryHref(g.slug)}>
-                View all {g.totalCount} in {g.name} →
+                View {g.name} →
               </a>
             </div>
             <div class="card-grid cols-3">
@@ -155,19 +151,13 @@ const pageJsonLd = {
     return cache;
   }
 
-  function escapeHtml(s: string) {
-    return s.replace(/[&<>"']/g, (ch) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch),
-    );
-  }
-
   async function runSearch(raw: string) {
     if (!status || !results || !groups) return;
     const q = raw.trim().toLowerCase();
     if (!q) {
       status.hidden = true;
       results.hidden = true;
-      results.innerHTML = '';
+      results.replaceChildren();
       groups.hidden = false;
       return;
     }
@@ -180,14 +170,14 @@ const pageJsonLd = {
     groups.hidden = true;
     status.hidden = false;
     status.textContent = hits.length
-      ? `Showing ${Math.min(hits.length, 30)} of ${hits.length} matching guides for "${raw.trim()}".`
-      : `No guides matched "${raw.trim()}". Try a broader keyword or browse a category below.`;
+      ? `Showing ${Math.min(hits.length, 30)} of ${hits.length} matching playbooks for "${raw.trim()}".`
+      : `No playbooks matched "${raw.trim()}" yet. Try another keyword or take our Side Hustle Matcher quiz.`;
     results.hidden = hits.length === 0;
     results.replaceChildren();
     for (const p of hits.slice(0, 30)) {
       const a = document.createElement('a');
       a.className = 'card';
-      a.setAttribute('href', `/side-hustles/${encodeURIComponent(p.slug)}/`);
+      a.setAttribute('href', ['/side-hustles', encodeURIComponent(p.slug), ''].join('/'));
       const badge = document.createElement('span');
       badge.className = 'badge';
       badge.textContent = p.categoryName;
@@ -197,7 +187,7 @@ const pageJsonLd = {
       desc.textContent = p.description;
       const cta = document.createElement('span');
       cta.className = 'card-link';
-      cta.textContent = 'Read guide →';
+      cta.textContent = 'Read playbook →';
       a.append(badge, h3, desc, cta);
       results.append(a);
     }
@@ -206,10 +196,5 @@ const pageJsonLd = {
   if (input) {
     input.addEventListener('focus', () => { loadPosts(); }, { once: true });
     input.addEventListener('input', () => { runSearch(input.value); });
-    const initialTag = new URL(window.location.href).searchParams.get('tag');
-    if (initialTag) {
-      input.value = initialTag.replace(/-/g, ' ');
-      runSearch(input.value);
-    }
   }
 </script>

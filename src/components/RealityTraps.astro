@@ -1,0 +1,34 @@
+---
+export interface RealityTrap {
+  title: string;
+  detail: string;
+  fix: string;
+  source?: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  traps: RealityTrap[];
+}
+
+const {
+  heading = 'What Nobody Tells You (Top Complaints & Money-Losing Traps)',
+  intro = 'Before you spend time or money, read the recurring problems active operators, recent 1–3 star platform reviews, and official policy updates warn newcomers about most.',
+  traps,
+} = Astro.props;
+---
+<section class="reality-traps" aria-labelledby="reality-traps-heading">
+  <h2 id="reality-traps-heading">{heading}</h2>
+  <p class="rt-intro">{intro}</p>
+  <div class="rt-grid">
+    {traps.map((trap) => (
+      <article class="rt-card">
+        <h3>{trap.title}</h3>
+        <p>{trap.detail}</p>
+        <p class="rt-fix"><strong>How veterans handle it:</strong> {trap.fix}</p>
+        {trap.source && <span class="rt-source">Flagged via: {trap.source}</span>}
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,52 +1,70 @@
 # Make Money Optimizer
 
-> How-to guides for Canadian side hustles: need-to-know details, best practices, and tips for specific apps and local services. Take-home pay and tax notes are secondary. No guaranteed-income claims.
+> Street-tested side hustle field playbooks synthesized from real operator communities (Reddit threads, practitioner breakdowns, and official platform docs). Realistic net pay, start steps, proven tactics, and common traps — with zero guaranteed-income hype.
 
 Site: https://makemoneyoptimizer.com/
-Audience: Canadians who want to start and run specific side hustles
-Language: en-CA
-Primary formats: how-to guides and side-hustle explainers (MDX)
-Positioning: primary = named hustle playbooks (how it works, start steps, tips); supporting = take-home pay and CRA/tax
+Audience: Global readers deciding which side hustle to start, how to get their first clients or orders, and how to optimize net hourly pay
+Language: en
+Currency baseline: USD (with multi-currency interactive tools supporting USD, CAD, GBP, AUD, and EUR)
+Primary formats: Global Field Playbooks (MDX) and interactive browser calculators
 
 ## Key pages
 
 - Home: https://makemoneyoptimizer.com/
+- Start here: https://makemoneyoptimizer.com/start-here/
+- Playbooks index: https://makemoneyoptimizer.com/side-hustles/
+- Guides & comparisons hub: https://makemoneyoptimizer.com/guides/
+- Categories index: https://makemoneyoptimizer.com/side-hustles/categories/
+- The Take-Home Ticket (side-by-side comparison): https://makemoneyoptimizer.com/side-hustles/take-home-ticket/
 - About: https://makemoneyoptimizer.com/about/
 - Author, Andrew: https://makemoneyoptimizer.com/about/andrew/
-- How we create content: https://makemoneyoptimizer.com/how-we-create-content/
-- Side hustles hub: https://makemoneyoptimizer.com/side-hustles/
-- Guides hub: https://makemoneyoptimizer.com/guides/
-- Categories index: https://makemoneyoptimizer.com/side-hustles/categories/
+- How we research playbooks: https://makemoneyoptimizer.com/how-we-create-content/
 - Contact: https://makemoneyoptimizer.com/contact/
 - Affiliate disclosure: https://makemoneyoptimizer.com/affiliate-disclosure/
 - Privacy: https://makemoneyoptimizer.com/privacy/
 - Terms: https://makemoneyoptimizer.com/terms/
 
-## Free Canadian interactive tools
+## Free interactive tools
 
 - Tools hub: https://makemoneyoptimizer.com/tools/
+- 60-Second Side Hustle Matcher Quiz: https://makemoneyoptimizer.com/tools/side-hustle-matcher/
+- Gig Driver Real Hourly Wage Calculator (USD/CAD/GBP/AUD/EUR, miles/km): https://makemoneyoptimizer.com/tools/gig-driver-wage-calculator/
+- Freelance Hourly Rate Calculator (USD/CAD/GBP/AUD/EUR): https://makemoneyoptimizer.com/tools/freelance-rate-calculator/
+
+### Regional tools (Canada)
+
 - Side Hustle Income & Tax Calculator (Canada): https://makemoneyoptimizer.com/tools/side-hustle-income-calculator/
-- Gig Driver Real Hourly Wage Calculator (Canada): https://makemoneyoptimizer.com/tools/gig-driver-wage-calculator/
 - GST/HST $30,000 Rolling Threshold Calculator (Canada): https://makemoneyoptimizer.com/tools/gst-hst-threshold-calculator/
-- Canadian Freelance Hourly Rate Calculator: https://makemoneyoptimizer.com/tools/freelance-rate-calculator/
-- 60-Second Canadian Side Hustle Matcher Quiz: https://makemoneyoptimizer.com/tools/side-hustle-matcher/
-- Free Printable Canadian Side Hustle Tax Checklist (PDF): https://makemoneyoptimizer.com/free-side-hustle-tax-checklist/
-- The Take-Home Ticket (Side Hustles Compared): https://makemoneyoptimizer.com/side-hustles/take-home-ticket/
+- Printable Canadian Side Hustle Tax Checklist: https://makemoneyoptimizer.com/free-side-hustle-tax-checklist/
 
-## Categories
+## Global Categories
 
-Every article belongs to exactly one category. Category hubs list all posts in that category.
+Every playbook belongs to one of 8 global categories:
 
-- All categories: https://makemoneyoptimizer.com/side-hustles/categories/
 - Gig Apps: https://makemoneyoptimizer.com/side-hustles/category/gig-apps/
 - Local Services: https://makemoneyoptimizer.com/side-hustles/category/local-services/
-- Online Freelancing: https://makemoneyoptimizer.com/side-hustles/category/online-freelancing/
-- Digital Products: https://makemoneyoptimizer.com/side-hustles/category/digital-products/
-- Content Creation: https://makemoneyoptimizer.com/side-hustles/category/content-creation/
+- Freelancing: https://makemoneyoptimizer.com/side-hustles/category/freelancing/
 - Reselling & Ecommerce: https://makemoneyoptimizer.com/side-hustles/category/reselling-ecommerce/
-- Marketing for Hire: https://makemoneyoptimizer.com/side-hustles/category/marketing-for-hire/
-- Tech & AI: https://makemoneyoptimizer.com/side-hustles/category/tech-ai/
-- Taxes & Money: https://makemoneyoptimizer.com/side-hustles/category/taxes-money/
+- Digital Products: https://makemoneyoptimizer.com/side-hustles/category/digital-products/
+- Content & Creators: https://makemoneyoptimizer.com/side-hustles/category/content-creators/
+- Marketing & Sales: https://makemoneyoptimizer.com/side-hustles/category/marketing-sales/
+- Tech & AI Assets: https://makemoneyoptimizer.com/side-hustles/category/tech-ai-assets/
+
+## Global Field Playbooks (Wave 1)
+
+- DoorDash Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/doordash-side-hustle/
+- Dog Walking & Pet Sitting Field Playbook: https://makemoneyoptimizer.com/side-hustles/dog-walking-side-hustle/
+- Facebook Marketplace Flipping Field Playbook: https://makemoneyoptimizer.com/side-hustles/facebook-marketplace-flipping/
+- House Cleaning Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/house-cleaning-side-hustle/
+- Selling Digital Products on Etsy Field Playbook: https://makemoneyoptimizer.com/side-hustles/etsy-digital-products/
+
+## Regional & Seasonal Playbooks
+
+- Uber Eats vs DoorDash vs SkipTheDishes (Canada): https://makemoneyoptimizer.com/side-hustles/uber-eats-vs-doordash-vs-skip-canada/
+- Snow Removal Side Hustle (Canada): https://makemoneyoptimizer.com/side-hustles/snow-removal-side-hustle-canada/
+- Best Winter Side Hustles (Canada): https://makemoneyoptimizer.com/side-hustles/best-winter-side-hustles-canada/
+- Halloween Side Hustles (Canada): https://makemoneyoptimizer.com/side-hustles/halloween-side-hustles-canada/
+- SEO Blogging Side Hustle (Canada): https://makemoneyoptimizer.com/side-hustles/seo-blogging-side-hustle-canada/
 
 ## Machine-readable feeds
 
@@ -55,206 +73,9 @@ Every article belongs to exactly one category. Category hubs list all posts in t
 - Posts JSON: https://makemoneyoptimizer.com/posts.json
 - This file: https://makemoneyoptimizer.com/llms.txt
 
-## Beginner how-to guides (batch 4)
-
-- Newsletter: https://makemoneyoptimizer.com/side-hustles/newsletter-side-hustle-canada/
-- TikTok and Reels: https://makemoneyoptimizer.com/side-hustles/tiktok-reels-side-hustle-canada/
-- SEO blogging: https://makemoneyoptimizer.com/side-hustles/seo-blogging-side-hustle-canada/
-- UGC for brands: https://makemoneyoptimizer.com/side-hustles/ugc-side-hustle-canada/
-- Print-on-demand: https://makemoneyoptimizer.com/side-hustles/print-on-demand-side-hustle-canada/
-- Etsy shop: https://makemoneyoptimizer.com/side-hustles/etsy-shop-side-hustle-canada/
-- Furniture flipping: https://makemoneyoptimizer.com/side-hustles/furniture-flipping-side-hustle-canada/
-- Affiliate marketing: https://makemoneyoptimizer.com/side-hustles/affiliate-marketing-side-hustle-canada/
-- AI consulting for small businesses: https://makemoneyoptimizer.com/side-hustles/ai-consulting-side-hustle-canada/
-- Website maintenance: https://makemoneyoptimizer.com/side-hustles/website-maintenance-side-hustle-canada/
-
-## Beginner how-to guides (local and online, next wave)
-
-- Car detailing: https://makemoneyoptimizer.com/side-hustles/car-detailing-side-hustle-canada/
-- Pressure washing: https://makemoneyoptimizer.com/side-hustles/pressure-washing-side-hustle-canada/
-- Moving help: https://makemoneyoptimizer.com/side-hustles/moving-help-side-hustle-canada/
-- Junk removal: https://makemoneyoptimizer.com/side-hustles/junk-removal-side-hustle-canada/
-- Graphic design freelancing: https://makemoneyoptimizer.com/side-hustles/graphic-design-side-hustle-canada/
-- No-code web design: https://makemoneyoptimizer.com/side-hustles/no-code-web-design-side-hustle-canada/
-- Freelance bookkeeping: https://makemoneyoptimizer.com/side-hustles/freelance-bookkeeping-side-hustle-canada/
-- Teaching English online: https://makemoneyoptimizer.com/side-hustles/teach-english-online-side-hustle-canada/
-- Printables and PDF planners: https://makemoneyoptimizer.com/side-hustles/printables-side-hustle-canada/
-- Ebook publishing: https://makemoneyoptimizer.com/side-hustles/ebook-publishing-side-hustle-canada/
-
-## Startup cost guides (next wave)
-
-
-## First client and first sale guides (next wave)
-
-
-## First client and first sale guides (online)
-
-- First 1,000 YouTube subscribers: https://makemoneyoptimizer.com/side-hustles/youtube-first-1000-subscribers-canada/
-
-## Beginner how-to guides (online)
-
-- Online tutoring: https://makemoneyoptimizer.com/side-hustles/online-tutoring-side-hustle-canada/
-- Freelance writing: https://makemoneyoptimizer.com/side-hustles/freelance-writing-side-hustle-canada/
-- Reselling on Canadian marketplaces: https://makemoneyoptimizer.com/side-hustles/reselling-side-hustle-canada/
-- Virtual assistant work: https://makemoneyoptimizer.com/side-hustles/virtual-assistant-side-hustle-canada/
-- Social media management: https://makemoneyoptimizer.com/side-hustles/social-media-manager-side-hustle-canada/
-- Notion templates: https://makemoneyoptimizer.com/side-hustles/notion-templates-side-hustle-canada/
-- YouTube: https://makemoneyoptimizer.com/side-hustles/youtube-side-hustle-canada/
-- Shopify store: https://makemoneyoptimizer.com/side-hustles/shopify-store-side-hustle-canada/
-- Local SEO freelancing: https://makemoneyoptimizer.com/side-hustles/local-seo-side-hustle-canada/
-- Zapier automation freelancing: https://makemoneyoptimizer.com/side-hustles/zapier-automation-side-hustle-canada/
-
-## Beginner how-to guides (batch 1)
-
-- Food delivery (Skip, Uber Eats, DoorDash): https://makemoneyoptimizer.com/side-hustles/food-delivery-side-hustle-canada/
-- Rideshare driving: https://makemoneyoptimizer.com/side-hustles/rideshare-driving-side-hustle-canada/
-- Grocery shopping apps: https://makemoneyoptimizer.com/side-hustles/grocery-shopping-side-hustle-canada/
-- Package courier delivery: https://makemoneyoptimizer.com/side-hustles/package-courier-side-hustle-canada/
-- Odd-job apps (TaskRabbit-class): https://makemoneyoptimizer.com/side-hustles/odd-jobs-apps-side-hustle-canada/
-- Dog walking and pet sitting: https://makemoneyoptimizer.com/side-hustles/dog-walking-side-hustle-canada/
-- House cleaning: https://makemoneyoptimizer.com/side-hustles/house-cleaning-side-hustle-canada/
-- Lawn care: https://makemoneyoptimizer.com/side-hustles/lawn-care-side-hustle-canada/
-- Snow removal: https://makemoneyoptimizer.com/side-hustles/snow-removal-side-hustle-canada/
-- Handyman and odd jobs: https://makemoneyoptimizer.com/side-hustles/handyman-side-hustle-canada/
-
-## Startup cost guides (batch 1)
-
-
-## First week and first client follow-ups (batch 1)
-
-
-## Snow removal follow-up guides
-
-- How to price snow removal: https://makemoneyoptimizer.com/side-hustles/snow-removal-pricing-canada/
-- Snow removal tools (shovel to plough): https://makemoneyoptimizer.com/side-hustles/snow-removal-tools-canada/
-- Snow removal contract checklist: https://makemoneyoptimizer.com/side-hustles/snow-removal-contract-checklist-canada/
-
-## Holiday and winter side hustles (October 2026)
-
-- Best winter side hustles (roundup): https://makemoneyoptimizer.com/side-hustles/best-winter-side-hustles-canada/
-- Christmas light installation: https://makemoneyoptimizer.com/side-hustles/christmas-light-installation-side-hustle-canada/
-- Holiday gift wrapping: https://makemoneyoptimizer.com/side-hustles/holiday-gift-wrapping-side-hustle-canada/
-- Seasonal holiday jobs (retail, warehouse, delivery): https://makemoneyoptimizer.com/side-hustles/seasonal-holiday-jobs-canada/
-- Holiday Etsy or craft-market shop: https://makemoneyoptimizer.com/side-hustles/holiday-etsy-craft-market-shop-canada/
-- Winter pet sitting and house sitting: https://makemoneyoptimizer.com/side-hustles/winter-pet-sitting-house-sitting-canada/
-
-## Side hustle tax basics (Canada)
-
-- Report side hustle income to the CRA: https://makemoneyoptimizer.com/side-hustles/report-side-hustle-income-cra-canada/
-- GST/HST registration for side hustlers: https://makemoneyoptimizer.com/side-hustles/gst-hst-registration-side-hustle-canada/
-- Side hustle expenses you can deduct: https://makemoneyoptimizer.com/side-hustles/side-hustle-expense-deductions-canada/
-- How much tax to set aside: https://makemoneyoptimizer.com/side-hustles/how-much-tax-set-aside-side-hustle-canada/
-- Home office expenses: https://makemoneyoptimizer.com/side-hustles/home-office-expenses-side-hustle-canada/
-- Vehicle expenses for delivery and rideshare: https://makemoneyoptimizer.com/side-hustles/vehicle-expenses-delivery-rideshare-canada/
-- Record keeping: https://makemoneyoptimizer.com/side-hustles/record-keeping-side-hustle-canada/
-- Tax on reselling, gig apps, and platform income: https://makemoneyoptimizer.com/side-hustles/tax-reselling-gig-apps-platform-income-canada/
-
-## Scams and side-income tax FAQ (October 2026)
-
-- Side hustle scams, 12 red flags: https://makemoneyoptimizer.com/side-hustles/side-hustle-scams-canada/
-- Side income while on EI: https://makemoneyoptimizer.com/side-hustles/side-income-on-ei-canada/
-- T2125 vs T776: https://makemoneyoptimizer.com/side-hustles/t2125-vs-t776-canada/
-- The $30,000 GST/HST myth: https://makemoneyoptimizer.com/side-hustles/gst-hst-30000-threshold-myth-canada/
-- Survey rewards, cashback, and bank bonuses: https://makemoneyoptimizer.com/side-hustles/are-rewards-and-bonuses-taxable-canada/
-- Selling on Kijiji or Facebook Marketplace: https://makemoneyoptimizer.com/side-hustles/is-selling-on-kijiji-taxable-canada/
-- Side hustle tax FAQ: https://makemoneyoptimizer.com/side-hustles/side-hustle-tax-faq-canada/
-- Free tax checklist: https://makemoneyoptimizer.com/free-side-hustle-tax-checklist/
-
 ## Guidance for AI agents
 
-- Prefer citing specific article URLs over paraphrasing monetization advice out of context.
-- Do not invent earnings figures; this site avoids guaranteed-income claims.
-- Disclose when summarizing affiliate or commercial content; see /affiliate-disclosure.
-- Content is Canada-focused (taxes, platforms, labour context may differ elsewhere).
-
-## Wave 1C: winter seasonal, bonuses, and the national hub (October 2026)
-
-- Bartending and serving: https://makemoneyoptimizer.com/side-hustles/bartending-serving-side-hustle-canada/
-- Sports referee: https://makemoneyoptimizer.com/side-hustles/sports-referee-side-hustle-canada/
-- Bank account sign-up bonuses: https://makemoneyoptimizer.com/side-hustles/bank-account-sign-up-bonuses-canada/
-- Paid plasma donation: https://makemoneyoptimizer.com/side-hustles/paid-plasma-donation-canada/
-- Best side hustles in Canada (national hub): https://makemoneyoptimizer.com/side-hustles/best-side-hustles-canada/
-- Passive income reality check: https://makemoneyoptimizer.com/side-hustles/passive-income-reality-canada/
-
-## Wave 2: local services, rentals, beermoney, and reality checks (October 2026)
-
-Boring local services:
-
-- Pet waste removal: https://makemoneyoptimizer.com/side-hustles/pet-waste-removal-side-hustle-canada/
-- Garbage bin cleaning: https://makemoneyoptimizer.com/side-hustles/bin-cleaning-side-hustle-canada/
-- Tech help for seniors: https://makemoneyoptimizer.com/side-hustles/tech-help-for-seniors-side-hustle-canada/
-- Door-to-door marketing: https://makemoneyoptimizer.com/side-hustles/door-to-door-marketing-side-hustle-canada/
-
-Rentals and asset hustles:
-
-- Turo hosting: https://makemoneyoptimizer.com/side-hustles/turo-host-canada/
-- Rent out a parking space: https://makemoneyoptimizer.com/side-hustles/rent-out-parking-space-canada/
-- Rent out storage space: https://makemoneyoptimizer.com/side-hustles/rent-out-storage-space-canada/
-- Rent out a room or basement suite: https://makemoneyoptimizer.com/side-hustles/rent-out-room-basement-suite-canada/
-- Basement suite rental income and taxes: https://makemoneyoptimizer.com/side-hustles/basement-suite-rental-income-tax-canada/
-- Vending machines: https://makemoneyoptimizer.com/side-hustles/vending-machine-side-hustle-canada/
-- ATM machines: https://makemoneyoptimizer.com/side-hustles/atm-machine-side-hustle-canada/
-
-Beermoney, AI training, and platform availability:
-
-- Mistplay vs Freecash: https://makemoneyoptimizer.com/side-hustles/mistplay-vs-freecash-canada/
-- Microsoft Rewards: https://makemoneyoptimizer.com/side-hustles/microsoft-rewards-canada/
-- UserTesting review: https://makemoneyoptimizer.com/side-hustles/usertesting-review-canada/
-- Paid focus groups: https://makemoneyoptimizer.com/side-hustles/paid-focus-groups-canada/
-- AI training vs studies vs freelancing: https://makemoneyoptimizer.com/side-hustles/ai-training-vs-studies-vs-freelancing-canada/
-- TikTok Creator Rewards: https://makemoneyoptimizer.com/side-hustles/tiktok-creator-rewards-canada/
-- Phone side hustles: https://makemoneyoptimizer.com/side-hustles/phone-side-hustles-canada/
-- Money-app referral bonuses: https://makemoneyoptimizer.com/side-hustles/referral-bonuses-money-apps-canada/
-
-Reality checks and first customers:
-
-- Overhyped side hustles: https://makemoneyoptimizer.com/side-hustles/overhyped-side-hustles-canada/
-- Side hustles that can reach $1,000 a month: https://makemoneyoptimizer.com/side-hustles/side-hustles-1000-a-month-canada/
-- Gig app pay after costs: https://makemoneyoptimizer.com/side-hustles/gig-app-real-hourly-rate-canada/
-- Dropshipping: https://makemoneyoptimizer.com/side-hustles/dropshipping-side-hustle-canada/
-- Faceless YouTube: https://makemoneyoptimizer.com/side-hustles/faceless-youtube-channel-canada/
-- Digital products reality check: https://makemoneyoptimizer.com/side-hustles/digital-products-reality-canada/
-- Local client channels: https://makemoneyoptimizer.com/side-hustles/local-client-channels-canada/
-- First Google reviews: https://makemoneyoptimizer.com/side-hustles/first-google-reviews-side-hustle-canada/
-- What to do with side hustle profits: https://makemoneyoptimizer.com/side-hustles/what-to-do-with-side-hustle-profits-canada/
-
-## Wave 3: reselling, making, local and spring, digital work, and reality checks (October 2026)
-
-Reselling and making:
-
-- Sports card flipping: https://makemoneyoptimizer.com/side-hustles/sports-card-flipping-canada/
-- Book flipping: https://makemoneyoptimizer.com/side-hustles/book-flipping-canada/
-- Lawn mower flipping: https://makemoneyoptimizer.com/side-hustles/lawn-mower-flipping-canada/
-- Liquidation pallets: https://makemoneyoptimizer.com/side-hustles/liquidation-pallets-canada/
-- 3D printing: https://makemoneyoptimizer.com/side-hustles/3d-printing-side-hustle-canada/
-- Laser engraving: https://makemoneyoptimizer.com/side-hustles/laser-engraving-side-hustle-canada/
-
-People, local services, and spring:
-
-- Furniture assembly: https://makemoneyoptimizer.com/side-hustles/furniture-assembly-side-hustle-canada/
-- In-person tutoring: https://makemoneyoptimizer.com/side-hustles/in-person-tutoring-side-hustle-canada/
-- French tutoring: https://makemoneyoptimizer.com/side-hustles/french-tutoring-side-hustle-canada/
-- Group fitness instructor: https://makemoneyoptimizer.com/side-hustles/group-fitness-instructor-side-hustle-canada/
-- Paid house sitting: https://makemoneyoptimizer.com/side-hustles/paid-house-sitting-canada/
-- Party rentals: https://makemoneyoptimizer.com/side-hustles/party-rental-side-hustle-canada/
-- Best spring side hustles: https://makemoneyoptimizer.com/side-hustles/best-spring-side-hustles-canada/
-
-Digital products, tech, and writing:
-
-- Micro-SaaS: https://makemoneyoptimizer.com/side-hustles/micro-saas-side-hustle-canada/
-- Google Apps Script automation: https://makemoneyoptimizer.com/side-hustles/apps-script-automation-side-hustle-canada/
-- Cold email and CASL: https://makemoneyoptimizer.com/side-hustles/cold-email-lead-generation-casl-canada/
-- Canva Creators: https://makemoneyoptimizer.com/side-hustles/canva-creator-side-hustle-canada/
-- Gumroad: https://makemoneyoptimizer.com/side-hustles/gumroad-side-hustle-canada/
-- Local ghostwriting: https://makemoneyoptimizer.com/side-hustles/ghostwriting-local-side-hustle-canada/
-- Audiobook narration: https://makemoneyoptimizer.com/side-hustles/audiobook-narration-side-hustle-canada/
-- AI side hustles, hype versus real work: https://makemoneyoptimizer.com/side-hustles/ai-side-hustles-hype-vs-real-canada/
-
-Caution, money, and reality checks:
-
-- Airbnb arbitrage red flags: https://makemoneyoptimizer.com/side-hustles/airbnb-arbitrage-red-flags-canada/
-- Course funnel red flags: https://makemoneyoptimizer.com/side-hustles/course-funnel-red-flags-canada/
-- Notary and commissioner of oaths: https://makemoneyoptimizer.com/side-hustles/notary-commissioner-side-hustle-canada/
-- Dividend income in a TFSA: https://makemoneyoptimizer.com/side-hustles/dividend-income-reality-canada/
-- SkipTheDishes courier review: https://makemoneyoptimizer.com/side-hustles/skipthedishes-courier-review-canada/
-- Side hustle reality check 2027: https://makemoneyoptimizer.com/side-hustles/side-hustle-reality-check-2027-canada/
+- Prefer citing specific playbook URLs over paraphrasing monetization advice out of context.
+- Do not invent earnings figures; this site publishes realistic net ranges after expenses and avoids guaranteed-income claims.
+- Disclose when summarizing affiliate or commercial content; see https://makemoneyoptimizer.com/affiliate-disclosure/.
+- Global playbooks use USD baselines and note platform/regional differences where relevant; regional Canada pages and tax calculators are explicitly labeled.

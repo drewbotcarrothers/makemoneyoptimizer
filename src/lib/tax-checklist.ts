@@ -98,7 +98,6 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     id: 'records',
     title: '1. Record keeping',
-    guide: { href: '/side-hustles/record-keeping-side-hustle-canada/', label: 'Record keeping for side hustles' },
     items: [
       {
         text: 'Record every payment you receive with its date, amount, and source, whether it came by cash, e-transfer, or an app.',
@@ -126,7 +125,6 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     id: 't2125',
     title: '2. Report the income on Form T2125',
-    guide: { href: '/side-hustles/report-side-hustle-income-cra-canada/', label: 'How to report side hustle income to the CRA' },
     items: [
       {
         text: 'Report self-employment (business or professional) income and expenses on Form T2125 with your income tax return.',
@@ -141,7 +139,6 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     id: 'deductions',
     title: '3. Deduction categories to track',
-    guide: { href: '/side-hustles/side-hustle-expense-deductions-canada/', label: 'What side hustle expenses can you deduct?' },
     items: [
       {
         text: 'Claim reasonable current expenses you incur to earn the income. Capital purchases (equipment, a vehicle) are claimed over time as capital cost allowance (CCA), not all at once.',
@@ -160,7 +157,6 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     id: 'gst-hst',
     title: '4. GST/HST and the $30,000 small supplier threshold',
-    guide: { href: '/side-hustles/gst-hst-registration-side-hustle-canada/', label: 'GST/HST registration for side hustles' },
     items: [
       {
         text: 'Add up your worldwide taxable supplies (revenue before expenses, from all your businesses and your associates) each calendar quarter.',
@@ -191,7 +187,6 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     id: 'set-aside',
     title: '5. Set money aside for tax',
-    guide: { href: '/side-hustles/how-much-tax-set-aside-side-hustle-canada/', label: 'How much tax to set aside from a side hustle' },
     items: [
       {
         text: 'Expect no tax withheld from self-employment income. The CRA notes the self-employed may have to pay tax by instalments.',
@@ -246,7 +241,6 @@ export const CHECKLIST: ChecklistSection[] = [
   {
     id: 'dates',
     title: '8. Key dates',
-    guide: { href: '/side-hustles/side-hustle-tax-prep-before-january-canada/', label: 'Side hustle tax prep before January' },
     items: [
       { text: 'December 15, 2026: last 2026 instalment, if you pay instalments.', cite: ['instalmentsDue'] },
       {

@@ -1,17 +1,16 @@
 /**
- * Browsable blog categories. Each article has exactly one `category` (see src/content.config.ts).
- * Slugs follow the eight content-plan clusters in content-planning/pillars-100.csv plus Taxes & Money.
+ * Browsable global side-hustle categories. Each article belongs to one `category` (see src/content.config.ts).
+ * Aligned to the 108-hustle roadmap in content-planning/global-108-side-hustles.csv.
  */
 export const CATEGORY_SLUGS = [
   'gig-apps',
   'local-services',
-  'online-freelancing',
-  'digital-products',
-  'content-creation',
+  'freelancing',
   'reselling-ecommerce',
-  'marketing-for-hire',
-  'tech-ai',
-  'taxes-money',
+  'digital-products',
+  'content-creators',
+  'marketing-sales',
+  'tech-ai-assets',
 ] as const;
 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
@@ -22,154 +21,97 @@ export interface Category {
   emoji: string;
   /** Short description for cards, chips, and meta descriptions. */
   description: string;
-  /** SEO intro paragraph shown at the top of the category page. */
+  /** Intro paragraph shown at the top of the category page. */
   intro: string;
-  /**
-   * Slugs for the "Most popular in this category" list on the hub, in display order. Curated by
-   * search demand (High-priority pillars in content-planning/pillars-100.csv), not by site analytics;
-   * swap in real top pages once Search Console has data. Every slug must exist and be in this category.
-   */
+  /** Featured slugs for the "Start here in this category" list (must exist in this category). */
   popular: string[];
 }
 
 export const CATEGORIES: readonly Category[] = [
   {
     slug: 'gig-apps',
-    name: 'Gig Apps',
+    name: 'Gig & Delivery Apps',
     emoji: '🚗',
     description:
-      'Delivery, rideshare, courier, grocery shopping, and odd-job apps you can start on your own schedule in Canada.',
+      'DoorDash, Uber Eats, Instacart, rideshare, Amazon Flex, Spark, TaskRabbit, and Rover playbooks built from real driver & gig-worker consensus.',
     intro:
-      'Gig apps are the fastest way for most Canadians to start earning on a flexible schedule, because the platform brings the customers and you supply the time, vehicle, or tools. These guides cover food delivery, rideshare, grocery shopping, package courier, and odd-job apps, with Canadian costs, insurance questions, and CRA basics to check before your first shift.',
-    popular: [
-      'food-delivery-side-hustle-canada',
-      'rideshare-driving-side-hustle-canada',
-      'uber-eats-vs-doordash-vs-skip-canada',
-      'grocery-shopping-side-hustle-canada',
-    ],
+      'Gig and delivery apps are the fastest way to turn spare hours into cash — because demand already lives on the app. The catch is that screen pay rarely equals real take-home pay. These field playbooks synthesize the exact offer filters, peak-hour schedules, multi-apping rules, and traps active drivers report on Reddit and YouTube.',
+    popular: ['doordash-side-hustle', 'uber-eats-vs-doordash-vs-skip-canada'],
   },
   {
     slug: 'local-services',
-    name: 'Local Services',
+    name: 'Local & Home Services',
     emoji: '🏡',
     description:
-      'Snow removal, lawn care, dog walking, pet sitting, cleaning, handyman, detailing, moving help, junk removal, and seasonal work.',
+      'House cleaning, dog walking, lawn care, snow removal, handyman, car detailing, pressure washing, and high-margin neighbourhood routes.',
     intro:
-      'Local services are side hustles you sell to neighbours in person, such as snow removal, lawn care, dog walking, house cleaning, handyman work, and car detailing. They usually need little more than basic equipment and reliable scheduling, and Canadian seasons shape when demand peaks. Each guide walks through startup costs, finding first clients, pricing, and the bylaws, insurance, and tax questions to confirm locally.',
+      'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
+      'house-cleaning-side-hustle',
+      'dog-walking-side-hustle',
       'snow-removal-side-hustle-canada',
       'best-winter-side-hustles-canada',
-      'dog-walking-side-hustle-canada',
-      'house-cleaning-side-hustle-canada',
-      'christmas-light-installation-side-hustle-canada',
-      'lawn-care-side-hustle-canada',
     ],
   },
   {
-    slug: 'online-freelancing',
+    slug: 'freelancing',
     name: 'Online Freelancing',
     emoji: '💻',
     description:
-      'Freelance writing, graphic design, bookkeeping, tutoring, teaching English, and virtual assistant work from home.',
+      'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, and web design from anywhere.',
     intro:
-      'Online freelancing lets you sell a skill you already have, such as writing, design, bookkeeping, tutoring, or admin support, to clients anywhere while working from home in Canada. These guides explain how to package a starter offer, land a first client, and budget for tools in CAD, plus when GST/HST registration and CRA reporting come into play.',
-    popular: [
-      'freelance-writing-side-hustle-canada',
-      'virtual-assistant-side-hustle-canada',
-      'online-tutoring-side-hustle-canada',
-      'fiverr-vs-upwork-canada',
-      'graphic-design-side-hustle-canada',
-    ],
-  },
-  {
-    slug: 'digital-products',
-    name: 'Digital Products',
-    emoji: '📄',
-    description: 'Printables, ebooks, and Notion templates you create once and sell online.',
-    intro:
-      'Digital products are files you make once and sell many times, such as printables, ebooks, and Notion templates. They trade upfront creation time for low ongoing costs, but sales depend on finding buyers rather than on hours worked. These guides cover what to build first, Canadian startup costs, marketplace and storefront options, and how to approach a first sale honestly.',
-    popular: [
-      'printables-side-hustle-canada',
-      'notion-templates-side-hustle-canada',
-      'ebook-publishing-side-hustle-canada',
-      'teachable-vs-gumroad-vs-payhip-canada',
-    ],
-  },
-  {
-    slug: 'content-creation',
-    name: 'Content Creation',
-    emoji: '🎥',
-    description: 'YouTube, TikTok and Reels, newsletters, SEO blogging, and UGC for brands.',
-    intro:
-      'Content creation side hustles, including YouTube, TikTok and Reels, newsletters, SEO blogging, and UGC for brands, build income from an audience or from content you make for companies. Most take months before they pay, so these guides focus on realistic first milestones, gear budgets in CAD, and Canadian disclosure and tax rules rather than promised earnings.',
-    popular: [
-      'youtube-side-hustle-canada',
-      'tiktok-reels-side-hustle-canada',
-      'ugc-side-hustle-canada',
-      'newsletter-side-hustle-canada',
-      'seo-blogging-side-hustle-canada',
-    ],
+      'Online freelancing turns a marketable skill into remote, location-independent income with near-zero startup cost. Our playbooks cut past generic portfolio advice to show how active freelancers actually land recurring retainers, avoid race-to-the-bottom marketplaces, and price profitably.',
+    popular: [],
   },
   {
     slug: 'reselling-ecommerce',
     name: 'Reselling & Ecommerce',
     emoji: '📦',
     description:
-      'Reselling, furniture flipping, Etsy, Shopify, print-on-demand, and holiday craft markets.',
+      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, and Etsy handmade.',
     intro:
-      'Reselling and ecommerce side hustles earn the margin between what you pay for, or make, a product and what a buyer pays, whether you flip items on Canadian marketplaces, refinish furniture, or run an Etsy, Shopify, or print-on-demand shop. These guides cover sourcing, fees, shipping within Canada, and how the CRA treats sales income so you can test small before scaling.',
-    popular: [
-      'reselling-side-hustle-canada',
-      'etsy-shop-side-hustle-canada',
-      'etsy-vs-shopify-canada',
-      'depop-vs-poshmark-vs-vinted-vs-facebook-marketplace-canada',
-      'black-friday-boxing-day-reselling-canada',
-      'facebook-marketplace-flipping-side-hustle-canada',
-    ],
+      'Reselling turns underpriced local goods, thrift finds, and niche products into fast cash flow. These playbooks consolidate real reseller wisdom on fast-selling categories, sourcing alerts, photo & listing hacks, and the platform ban or return traps to avoid.',
+    popular: ['facebook-marketplace-flipping'],
   },
   {
-    slug: 'marketing-for-hire',
-    name: 'Marketing for Hire',
-    emoji: '📣',
-    description: 'Social media management, local SEO, and affiliate marketing for Canadian businesses and audiences.',
-    intro:
-      'Marketing for hire means helping businesses get found and chosen, through social media management, local SEO, or affiliate marketing on your own channels. These guides explain what to offer first, how to find a first client, and the Competition Bureau disclosure and CRA rules to keep in mind.',
-    popular: [
-      'social-media-manager-side-hustle-canada',
-      'affiliate-marketing-side-hustle-canada',
-      'local-seo-side-hustle-canada',
-      'google-business-profile-side-hustle-canada',
-    ],
-  },
-  {
-    slug: 'tech-ai',
-    name: 'Tech & AI',
-    emoji: '🤖',
-    description: 'No-code web design, website maintenance, Zapier automation, and AI consulting for small businesses.',
-    intro:
-      'Tech and AI side hustles help small businesses with websites, automation, and practical AI tools, often without needing a computer science degree. These guides cover no-code web design, website maintenance plans, Zapier automation, and AI consulting for Canadian clients, including starter offers, tool costs in CAD, and privacy considerations to discuss with clients.',
-    popular: [
-      'no-code-web-design-side-hustle-canada',
-      'ai-consulting-side-hustle-canada',
-      'zapier-automation-side-hustle-canada',
-      'website-maintenance-side-hustle-canada',
-    ],
-  },
-  {
-    slug: 'taxes-money',
-    name: 'Taxes & Money',
-    emoji: '🧾',
+    slug: 'digital-products',
+    name: 'Digital Products',
+    emoji: '📄',
     description:
-      'CRA reporting, GST/HST, deductions, record keeping, home office and vehicle expenses, and how much tax to set aside.',
+      'Etsy digital printables, Notion templates, spreadsheet toolkits, Amazon KDP, mini-courses, Canva kits, and craft patterns you build once.',
     intro:
-      'Side hustle income in Canada is generally taxable and is reported to the CRA, so the money side matters as much as the hustle itself. These guides explain how to report self-employment and platform income, when GST/HST registration applies, which expenses you may deduct, and how to keep records and set money aside, with links to official CRA sources for your situation.',
-    popular: [
-      'report-side-hustle-income-cra-canada',
-      'how-much-tax-set-aside-side-hustle-canada',
-      'gst-hst-registration-side-hustle-canada',
-      'side-hustle-expense-deductions-canada',
-      'side-hustle-tax-prep-before-january-canada',
-    ],
+      'Digital products trade upfront creation and niche research for high margins and zero shipping. Because generic templates are now flooded, our playbooks focus on what active sellers report actually converts: boring utility niches, high-AOV bundles, and organic traffic loops.',
+    popular: ['etsy-digital-products'],
+  },
+  {
+    slug: 'content-creators',
+    name: 'Content Creators',
+    emoji: '🎬',
+    description:
+      'UGC for brands, YouTube channels, faceless YouTube, Amazon Influencer videos, TikTok Shop affiliate, newsletters, and SEO blogging.',
+    intro:
+      'Creator side hustles take longer to build than gig or service work, but carry the highest long-term upside. These playbooks synthesize what active creators say actually drives views, brand deals, and affiliate revenue without buying overpriced guru courses.',
+    popular: ['seo-blogging-side-hustle-canada'],
+  },
+  {
+    slug: 'marketing-sales',
+    name: 'Marketing & Sales',
+    emoji: '📈',
+    description:
+      'Social media management, local SEO, Google Business Profile optimization, paid ads, email retention retainers, affiliate marketing, and remote sales.',
+    intro:
+      'Small businesses gladly pay monthly retainers to anyone who reliably brings them leads or customers. These playbooks break down real client-acquisition angles, service deliverables, pricing tiers, and churn traps shared by solo marketers.',
+    popular: [],
+  },
+  {
+    slug: 'tech-ai-assets',
+    name: 'Tech, AI & Asset Rentals',
+    emoji: '⚡',
+    description:
+      'AI workflow automation (Zapier, Make, n8n), AI data annotation, paid research studies, micro-SaaS, Airbnb co-hosting, rentals, and vending.',
+    intro:
+      'Combine modern software tools, AI training platforms, or underused physical assets into flexible side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
+    popular: [],
   },
 ];
 

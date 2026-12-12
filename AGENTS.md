@@ -1,12 +1,14 @@
 # Agent notes (AGENTS.md; CLAUDE.md is a symlink to this file)
 
-## Writing blog posts
+## Writing blog posts (Global Field Playbook standard, Dec 2026)
 
-Before adding or editing anything in `src/content/articles/`, read **[docs/WRITING-A-POST.md](docs/WRITING-A-POST.md)**. It is the authoritative reference (front-matter schema, the 9 category slugs, trailing-slash URLs, post structure, sources, `AffiliateLink` usage, trust rules such as byline "Andrew" only and no "reviewed by Andrew", and the pre-publish checklist). `npx astro build` must pass.
+Before adding or editing anything in `src/content/articles/`, read **[docs/WRITING-A-POST.md](docs/WRITING-A-POST.md)** and **[docs/GLOBAL-CONTENT-ROADMAP.md](docs/GLOBAL-CONTENT-ROADMAP.md)**.
 
-## Publishing pace (standing rule, 2026-10-28)
-
-The 2026-10-28 Search Console review found a young domain with about 468 sitemap URLs and most inspected pages still "Discovered - currently not indexed" or unknown to Google. Crawl attention sits on a handful of hubs and seasonal guides. Until that backlog clears, **deepen existing indexed or near-indexed posts** (contextual internal links, fresher CRA notes, tables, and Q&A) instead of publishing large batches of new thin guides. Do not mass-publish doorway pages to force indexing.
+- **Scope:** Global side-hustle playbooks (USD baseline + regional notes where relevant).
+- **Information Gain (Multi-Source Standard):** Cross-check at least **3 distinct source types** per playbook — Reddit communities, YouTube operator breakdowns, official platform docs/fee schedules, trade/seller forums, worker reviews (App Store/Trustpilot), operator podcasts, and empirical telemetry/pricing data (Gridwise, BLS, IRS/CRA, Thumbtack) — using `<StreetVerdict>`, `<OperatorTips>`, `<RealityTraps>`, and `<CommunitySources>`.
+- **Publishing pace (standing rule):** Publish **3–5 deeply researched Field Playbooks per week** — never mass-publish large batches of thin or split-cluster posts. One definitive playbook per hustle.
+- **Trust rules:** Byline is `"Andrew"` only (never write `"Carrothers"` on the site), never fabricate personal anecdotes or stats, and keep affiliate tags out of `sources` frontmatter.
+- **Verification:** `npm run build` and `npm run check:links` must pass with 0 errors.
 
 ## Development
 
@@ -17,16 +19,3 @@ astro dev --background
 ```
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)

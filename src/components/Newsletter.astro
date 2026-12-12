@@ -4,16 +4,16 @@ import { AUTHOR, NEWSLETTER_FORM_ACTION } from '../lib/site';
 interface Props {
   heading?: string;
 }
-const { heading = 'Free Canadian Side Hustle Toolkit' } = Astro.props;
+const { heading = 'Run your real take-home numbers first' } = Astro.props;
 const liveForm = Boolean(NEWSLETTER_FORM_ACTION);
 ---
 <section class="newsletter" aria-labelledby="newsletter-heading">
-  <h2 id="newsletter-heading">{liveForm ? heading : 'Run your numbers before you start'}</h2>
+  <h2 id="newsletter-heading">{liveForm ? heading : 'Run your real numbers before you start'}</h2>
   {liveForm ? (
     <>
       <p>
-        Practical notes on Canadian side hustles, CRA threshold changes, and new free calculators.
-        No spam, no “get rich” pitches.
+        Weekly street-tested side hustle playbooks distilled from real operator threads and YouTube
+        breakdowns. No hype, no get-rich pitches.
       </p>
       <form class="newsletter-form" action={NEWSLETTER_FORM_ACTION} method="post">
         <label class="sr-only" for="newsletter-email">Email address</label>
@@ -21,29 +21,29 @@ const liveForm = Boolean(NEWSLETTER_FORM_ACTION);
           id="newsletter-email"
           type="email"
           name="email"
-          placeholder="you@example.ca"
+          placeholder="you@example.com"
           autocomplete="email"
           required
         />
-        <button type="submit">Get free guides</button>
+        <button type="submit">Get playbooks</button>
       </form>
-      <p class="newsletter-note">Unsubscribe any time. Canadian privacy-friendly updates only.</p>
+      <p class="newsletter-note">Unsubscribe any time. Zero spam.</p>
     </>
   ) : (
     <>
       <p>
-        Skip the guesswork. Estimate your real after-tax take-home pay in your province, grab the printable
-        CRA side-hustle tax checklist, or match a hustle to your weekly schedule — all free in your browser.
+        Screen pay is never what you keep. Match a side hustle to your weekly schedule, calculate your
+        real gig hourly pay after gas and wear, or set a profitable freelance rate — all free in your browser.
       </p>
       <div class="btn-group" style="margin-top:1rem;">
-        <a class="btn btn-primary" href="/tools/side-hustle-income-calculator/">Income &amp; tax calculator</a>
-        <a class="btn btn-secondary" href="/free-side-hustle-tax-checklist/">Free CRA tax checklist (PDF)</a>
-        <a class="btn btn-secondary" href="/tools/side-hustle-matcher/">60-second hustle matcher</a>
+        <a class="btn btn-primary" href="/tools/side-hustle-matcher/">60-second hustle matcher</a>
+        <a class="btn btn-secondary" href="/tools/gig-driver-wage-calculator/">Gig real hourly wage calculator</a>
+        <a class="btn btn-secondary" href="/tools/freelance-rate-calculator/">Freelance rate calculator</a>
       </div>
       <p class="newsletter-note">
-        Prefer updates? Subscribe on{' '}
-        <a href={AUTHOR.youtube.href} rel="noopener noreferrer">YouTube</a> or follow the{' '}
-        <a href="/rss.xml">RSS feed</a>.
+        Want new playbooks as they drop? Follow{' '}
+        <a href={AUTHOR.youtube.href} rel="noopener noreferrer">YouTube</a> or subscribe via{' '}
+        <a href="/rss.xml">RSS</a>.
       </p>
     </>
   )}

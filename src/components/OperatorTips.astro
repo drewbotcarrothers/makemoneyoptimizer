@@ -1,0 +1,39 @@
+---
+export interface OperatorTip {
+  title: string;
+  detail: string;
+  source: string;
+  impact?: string;
+}
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  tips: OperatorTip[];
+}
+
+const {
+  heading = 'The Playbook: Proven Tips & Tricks From Real Operators',
+  intro = 'Synthesized from active practitioners across Reddit, YouTube breakdowns, trade forums, podcasts, and official docs — the specific habits that separate top earners from beginners who burn out.',
+  tips,
+} = Astro.props;
+---
+<section class="operator-tips" aria-labelledby="operator-tips-heading">
+  <h2 id="operator-tips-heading">{heading}</h2>
+  <p class="ot-intro">{intro}</p>
+  <ol class="ot-list">
+    {tips.map((tip, i) => (
+      <li class="ot-card">
+        <div class="ot-num" aria-hidden="true">{i + 1}</div>
+        <div class="ot-body">
+          <h3>{tip.title}</h3>
+          <p>{tip.detail}</p>
+          <div class="ot-meta">
+            {tip.impact && <span class="ot-impact">{tip.impact}</span>}
+            <span class="ot-source">{tip.source}</span>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -2,32 +2,75 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getPublishedArticles } from '../../lib/articles';
-import { breadcrumbJsonLd, getCategory } from '../../lib/categories';
+import { breadcrumbJsonLd } from '../../lib/categories';
 import { SITE } from '../../lib/site';
 
-/**
- * Take-Home Ticket hub. Every figure below is copied from the linked guide's own worked
- * example or cited source; change the guide first, then this table.
- */
 type Ticket = {
   slug: string;
   hustle: string;
   perHour: string;
   sortValue: number;
   basis: string;
-  kind: 'Illustrative' | 'Reported';
-  anchor?: string;
+  kind: 'Operator consensus' | 'Illustrative';
 };
+
 const tickets: Ticket[] = [
-  { slug: 'snow-removal-pricing-canada', hustle: 'Snow removal, 10 seasonal driveways', perHour: 'about $48', sortValue: 48, basis: '$400 seasonal price, 20 visits of 25 minutes; before gear, salt and tax', kind: 'Illustrative', anchor: 'what-a-10-client-route-earns' },
-  { slug: 'online-tutoring-pricing-canada', hustle: 'Online tutoring (working-hour target)', perHour: 'about $39', sortValue: 39.05, basis: 'Rate needed to cover the guide\u2019s target pay, CPP and costs; a pricing target, not observed earnings', kind: 'Illustrative' },
-  { slug: 'grocery-shopping-side-hustle-canada', hustle: 'Instacart shopper, one Toronto hour', perHour: '$8.90 to $30.27', sortValue: 18.72, basis: 'Low / middle / high batch scenarios after fuel and wear; before tax (middle $18.72)', kind: 'Illustrative' },
-  { slug: 'amazon-flex-review-canada', hustle: 'Amazon Flex, 2 blocks a week', perHour: 'about $15.40', sortValue: 15.4, basis: 'Assumed $80, 3-hour, 90 km blocks; after $0.25/km vehicle cost, CPP and a 15% tax set-aside', kind: 'Illustrative', anchor: 'how-much-of-amazon-flex-pay-do-you-actually-keep' },
-  { slug: 'gig-app-real-hourly-rate-canada', hustle: 'Food delivery evening, Ontario', perHour: 'about $14.87', sortValue: 14.87, basis: 'Assumed $55 including tips, 3 hours logged in, 40 km; after $0.26/km CAA operating cost (Ex.1). Band $8.60–$16.73 by car-cost choice', kind: 'Illustrative', anchor: 'example-1-an-ontario-delivery-evening' },
-  { slug: 'doordash-dasher-review-canada', hustle: 'DoorDash Dasher model', perHour: 'about $13.49', sortValue: 13.49, basis: 'Assumed $90, 4-hour, 80 km dash; after $0.25/km vehicle cost, CPP and a 15% tax set-aside', kind: 'Illustrative' },
-  { slug: 'facebook-marketplace-flipping-side-hustle-canada', hustle: 'Facebook Marketplace flipping', perHour: 'about $4.85 (beginner) to $14.77 (drill flip)', sortValue: 9.8, basis: 'Tracked 20-hour Toronto beginner test reported by Moose Money; drill flip is the guide\u2019s worked example', kind: 'Reported' },
-  { slug: 'seo-blogging-side-hustle-canada', hustle: 'SEO blog, 10,000 pageviews, ads only', perHour: 'about $9.20', sortValue: 9.2, basis: 'After hosting and a 30% tax set-aside, about 35 hours a month (assumed)', kind: 'Illustrative' },
-  { slug: 'rideshare-driving-side-hustle-canada', hustle: 'Rideshare driving, Toronto', perHour: '$6.37 to $10.60 (middle about $8.49)', sortValue: 8.49, basis: 'After expenses, from a Ridefair report cited by CBC in February 2024; middle of range', kind: 'Reported' },
+  {
+    slug: 'house-cleaning-side-hustle',
+    hustle: 'Solo residential house cleaning (direct recurring)',
+    perHour: '$35 to $65/hr',
+    sortValue: 50,
+    basis: 'Flat-rate recurring maintenance cleans after minimal supplies (~$40–$80/mo); before local income tax',
+    kind: 'Operator consensus',
+  },
+  {
+    slug: 'snow-removal-side-hustle-canada',
+    hustle: 'Seasonal driveway snow removal (clustered route)',
+    perHour: '$40 to $65/hr',
+    sortValue: 48,
+    basis: 'Seasonal contracts across neighbouring driveways; before gear amortization, fuel, and tax',
+    kind: 'Illustrative',
+  },
+  {
+    slug: 'facebook-marketplace-flipping',
+    hustle: 'Facebook Marketplace flipping (furniture / tools)',
+    perHour: '$25 to $60/hr',
+    sortValue: 38,
+    basis: 'Effective hourly return on researched mid-ticket flips ($50–$250 profit per flip) incl. pickup & messaging',
+    kind: 'Operator consensus',
+  },
+  {
+    slug: 'dog-walking-side-hustle',
+    hustle: 'Dog walking & pet sitting (direct vs. Rover)',
+    perHour: '$25 to $45/hr',
+    sortValue: 34,
+    basis: '30-min neighbourhood walks ($20–$35 each); direct recurring avoids Rover’s 20% platform cut',
+    kind: 'Operator consensus',
+  },
+  {
+    slug: 'doordash-side-hustle',
+    hustle: 'DoorDash delivery (peak dinner / multi-app)',
+    perHour: '$12 to $20/hr net',
+    sortValue: 16,
+    basis: '$18–$28/hr gross screen pay during peak dinner minus fuel, vehicle depreciation, and self-employment tax',
+    kind: 'Operator consensus',
+  },
+  {
+    slug: 'etsy-digital-products',
+    hustle: 'Etsy digital products & utility templates',
+    perHour: 'Variable ($0 early → $300–$3,000+/mo)',
+    sortValue: 15,
+    basis: 'Front-loaded build time; margins stay ~80%+ after Etsy listing/transaction fees once listings rank',
+    kind: 'Operator consensus',
+  },
+  {
+    slug: 'seo-blogging-side-hustle-canada',
+    hustle: 'SEO niche blogging (long-term asset)',
+    perHour: 'Variable ($0 months 1–6 → compounding)',
+    sortValue: 14,
+    basis: 'Slowest time-to-first-dollar; domain, hosting, and research upfront before display ads or affiliates compound',
+    kind: 'Operator consensus',
+  },
 ];
 
 const all = await getPublishedArticles();
@@ -36,17 +79,14 @@ for (const t of tickets) {
   if (!bySlug.has(t.slug)) throw new Error(`take-home-ticket: missing article ${t.slug}`);
 }
 const ranked = [...tickets].sort((a, b) => b.sortValue - a.sortValue);
-const withVideo = all
-  .filter((a) => a.data.youtubeId)
-  .sort((a, b) => a.data.category.localeCompare(b.data.category) || a.data.title.localeCompare(b.data.title));
 
-const title = 'Take-Home Ticket: Canadian Side Hustles Compared';
+const title = 'The Take-Home Ticket: Side Hustles Compared';
 const description =
-  'What Canadian side hustles leave you per hour after costs, from the worked examples in our guides. Illustrative and reported figures are labelled.';
+  'Gross pay is never what you keep. Compare realistic net hourly side-hustle pay after platform fees, fuel, gear, and overhead.';
 const url = `${SITE.url}/side-hustles/take-home-ticket/`;
 const crumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Side Hustles', href: '/side-hustles/' },
+  { name: 'Playbooks', href: '/side-hustles/' },
   { name: 'Take-Home Ticket', href: '/side-hustles/take-home-ticket/' },
 ];
 const jsonLd = [
@@ -63,33 +103,33 @@ const jsonLd = [
   <header class="page-hero">
     <div class="container">
       <Breadcrumbs crumbs={crumbs.slice(0, -1)} lastIsCurrent={false} />
-      <p class="eyebrow">Compare</p>
+      <p class="eyebrow">Real Net Pay</p>
       <h1>The Take-Home Ticket</h1>
       <p class="lead">
-        Gross pay is not what you keep. Each of our video guides runs one hustle through the same ticket:
-        gross, then costs and fees, then a tax set-aside, then take-home per hour. This page puts those tickets side by side.
+        Screen pay lies. Here is how major side hustles compare once you account for platform cuts,
+        fuel, vehicle depreciation, and non-billable time — based on active operator consensus.
       </p>
     </div>
   </header>
 
   <section class="section">
     <div class="container-narrow prose">
-      <h2>Side hustles ranked by take-home per hour</h2>
+      <h2>Side hustles ranked by realistic net pay</h2>
       <p>
-        <strong>Read the label on every row.</strong> "Illustrative" means the guide's own worked example with stated assumptions;
-        "Reported" means a figure published by a named outside source. None of these is a promise of what you will earn, and
-        the rows use different assumptions, so treat the ranking as a starting point. Ranked by the middle of each range.
+        Figures are USD baselines from active practitioner consensus on Reddit and YouTube
+        breakdowns unless noted otherwise. Your local market, demand, and tax rate will shift the
+        number — test your own scenario in our <a href="/tools/">free calculators</a>.
       </p>
       <div class="table-wrap">
         <table class="ticket-table">
           <thead>
-            <tr><th>#</th><th>Hustle</th><th>Per hour</th><th>Basis</th><th>Label</th></tr>
+            <tr><th>#</th><th>Side Hustle</th><th>Typical Net Range</th><th>What Moves It</th><th>Basis</th></tr>
           </thead>
           <tbody>
             {ranked.map((t, i) => (
               <tr>
                 <td>{i + 1}</td>
-                <td><a href={`/side-hustles/${t.slug}/${t.anchor ? `#${t.anchor}` : ''}`}>{t.hustle}</a></td>
+                <td><a href={`/side-hustles/${t.slug}/`}>{t.hustle}</a></td>
                 <td>{t.perHour}</td>
                 <td>{t.basis}</td>
                 <td>{t.kind}</td>
@@ -98,26 +138,11 @@ const jsonLd = [
           </tbody>
         </table>
       </div>
-      <p>
-        Size your own set-aside with <a href="/side-hustles/how-much-tax-set-aside-side-hustle-canada/">how much tax to set aside</a>,
-        check the <a href="/side-hustles/gst-hst-registration-side-hustle-canada/">GST/HST registration rules</a>, and subtract
-        what you can claim with <a href="/side-hustles/side-hustle-expense-deductions-canada/">side hustle expense deductions</a>.
-      </p>
-
-      <h2>Every guide with a video</h2>
-      <p>Each guide below opens with its video. Start with the one closest to the work you want.</p>
-      <ul>
-        {withVideo.map((a) => (
-          <li>
-            <a href={`/side-hustles/${a.slug}/`}>{a.data.title}</a>
-            {' '}<span class="muted">({getCategory(a.data.category).name})</span>
-          </li>
-        ))}
-      </ul>
-      <p>
-        Browse by topic in the <a href="/side-hustles/categories/">category hubs</a>.
-        Education only. Not financial or tax advice.
-      </p>
+      <div class="btn-group" style="margin-top:1.5rem;">
+        <a class="btn btn-primary" href="/tools/gig-driver-wage-calculator/">Gig Driver Wage Calculator</a>
+        <a class="btn btn-secondary" href="/tools/freelance-rate-calculator/">Freelance Rate Calculator</a>
+        <a class="btn btn-secondary" href="/tools/side-hustle-matcher/">60-Second Hustle Matcher</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

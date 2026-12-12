@@ -31,7 +31,7 @@ function lastmodFor(url) {
   const category = path.match(/^\/side-hustles\/category\/([^/]+)\/$/)?.[1];
   if (category) return newest((a) => a.category === category);
   if (path === '/' || path === '/side-hustles/') return newest(() => true);
-  if (path === '/tools/' || path.startsWith('/tools/')) return '2026-12-10';
+  if (path === '/tools/' || path.startsWith('/tools/')) return '2026-12-12';
   return undefined;
 }
 
