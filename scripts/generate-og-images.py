@@ -217,7 +217,7 @@ for path, badge, title, subtitle in CARDS:
     render_card(path, badge, title, subtitle)
 
 # Remove obsolete old category PNGs
-for old in ("cat-online-freelancing.png", "cat-content-creation.png", "cat-marketing-for-hire.png", "cat-tech-ai.png", "cat-taxes-money.png"):
+for old in ("cat-online-freelancing.png", "cat-content-creation.png", "cat-marketing-for-hire.png", "cat-tech-ai-assets.png", "cat-taxes-money.png"):
     p = os.path.join(OG_DIR, old)
     if os.path.exists(p):
         os.remove(p)
