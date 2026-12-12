@@ -208,7 +208,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
         }
       </p>
       <p class="ai-note">
-        Field Playbook · Synthesized from real operator discussions (Reddit, YouTube &amp; forums) and verified against official platform docs.
+        Field Playbook · Synthesized from operator communities, earnings telemetry, worker reviews, and official platform docs.{' '}
         <a href="/how-we-create-content/">How we research</a>
       </p>
       {tags.length > 0 && (
@@ -221,7 +221,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
     </div>
   </header>
 
-  <AdSlot class="container ad-slot-inline" label="Ad slot · article top" />
+  <AdSlot class="container-narrow ad-slot-inline" label="Ad slot · article top" />
 
   <article class="section" style="padding-top:var(--space-8);">
     <div class="container-narrow prose">
@@ -248,21 +248,14 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
     </div>
   </article>
 
-  <AdSlot class="container ad-slot-inline" label="Ad slot · article mid" />
+  <AdSlot class="container-narrow ad-slot-inline" label="Ad slot · article mid" />
 
-  <div class="container" style="margin-bottom:var(--space-12);">
+  <div class="container-narrow" style="margin-bottom:var(--space-8);">
     <Newsletter heading="Want more street-tested playbooks?" />
   </div>
 
-  <RelatedArticles
-    articles={related}
-    heading="More side hustle playbooks"
-    browseHref={catHref}
-    browseLabel={`More in ${categoryLabel}`}
-  />
-
-  <div class="container" style="margin-bottom:var(--space-12);">
-    <div class="callout">
+  <div class="container-narrow" style="margin-bottom:var(--space-12);">
+    <div class="callout" style="margin:0;">
       <p>
         <strong>Editorial note:</strong> This playbook synthesizes public operator reports and platform
         documentation for educational purposes only. Earnings vary widely by market, skill, and timing —
@@ -272,4 +265,11 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
       </p>
     </div>
   </div>
+
+  <RelatedArticles
+    articles={related}
+    heading="More side hustle playbooks"
+    browseHref={catHref}
+    browseLabel={`More in ${categoryLabel}`}
+  />
 </BaseLayout>

@@ -50,7 +50,7 @@
 
   /* Layout */
   --container: 68rem;
-  --container-narrow: 42rem;
+  --container-narrow: 56rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -434,7 +434,7 @@ html.is-embed .no-embed {
 .lead {
   font-size: var(--text-lg);
   color: var(--color-ink-muted);
-  max-width: 38rem;
+  max-width: 46rem;
 }
 
 .trust-row {
@@ -662,6 +662,10 @@ a.card:hover {
   color: var(--color-ink-muted);
 }
 
+.prose > * {
+  max-width: 100%;
+}
+
 .prose h2 {
   margin-top: var(--space-10);
   margin-bottom: var(--space-4);
@@ -684,15 +688,18 @@ a.card:hover {
 
 .prose table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   margin: var(--space-6) 0;
   font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 .prose th,
 .prose td {
   border: 1px solid var(--color-border);
-  padding: 0.55rem 0.75rem;
+  padding: 0.65rem 0.85rem;
   text-align: left;
   vertical-align: top;
 }
@@ -700,6 +707,7 @@ a.card:hover {
 .prose th {
   background: var(--color-surface-muted);
   color: var(--color-ink);
+  font-weight: 700;
 }
 
 .prose details {
@@ -717,10 +725,11 @@ a.card:hover {
   margin: 0.65rem 0 0.25rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .prose table {
     display: block;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
