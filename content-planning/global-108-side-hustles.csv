@@ -8,7 +8,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 7,TaskRabbit Odd Jobs & Assembly,taskrabbit-side-hustle,gig-apps,Tier 1 Flagship,$25-$200,1-2 weeks,$25-$75/hr,r/TaskRabbit,Wave 2
 8,Rover Pet Sitting & Boarding,rover-pet-sitting-side-hustle,gig-apps,Tier 1 Flagship,$49 profile fee,1-2 weeks,$20-$50/visit or $45-$100/night,r/RoverPetSitting,Wave 2
 9,Shipt Grocery Delivery,shipt-shopper-side-hustle,gig-apps,Tier 2 High-Demand,$0-$50,Days,$15-$28/hr gross,r/ShiptShoppers,Wave 3
-10,Turo Car Sharing Host,turo-host-side-hustle,gig-apps,Tier 2 High-Demand,$0-$500 (with car),1-2 weeks,$400-$1200/mo per car,r/turo,Wave 3
+10,Turo Car Sharing Host,turo-host-side-hustle,asset-rentals,Tier 2 High-Demand,$0-$500 (with car),1-2 weeks,$400-$1200/mo per car,r/turo,Wave 3
 11,Roadie Large-Item Delivery,roadie-delivery-side-hustle,gig-apps,Tier 2 High-Demand,$0 (SUV/truck),Days,$15-$35/gig,r/Roadie,Wave 4
 12,Gopuff Convenience Delivery,gopuff-delivery-side-hustle,gig-apps,Tier 3 Niche,$0-$50,Days,$14-$22/hr gross,r/GoPuffDrivers,Wave 5
 13,Grubhub Food Delivery,grubhub-driver-side-hustle,gig-apps,Tier 2 High-Demand,$0-$50,Days,$15-$26/hr gross,r/grubhubdrivers,Wave 4
@@ -97,13 +97,13 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 96,Affiliate Marketing (Content & Comparison),affiliate-marketing-side-hustle,marketing-sales,Tier 2 High-Demand,$50-$150,3-9 months,$300-$5000+/mo,r/Affiliatemarketing,Wave 3
 97,Remote Appointment Setting & Sales Closing,remote-sales-closing-side-hustle,marketing-sales,Tier 2 High-Demand,$0,2-6 weeks,$2000-$6000/mo commission,r/sales; r/RemoteJobs,Wave 3
 98,Cold Email & B2B Lead Generation,b2b-lead-generation-side-hustle,marketing-sales,Tier 2 High-Demand,$100-$300,3-8 weeks,$1000-$4000/client/mo,r/coldemail; r/agency,Wave 4
-99,AI & Workflow Automation (Zapier, Make, n8n),ai-automation-side-hustle,tech-ai-assets,Tier 1 Flagship,$0-$100,2-6 weeks,$75-$150/hr or $1000-$5000/build,r/n8n; r/zapier; r/automation,Wave 2
-100,AI Data Annotation & Model Training (DataAnnotation / Outlier),ai-data-annotation-side-hustle,tech-ai-assets,Tier 1 Flagship,$0,1-3 weeks,$20-$45/hr (varies by project),r/DataAnnotationTech; r/outlier_ai,Wave 2
-101,Paid User Testing & Research Studies (Prolific / UserTesting),paid-research-studies-side-hustle,tech-ai-assets,Tier 1 Flagship,$0,Days,$12-$60/hr per study (part-time cap),r/ProlificAc; r/usertesting; r/beermoney,Wave 2
-102,Website Maintenance & Care Plans,website-maintenance-side-hustle,tech-ai-assets,Tier 2 High-Demand,$0-$100,2-6 weeks,$75-$250/site/mo recurring,r/Wordpress; r/webdev,Wave 3
-103,Micro-SaaS & Niche Browser Extensions,micro-saas-side-hustle,tech-ai-assets,Tier 2 High-Demand,$50-$300,2-6 months,$500-$10000+/mo,r/SideProject; r/microsaas; r/SaaS,Wave 3
-104,Airbnb & Short-Term Rental Co-Hosting,airbnb-cohosting-side-hustle,tech-ai-assets,Tier 1 Flagship,$0-$200,3-8 weeks,15%-25% of booking revenue,r/AirBnB; r/airbnb_hosts,Wave 2
-105,Renting Out a Spare Room, Parking, or Storage (Neighbor),rent-out-space-side-hustle,tech-ai-assets,Tier 2 High-Demand,$0-$100,1-4 weeks,$100-$1000/mo,r/sidehustle; r/landlord,Wave 3
-106,Camera, Audio & Party Equipment Rentals,equipment-rental-side-hustle,tech-ai-assets,Tier 2 High-Demand,$300-$2000,1-3 weeks,$300-$2000/mo,r/sweatystartup; r/videography,Wave 4
-107,Vending Machines & Micro-Markets,vending-machine-side-hustle,tech-ai-assets,Tier 2 High-Demand,$1500-$4000,1-2 months,$200-$600/mo per machine,r/vending,Wave 4
-108,3D Printing On-Demand & Prototype Services,3d-printing-side-hustle,tech-ai-assets,Tier 2 High-Demand,$300-$900,2-4 weeks,$300-$2500/mo,r/3Dprintmything; r/3Dprinting,Wave 4
+99,AI & Workflow Automation (Zapier, Make, n8n),ai-automation-side-hustle,tech-ai,Tier 1 Flagship,$0-$100,2-6 weeks,$75-$150/hr or $1000-$5000/build,r/n8n; r/zapier; r/automation,Wave 2
+100,AI Data Annotation & Model Training (DataAnnotation / Outlier),ai-data-annotation-side-hustle,tech-ai,Tier 1 Flagship,$0,1-3 weeks,$20-$45/hr (varies by project),r/DataAnnotationTech; r/outlier_ai,Wave 2
+101,Paid User Testing & Research Studies (Prolific / UserTesting),paid-research-studies-side-hustle,tech-ai,Tier 1 Flagship,$0,Days,$12-$60/hr per study (part-time cap),r/ProlificAc; r/usertesting; r/beermoney,Wave 2
+102,Website Maintenance & Care Plans,website-maintenance-side-hustle,tech-ai,Tier 2 High-Demand,$0-$100,2-6 weeks,$75-$250/site/mo recurring,r/Wordpress; r/webdev,Wave 3
+103,Micro-SaaS & Niche Browser Extensions,micro-saas-side-hustle,tech-ai,Tier 2 High-Demand,$50-$300,2-6 months,$500-$10000+/mo,r/SideProject; r/microsaas; r/SaaS,Wave 3
+104,Airbnb & Short-Term Rental Co-Hosting,airbnb-cohosting-side-hustle,asset-rentals,Tier 1 Flagship,$0-$200,3-8 weeks,15%-25% of booking revenue,r/AirBnB; r/airbnb_hosts,Wave 2
+105,Renting Out a Spare Room, Parking, or Storage (Neighbor),rent-out-space-side-hustle,asset-rentals,Tier 2 High-Demand,$0-$100,1-4 weeks,$100-$1000/mo,r/sidehustle; r/landlord,Wave 3
+106,Camera, Audio & Party Equipment Rentals,equipment-rental-side-hustle,asset-rentals,Tier 2 High-Demand,$300-$2000,1-3 weeks,$300-$2000/mo,r/sweatystartup; r/videography,Wave 4
+107,Vending Machines & Micro-Markets,vending-machine-side-hustle,asset-rentals,Tier 2 High-Demand,$1500-$4000,1-2 months,$200-$600/mo per machine,r/vending,Wave 4
+108,3D Printing On-Demand & Prototype Services,3d-printing-side-hustle,tech-ai,Tier 2 High-Demand,$300-$900,2-4 weeks,$300-$2500/mo,r/3Dprintmything; r/3Dprinting,Wave 4

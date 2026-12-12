@@ -10,7 +10,8 @@ export const CATEGORY_SLUGS = [
   'digital-products',
   'content-creators',
   'marketing-sales',
-  'tech-ai-assets',
+  'tech-ai',
+  'asset-rentals',
 ] as const;
 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
@@ -35,7 +36,7 @@ export const CATEGORIES: readonly Category[] = [
     description:
       'DoorDash, Uber Eats, Instacart, rideshare, Amazon Flex, Spark, TaskRabbit, and Rover playbooks built from real driver & gig-worker consensus.',
     intro:
-      'Gig and delivery apps are the fastest way to turn spare hours into cash — because demand already lives on the app. The catch is that screen pay rarely equals real take-home pay. These field playbooks synthesize the exact offer filters, peak-hour schedules, multi-apping rules, and traps active drivers report on Reddit and YouTube.',
+      'Gig and delivery apps are the fastest way to turn spare hours into cash — because demand already lives on the app. The catch is that screen pay rarely equals real take-home pay. These field playbooks synthesize the exact offer filters, peak-hour schedules, multi-apping rules, and traps active drivers report across Reddit, YouTube, and gig telemetry.',
     popular: ['doordash-side-hustle', 'uber-eats-vs-doordash-vs-skip-canada'],
   },
   {
@@ -104,13 +105,23 @@ export const CATEGORIES: readonly Category[] = [
     popular: [],
   },
   {
-    slug: 'tech-ai-assets',
-    name: 'Tech, AI & Asset Rentals',
+    slug: 'tech-ai',
+    name: 'Tech & AI',
     emoji: '⚡',
     description:
-      'AI workflow automation (Zapier, Make, n8n), AI data annotation, paid research studies, micro-SaaS, Airbnb co-hosting, rentals, and vending.',
+      'AI workflow automation (Zapier, Make, n8n), AI data annotation, paid research studies (Prolific, UserTesting), website care plans, micro-SaaS, and 3D printing.',
     intro:
-      'Combine modern software tools, AI training platforms, or underused physical assets into flexible side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
+      'Turn technical workflows, AI training platforms, and small software tools into flexible remote side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
+    popular: [],
+  },
+  {
+    slug: 'asset-rentals',
+    name: 'Asset Rentals',
+    emoji: '🔑',
+    description:
+      'Airbnb co-hosting, Turo car sharing, spare room/parking/storage rentals (Neighbor), camera & party equipment rentals, and vending machines.',
+    intro:
+      'Put underused space, vehicles, or gear to work — or manage other owners’ assets for a revenue share. These playbooks break down true depreciation, insurance gaps, occupancy math, and the operator habits that protect your ROI.',
     popular: [],
   },
 ];

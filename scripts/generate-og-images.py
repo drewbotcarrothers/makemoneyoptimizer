@@ -152,10 +152,16 @@ CARDS = [
         "Social media management, local SEO, paid ads, and email retention playbooks for solo operators.",
     ),
     (
-        os.path.join(OG_DIR, "cat-tech-ai-assets.png"),
-        "Tech, AI & Asset Rentals",
-        "Tech, AI & Asset Rental Playbooks",
-        "AI workflow automation, data annotation, paid research studies, micro-SaaS, and co-hosting playbooks.",
+        os.path.join(OG_DIR, "cat-tech-ai.png"),
+        "Tech & AI",
+        "Tech & AI Side Hustle Playbooks",
+        "AI workflow automation, data annotation, paid research studies, micro-SaaS, and website care playbooks.",
+    ),
+    (
+        os.path.join(OG_DIR, "cat-asset-rentals.png"),
+        "Asset Rentals",
+        "Asset & Space Rental Playbooks",
+        "Airbnb co-hosting, Turo car sharing, storage & parking rentals, equipment rentals, and vending machines.",
     ),
     (
         os.path.join(OG_DIR, "tool-hub.png"),

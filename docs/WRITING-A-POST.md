@@ -27,18 +27,19 @@ Make Money Optimizer is a **global** side-hustle publication. Our job is to save
 - URL: `/side-hustles/<slug>/` (always end internal links with a trailing slash `/`).
 - Slug naming: Lowercase, hyphenated, timeless, **global** (no `-canada` suffix, no year in slug): e.g., `doordash-side-hustle`, `dog-walking-side-hustle`, `facebook-marketplace-flipping`, `house-cleaning-side-hustle`, `etsy-digital-products`.
 
-### The 8 Global Categories (`src/lib/categories.ts`)
+### The 9 Global Categories (`src/lib/categories.ts`)
 
 | `category` | Hub URL | Covers |
 |---|---|---|
-| `gig-apps` | `/side-hustles/category/gig-apps/` | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Turo |
+| `gig-apps` | `/side-hustles/category/gig-apps/` | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Shipt |
 | `local-services` | `/side-hustles/category/local-services/` | House cleaning, dog walking, lawn care, snow removal, handyman, car detailing, pressure washing, notary |
 | `freelancing` | `/side-hustles/category/freelancing/` | Writing, VA, bookkeeping, tutoring, video editing, design, copywriting, web design |
 | `reselling-ecommerce` | `/side-hustles/category/reselling-ecommerce/` | Facebook Marketplace flipping, eBay, furniture flipping, Poshmark/Depop, Amazon FBA, POD, Etsy handmade |
 | `digital-products` | `/side-hustles/category/digital-products/` | Etsy printables, Notion templates, Amazon KDP, spreadsheets, courses, Canva kits |
 | `content-creators` | `/side-hustles/category/content-creators/` | UGC, YouTube, faceless YouTube, Amazon Influencer, TikTok Shop, newsletters, SEO blogging |
 | `marketing-sales` | `/side-hustles/category/marketing-sales/` | Social media management, local SEO/GBP, paid ads, email/Klaviyo, affiliate marketing, remote closing |
-| `tech-ai-assets` | `/side-hustles/category/tech-ai-assets/` | AI automation (Zapier/Make/n8n), AI data annotation, Prolific/UserTesting, micro-SaaS, Airbnb co-hosting, rentals |
+| `tech-ai` | `/side-hustles/category/tech-ai/` | AI automation (Zapier/Make/n8n), AI data annotation, Prolific/UserTesting, website care plans, micro-SaaS, 3D printing |
+| `asset-rentals` | `/side-hustles/category/asset-rentals/` | Airbnb co-hosting, Turo car sharing, spare room/parking/storage rentals, equipment rentals, vending machines |
 
 ---
 

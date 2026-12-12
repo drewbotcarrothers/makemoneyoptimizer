@@ -15,18 +15,19 @@ Why the October 2026 426-post burst got trapped at 11 indexed pages: Google trea
 
 ---
 
-## Category Architecture (8 Global Hubs, 108 Hustles)
+## Category Architecture (9 Global Hubs, 108 Hustles)
 
 | # | Category Slug | Category Name | Count | Core Focus |
 |---|---|---|---|---|
-| 1 | `gig-apps` | Gig & Delivery Apps | 14 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Turo |
+| 1 | `gig-apps` | Gig & Delivery Apps | 13 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Shipt |
 | 2 | `local-services` | Local & Home Services | 28 | House cleaning, dog walking, lawn care, snow removal, handyman, detailing, pressure washing, junk removal, notary |
 | 3 | `freelancing` | Online Freelancing | 18 | Writing, VA, bookkeeping, tutoring, video editing, graphic design, copywriting, web design, spreadsheets |
 | 4 | `reselling-ecommerce` | Reselling & Ecommerce | 14 | Facebook Marketplace flipping, eBay, furniture/couch flipping, Poshmark/Depop, Amazon FBA, POD, Etsy handmade |
 | 5 | `digital-products` | Digital Products | 9 | Etsy printables, Notion templates, Amazon KDP, spreadsheet templates, courses, Canva kits, craft patterns |
 | 6 | `content-creators` | Content Creators | 8 | UGC creator, YouTube, faceless YouTube, Amazon Influencer, TikTok Shop affiliate, newsletters, SEO blogging |
 | 7 | `marketing-sales` | Marketing & Sales | 7 | Social media management, local SEO/GBP, paid ads, email/Klaviyo, affiliate marketing, remote closing |
-| 8 | `tech-ai-assets` | Tech, AI & Asset Rentals | 10 | AI automation (Zapier/Make/n8n), AI data annotation, Prolific/UserTesting, micro-SaaS, Airbnb co-hosting, rentals, vending |
+| 8 | `tech-ai` | Tech & AI | 6 | AI automation (Zapier/Make/n8n), AI data annotation, Prolific/UserTesting, website care plans, micro-SaaS, 3D printing |
+| 9 | `asset-rentals` | Asset Rentals | 5 | Airbnb co-hosting, Turo car sharing, spare room/parking/storage rentals, equipment rentals, vending machines |
 
 Full sortable dataset with primary Reddit communities, startup cost bands, time-to-first-dollar, and wave assignments: [`content-planning/global-108-side-hustles.csv`](../content-planning/global-108-side-hustles.csv).
 
@@ -49,7 +50,8 @@ Full sortable dataset with primary Reddit communities, startup cost bands, time-
 - **Digital Products:** Notion Templates, Amazon KDP, Spreadsheet Templates
 - **Content Creators:** UGC Creator, YouTube, Faceless YouTube, Amazon Influencer, TikTok Shop Affiliate
 - **Marketing & Sales:** Social Media Management, Local SEO & Google Business Profile
-- **Tech, AI & Assets:** AI Automation (Zapier/Make/n8n), AI Data Annotation, Paid Research Studies (Prolific/UserTesting), Airbnb Co-Hosting
+- **Tech & AI:** AI Automation (Zapier/Make/n8n), AI Data Annotation, Paid Research Studies (Prolific/UserTesting)
+- **Asset Rentals:** Airbnb Co-Hosting
 
 ### Wave 3 — High-Demand Expansion (30 Hustles · Months 3–5)
 Shipt, Turo, Catering Delivery Apps, Junk Removal, Window Cleaning, Holiday Light Installation, Pet Waste Removal, Moving Help, Furniture Assembly, Commercial Cleaning, Mobile Notary / Loan Signing, ESL Teaching, Proofreading, Resume Writing, Podcast Editing, Spreadsheet Consulting, Etsy Handmade / 3D Printing, Shopify Niche Stores, Book Flipping, Estate Sale Arbitrage, Online Courses, Canva Templates, Craft Patterns, Newsletters, SEO Blogging, Paid Ads Management, Klaviyo Email Retainers, Affiliate Marketing, Remote Sales Closing, Website Maintenance, Micro-SaaS, Spare Space Rentals.

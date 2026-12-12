@@ -32,7 +32,7 @@ RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback)\.php$ - [G,L,NC]
 RewriteRule ^side-hustles/category/online-freelancing/?$ /side-hustles/category/freelancing/ [R=301,L,NC]
 RewriteRule ^side-hustles/category/content-creation/?$ /side-hustles/category/content-creators/ [R=301,L,NC]
 RewriteRule ^side-hustles/category/marketing-for-hire/?$ /side-hustles/category/marketing-sales/ [R=301,L,NC]
-RewriteRule ^side-hustles/category/tech-ai/?$ /side-hustles/category/tech-ai-assets/ [R=301,L,NC]
+RewriteRule ^side-hustles/category/tech-ai-assets/?$ /side-hustles/category/tech-ai/ [R=301,L,NC]
 RewriteRule ^side-hustles/category/taxes-money/?$ /tools/ [R=301,L,NC]
 
 # Exact 1-to-1 301 redirects from retired -canada posts to new Global Field Playbooks

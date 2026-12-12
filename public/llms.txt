@@ -39,7 +39,7 @@ Primary formats: Global Field Playbooks (MDX) and interactive browser calculator
 
 ## Global Categories
 
-Every playbook belongs to one of 8 global categories:
+Every playbook belongs to one of 9 global categories:
 
 - Gig Apps: https://makemoneyoptimizer.com/side-hustles/category/gig-apps/
 - Local Services: https://makemoneyoptimizer.com/side-hustles/category/local-services/
@@ -48,7 +48,8 @@ Every playbook belongs to one of 8 global categories:
 - Digital Products: https://makemoneyoptimizer.com/side-hustles/category/digital-products/
 - Content & Creators: https://makemoneyoptimizer.com/side-hustles/category/content-creators/
 - Marketing & Sales: https://makemoneyoptimizer.com/side-hustles/category/marketing-sales/
-- Tech & AI Assets: https://makemoneyoptimizer.com/side-hustles/category/tech-ai-assets/
+- Tech & AI: https://makemoneyoptimizer.com/side-hustles/category/tech-ai/
+- Asset Rentals: https://makemoneyoptimizer.com/side-hustles/category/asset-rentals/
 
 ## Global Field Playbooks (Wave 1)
 
