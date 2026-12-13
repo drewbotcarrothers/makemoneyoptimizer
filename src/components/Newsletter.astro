@@ -8,7 +8,7 @@ const { heading = 'Run your real take-home numbers first' } = Astro.props;
 const liveForm = Boolean(NEWSLETTER_FORM_ACTION);
 ---
 <section class="newsletter" aria-labelledby="newsletter-heading">
-  <h2 id="newsletter-heading">{liveForm ? heading : 'Run your real numbers before you start'}</h2>
+  <p id="newsletter-heading" class="newsletter-heading">{liveForm ? heading : 'Run your real numbers before you start'}</p>
   {liveForm ? (
     <>
       <p>

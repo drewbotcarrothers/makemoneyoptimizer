@@ -7,19 +7,21 @@ export interface OperatorTip {
 }
 
 interface Props {
+  id?: string;
   heading?: string;
   intro?: string;
   tips: OperatorTip[];
 }
 
 const {
+  id = 'tips',
   heading = 'The Playbook: Proven Tips & Tricks From Real Operators',
   intro = 'Synthesized from active practitioners across Reddit, YouTube breakdowns, trade forums, podcasts, and official docs — the specific habits that separate top earners from beginners who burn out.',
   tips,
 } = Astro.props;
 ---
-<section class="operator-tips" aria-labelledby="operator-tips-heading">
-  <h2 id="operator-tips-heading">{heading}</h2>
+<section class="operator-tips" aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
   <p class="ot-intro">{intro}</p>
   <ol class="ot-list">
     {tips.map((tip, i) => (

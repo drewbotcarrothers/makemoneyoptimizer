@@ -38,6 +38,10 @@ interface Props {
   youtubeDuration?: string;
   youtubeChapters?: { start: number; title: string }[];
   videoExcerpt?: string;
+  toc?: { label: string; href: string }[];
+  howToSteps?: { name: string; text: string }[];
+  hasCommunitySources?: boolean;
+  wordCount?: number;
 }
 
 const {
@@ -57,6 +61,10 @@ const {
   youtubeDuration,
   youtubeChapters = [],
   videoExcerpt,
+  toc = [],
+  howToSteps = [],
+  hasCommunitySources = false,
+  wordCount,
 } = Astro.props;
 
 if (youtubeId) {
@@ -127,7 +135,36 @@ const articleJsonLd = {
   about: categoryLabel,
   articleSection: categoryLabel,
   isAccessibleForFree: true,
+  ...(wordCount && wordCount > 0 ? { wordCount } : {}),
+  ...(sources.length > 0
+    ? {
+        citation: sources.map((s) => ({
+          '@type': 'CreativeWork',
+          name: s.title,
+          url: s.url,
+          publisher: { '@type': 'Organization', name: s.publisher },
+        })),
+      }
+    : {}),
 };
+
+const howToJsonLd =
+  howToSteps.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: `How to Start: ${title.replace(/:.*$/, '')} (30-Day Plan)`,
+        description,
+        totalTime: 'P30D',
+        step: howToSteps.map((s, idx) => ({
+          '@type': 'HowToStep',
+          position: idx + 1,
+          name: s.name,
+          text: s.text,
+          url: `${url}#30-day-plan`,
+        })),
+      }
+    : null;
 
 function durationSeconds(iso?: string) {
   const m = iso?.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
@@ -166,7 +203,8 @@ const videoJsonLd = youtubeId
     }
   : null;
 
-const pageJsonLd = [articleJsonLd, breadcrumbJsonLd(crumbs, SITE.url)];
+const pageJsonLd: Record<string, unknown>[] = [articleJsonLd, breadcrumbJsonLd(crumbs, SITE.url)];
+if (howToJsonLd) pageJsonLd.push(howToJsonLd);
 if (videoJsonLd) pageJsonLd.push(videoJsonLd);
 ---
 <BaseLayout
@@ -218,6 +256,14 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
           ))}
         </div>
       )}
+      {toc.length > 0 && (
+        <nav class="playbook-toc" aria-label="Jump to section">
+          <span class="playbook-toc-label">Jump to:</span>
+          {toc.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+      )}
     </div>
   </header>
 
@@ -242,7 +288,7 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
       <slot />
       <ToolCallout category={cat.slug} slug={slug} tags={tags} />
       <GuideSeries groups={seriesGroups} currentSlug={slug} />
-      <Sources sources={sources} />
+      {!hasCommunitySources && <Sources sources={sources} />}
       <AffiliateDisclosure />
       <AuthorBox />
     </div>

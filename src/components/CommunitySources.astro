@@ -7,20 +7,22 @@ export interface CommunityRef {
 }
 
 interface Props {
+  id?: string;
   heading?: string;
   items: CommunityRef[];
 }
 
 const {
+  id = 'sources',
   heading = 'Multi-Source Field Research Reviewed',
   items,
 } = Astro.props;
 
 const distinctTypes = new Set(items.map((i) => i.platform)).size;
 ---
-<section class="community-sources" aria-labelledby="community-sources-heading">
+<section class="community-sources" aria-labelledby={id}>
   <div class="cs-header">
-    <h2 id="community-sources-heading">{heading}</h2>
+    <h2 id={id}>{heading}</h2>
     <span class="cs-summary">{items.length} sources · {distinctTypes} source types</span>
   </div>
   <p class="cs-intro">

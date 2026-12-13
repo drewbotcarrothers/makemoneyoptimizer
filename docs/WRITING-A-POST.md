@@ -54,26 +54,25 @@ Required fields:
 - `sample`: Always `false`.
 - `sources`: Array of `{ title, url, publisher }` covering the official docs, telemetry reports, forums, reviews, podcasts, Reddit threads, and YouTube breakdowns actually consulted. **Never put affiliate tags (`?tag=...`) inside `sources`.**
 
-Optional fields: `updatedDate`, `updateNote`, `featured`, `draft`, `youtubeId`, `youtubeUploadDate`, `youtubeDuration`, `youtubeChapters`, `videoExcerpt`.
+Optional fields: `updatedDate`, `updateNote`, `featured`, `draft`, `toc` (jump-link TOC entries `{ label, href }` matching H2 `id`s), `howToSteps` (30-day plan steps `{ name, text }` emitted as `HowTo` JSON-LD), `youtubeId`, `youtubeUploadDate`, `youtubeDuration`, `youtubeChapters`, `videoExcerpt`.
 
 ---
 
-## 3. Signature Field Playbook Structure & Components
+## 3. Signature Field Playbook Structure & Components (SEO + AEO Standard)
 
-Every new playbook should use our four signature components (all in `src/components/`):
+Every new playbook should use our four signature components (all in `src/components/`) plus clean entity-explicit H2s and fragment IDs:
 
-1. **`<StreetVerdict>`** (top of post, right after imports):
+1. **Frontmatter `toc` + `howToSteps` + tight `description` (140–155 chars):** Renders the Jump-to-Section TOC bar at the top of the playbook, emits `HowTo` JSON-LD, and injects `sources` into `BlogPosting.citation` JSON-LD (automatically hiding duplicate `<Sources>` when `<CommunitySources>` is present).
+2. **`<StreetVerdict>`** (top of post, right after imports):
    - Realistic earnings range (gross vs. net), startup cost, time to first dollar, income ceiling, *"Best for"* vs *"Skip if"*, `#1 operator rule`, and `sourcesReviewed` summarizing the multi-source evidence base.
-2. **Direct answer opener (2–3 sentences):** Plain-English summary of how the hustle pays and what separates top earners from beginners who quit in week 2.
-3. **What Real Operators Actually Make:** Cross-check self-reported community ranges against hard telemetry/benchmarks (Gridwise, BLS, Thumbtack, IRS/CRA cost benchmarks, or official fee tables) and link our interactive calculator (`/tools/gig-driver-wage-calculator/`, `/tools/freelance-rate-calculator/`, or `/tools/side-hustle-income-calculator/`).
-4. **`<OperatorTips>`** (The core meat — 7 to 10 concrete tactics):
-   - Specific, non-obvious rules of thumb distilled from real practitioners (exact pricing formulas, timing hacks, filtering rules, client-retention scripts, gear worth buying vs. skipping).
+3. **Direct answer opener (2–3 sentences):** Plain-English summary of how the hustle pays and what separates top earners from beginners who quit in week 2.
+4. **Pay & Economics (`<h2 id="pay">`):** Entity-explicit H2 (e.g., `How much do [Hustle] operators actually make?`) followed by a crisp 1-sentence answer, HTML comparison table anchored in hard telemetry/benchmarks (Gridwise, BLS, Thumbtack, IRS/CRA, or official fee tables), and a link to our interactive calculator.
+5. **`<OperatorTips id="tips" heading="7–8 Proven [Hustle] Tips...">`** (The core meat — 7 to 10 concrete tactics):
    - Include `impact` (e.g., `+$4–$8/hr net`, `Protects margin`) and `source` attribution on each card.
-5. **`<RealityTraps>`** ("What Nobody Tells You Before Starting"):
+6. **`<RealityTraps id="traps" heading="[Hustle] Traps Nobody Tells You">`**:
    - Top 4–5 real complaints, hidden fees, algorithm traps, policy changes, and account-ban triggers surfaced from recent reviews, official docs, and operator threads, each with `fix` and `source` attribution.
-6. **30-Day Fast-Start Plan:** Practical Week 1 → Week 4 execution steps.
-7. **Gear / Tools Worth Buying (Optional `<StarterKit>`):** Include free alternatives honestly; use `<AffiliateLink>` only at genuine decision points.
-8. **`<CommunitySources>`** (minimum 5 verified items across ≥ 3 distinct `platform` badges) + **`<Faq>`** (4–6 concise Q&As; `Faq` enforces 4–6 items).
+7. **30-Day Fast-Start Plan (`<h2 id="30-day-plan">`)** matching `howToSteps` + **Regional Notes (`<h2 id="regional-notes">`)** covering US, Canada, UK, and Australia differences.
+8. **`<CommunitySources id="sources" heading="[Hustle] Multi-Source Field Research">`** (minimum 5 verified items across ≥ 3 distinct `platform` badges) + **`<Faq id="faq" heading="[Hustle] FAQ">`** (4–6 concise Q&As; first item opens by default for AEO extractability).
 
 ---
 

@@ -13,6 +13,17 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+const rawBody = article.body ?? '';
+const hasCommunitySources = rawBody.includes('<CommunitySources');
+const wordCount = rawBody
+  .replace(/^import\s+.*$/gm, ' ')
+  .replace(/https?:\/\/\S+/g, ' ')
+  .replace(/<\/?[A-Za-z][A-Za-z0-9]*/g, ' ')
+  .replace(/\b(?:title|detail|source|impact|fix|label|url|platform|takeaway|question|answer|verdict|earningsRange|startupCost|timeToFirstDollar|ceiling|bestFor|skipIf|topRule|sourcesReviewed|heading|id|tips|traps|items|class)=?[:=]/g, ' ')
+  .replace(/[^A-Za-z0-9'\s-]/g, ' ')
+  .trim()
+  .split(/\s+/)
+  .filter((w) => w.length > 0 && /[A-Za-z0-9]/.test(w)).length;
 ---
 <ArticleLayout
   title={article.data.title}
@@ -31,6 +42,10 @@ const { Content } = await render(article);
   youtubeDuration={article.data.youtubeDuration}
   youtubeChapters={article.data.youtubeChapters}
   videoExcerpt={article.data.videoExcerpt}
+  toc={article.data.toc}
+  howToSteps={article.data.howToSteps}
+  hasCommunitySources={hasCommunitySources}
+  wordCount={wordCount}
 >
   <Content />
 </ArticleLayout>

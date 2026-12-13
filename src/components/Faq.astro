@@ -5,10 +5,16 @@ interface FaqItem {
 }
 
 interface Props {
+  id?: string;
+  heading?: string;
   items: FaqItem[];
 }
 
-const { items } = Astro.props;
+const {
+  id = 'faq',
+  heading = 'Frequently Asked Questions',
+  items,
+} = Astro.props;
 
 if (items.length < 4 || items.length > 6) {
   throw new Error(`FAQ block must contain 4–6 questions (got ${items.length}).`);
@@ -28,15 +34,17 @@ const jsonLd = {
 };
 ---
 
-<h2>What are the common questions?</h2>
-<div class="faq-list">
-  {
-    items.map((item) => (
-      <details>
-        <summary>{item.question}</summary>
-        <p>{item.answer}</p>
-      </details>
-    ))
-  }
-</div>
+<section class="faq-section" aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  <div class="faq-list">
+    {
+      items.map((item, idx) => (
+        <details open={idx === 0}>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

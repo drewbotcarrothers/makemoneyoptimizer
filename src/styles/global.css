@@ -773,6 +773,10 @@ a.card:hover {
   scroll-margin-top: var(--space-16, 4rem);
 }
 
+.prose h2[id] {
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
+}
+
 .prose h2 + p {
   color: var(--color-ink);
 }
@@ -785,6 +789,69 @@ a.card:hover {
 .author-box {
   border-top: 1px solid var(--color-border);
   padding-top: var(--space-6);
+}
+
+.author-box-heading {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-3);
+  line-height: var(--leading-tight);
+}
+
+.newsletter-heading {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: #fff !important;
+  margin: 0 0 var(--space-3);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+
+.related-heading {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-2);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+
+.playbook-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.playbook-toc-label {
+  font-weight: 700;
+  color: var(--color-ink-subtle);
+  text-transform: uppercase;
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  margin-right: 0.2rem;
+}
+
+.playbook-toc a {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary-800);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--text-xs);
+}
+
+.playbook-toc a:hover {
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-300);
 }
 
 .related-grid {
@@ -833,10 +900,13 @@ a.card:hover {
   text-decoration: underline;
 }
 
-.site-footer h2 {
+.site-footer h2,
+.site-footer .footer-heading {
   color: #fff;
+  font-weight: 700;
   font-size: var(--text-base);
-  margin-bottom: var(--space-4);
+  margin: 0 0 var(--space-4);
+  line-height: var(--leading-tight);
 }
 
 .footer-brand {
@@ -1375,6 +1445,8 @@ button.chip {
 .tool-callout-title {
   margin: 0 0 var(--space-2);
   font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-ink);
   line-height: var(--leading-snug);
 }
 

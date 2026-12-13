@@ -40,6 +40,14 @@ const articles = defineCollection({
     youtubeChapters: z
       .array(z.object({ start: z.number().int().nonnegative(), title: z.string() }))
       .default([]),
+    /** Optional jump-link table of contents rendered at the top of a Field Playbook. */
+    toc: z
+      .array(z.object({ label: z.string(), href: z.string() }))
+      .default([]),
+    /** Optional structured steps emitted as HowTo JSON-LD for the 30-day launch plan. */
+    howToSteps: z
+      .array(z.object({ name: z.string(), text: z.string() }))
+      .default([]),
   }),
 });
 
