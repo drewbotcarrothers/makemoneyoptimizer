@@ -1,0 +1,82 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+import { isAffiliateApproved, type AffiliateProgram } from '../lib/affiliate-placeholders';
+
+export interface RecommendedToolItem {
+  name: string;
+  category: string;
+  why: string;
+  price?: string;
+  program?: AffiliateProgram;
+  asin?: string;
+  search?: string;
+  href?: string;
+  linkLabel?: string;
+  badge?: string;
+}
+
+interface Props {
+  id?: string;
+  heading?: string;
+  intro?: string;
+  items: RecommendedToolItem[];
+  note?: string;
+}
+
+const {
+  id = 'recommended-gear',
+  heading = 'Recommended Tools, Gear & Services',
+  intro = 'Start lean with what you already own. These are the operator-vetted tools, supplies, and services that actually pay for themselves once you are running.',
+  items,
+  note,
+} = Astro.props;
+
+const hasApprovedAffiliate = items.some((item) => item.program && isAffiliateApproved(item.program));
+---
+<section class="rec-tools" aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  {intro && <p class="rt-tools-intro">{intro}</p>}
+
+  <div class="rt-tools-card">
+    <ul class="rt-tools-list">
+      {items.map((item) => (
+        <li class="rt-tool-row">
+          <div class="rt-tool-main">
+            <div class="rt-tool-eyebrow">
+              <span class="rt-tool-cat">{item.category}</span>
+              {item.badge && <span class="rt-tool-badge">{item.badge}</span>}
+            </div>
+            <h3>{item.name}</h3>
+            <p>{item.why}</p>
+          </div>
+          <div class="rt-tool-action">
+            {item.price && <span class="rt-tool-price">{item.price}</span>}
+            {item.program ? (
+              <span class="rt-tool-cta">
+                <AffiliateLink
+                  program={item.program}
+                  label={item.linkLabel ?? 'Check price →'}
+                  asin={item.asin}
+                  search={item.search}
+                />
+              </span>
+            ) : item.href ? (
+              <span class="rt-tool-cta">
+                <a href={item.href} rel="noopener noreferrer" target="_blank">
+                  {item.linkLabel ?? 'Visit site →'}
+                </a>
+              </span>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="rt-tools-note">
+      {note ??
+        (hasApprovedAffiliate
+          ? 'Start with what you already own and upgrade as paying work comes in. Some links above are affiliate links — we may earn a small commission at no extra cost to you.'
+          : 'Start with what you already own and upgrade as paying work comes in. Prices and plans change, so verify current terms directly with the provider.')}{' '}
+      <a href="/affiliate-disclosure/">Affiliate disclosure</a>.
+    </p>
+  </div>
+</section>

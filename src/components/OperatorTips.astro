@@ -4,6 +4,7 @@ export interface OperatorTip {
   detail: string;
   source: string;
   impact?: string;
+  group?: string;
 }
 
 interface Props {
@@ -19,24 +20,47 @@ const {
   intro,
   tips,
 } = Astro.props;
+
+type IndexedTip = OperatorTip & { index: number };
+const hasGroups = tips.some((t) => Boolean(t.group));
+const groupedTips: { label?: string; items: IndexedTip[] }[] = [];
+
+if (hasGroups) {
+  tips.forEach((tip, i) => {
+    const label = tip.group || 'More Operator Tips';
+    const last = groupedTips[groupedTips.length - 1];
+    if (last && last.label === label) {
+      last.items.push({ ...tip, index: i + 1 });
+    } else {
+      groupedTips.push({ label, items: [{ ...tip, index: i + 1 }] });
+    }
+  });
+} else {
+  groupedTips.push({ items: tips.map((tip, i) => ({ ...tip, index: i + 1 })) });
+}
 ---
 <section class="operator-tips" aria-labelledby={id}>
   <h2 id={id}>{heading}</h2>
   {intro && <p class="ot-intro">{intro}</p>}
-  <ol class="ot-list">
-    {tips.map((tip, i) => (
-      <li class="ot-item">
-        <span class="ot-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        <div class="ot-body">
-          <h3>{tip.title}</h3>
-          <p>{tip.detail}</p>
-          <p class="ot-meta-line">
-            {tip.impact && <strong class="ot-impact-text">{tip.impact}</strong>}
-            {tip.impact && <span aria-hidden="true"> · </span>}
-            <span>{tip.source}</span>
-          </p>
-        </div>
-      </li>
-    ))}
-  </ol>
+  {groupedTips.map((section) => (
+    <div class:list={[section.label && 'ot-group']}>
+      {section.label && <p class="ot-group-heading">{section.label}</p>}
+      <ol class="ot-list">
+        {section.items.map((tip) => (
+          <li class="ot-item">
+            <span class="ot-num" aria-hidden="true">{String(tip.index).padStart(2, '0')}</span>
+            <div class="ot-body">
+              <h3>{tip.title}</h3>
+              <p>{tip.detail}</p>
+              <p class="ot-meta-line">
+                {tip.impact && <strong class="ot-impact-text">{tip.impact}</strong>}
+                {tip.impact && <span aria-hidden="true"> · </span>}
+                <span>{tip.source}</span>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
 </section>

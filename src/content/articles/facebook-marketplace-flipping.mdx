@@ -2,18 +2,18 @@
 title: "Facebook Marketplace Flipping Playbook: Best Items & Tips"
 description: "Facebook Marketplace flipping playbook from r/Flipping and sold-data studies: fastest-selling categories, Friday timing, eBay comps, and scam filters."
 pubDate: 2026-12-12
-updatedDate: 2026-12-12
-updateNote: "Upgraded with jump-link TOC, 30-day HowTo schema, impact badges, and global regional notes."
+updatedDate: 2026-12-14
+updateNote: "Expanded to 15 grouped sourcing, prep, algorithm, and closing tactics plus operator-vetted flipping gear and cross-listing stack."
 category: reselling-ecommerce
 tags: [facebook-marketplace, flipping, reselling, fast-cash]
 featured: true
 sample: false
 toc:
   - { label: "Best Items to Flip", href: "#pay" }
-  - { label: "7 Flipping Tips", href: "#tips" }
+  - { label: "15 Flipping Tips", href: "#tips" }
   - { label: "Scams & Ban Traps", href: "#traps" }
   - { label: "30-Day Plan", href: "#30-day-plan" }
-  - { label: "Regional Notes", href: "#regional-notes" }
+  - { label: "Tools & Supplies", href: "#recommended-gear" }
   - { label: "Sources", href: "#sources" }
   - { label: "FAQ", href: "#faq" }
 howToSteps:
@@ -46,6 +46,7 @@ sources:
 import StreetVerdict from '../../components/StreetVerdict.astro';
 import OperatorTips from '../../components/OperatorTips.astro';
 import RealityTraps from '../../components/RealityTraps.astro';
+import RecommendedTools from '../../components/RecommendedTools.astro';
 import CommunitySources from '../../components/CommunitySources.astro';
 import Faq from '../../components/Faq.astro';
 
@@ -78,49 +79,113 @@ Across `r/Flipping` and sold-price analyses, four categories consistently delive
 
 <OperatorTips
   id="tips"
-  heading="7 Proven Facebook Marketplace Flipping Tips From Active Resellers"
+  heading="15 Proven Facebook Marketplace Flipping Tips From Active Resellers"
+  intro="Compiled from r/Flipping, r/FacebookMarketplace, 2026 sold-price studies, and full-time local-to-eBay flippers — grouped by sourcing, prep & pricing, algorithm tactics, and closing."
   tips={[
     {
+      group: "Sourcing & Buying Right",
       title: "Start with the '$0 Free Section Ladder' to build your first $300 bankroll",
       detail: "Before risking personal cash, sell 5 unused items around your own home and watch the Marketplace 'Free' section + curb alerts on weekend mornings. Solid wood end tables, working lawn mowers, patio chairs, and clean Ikea pieces regularly turn $0 + 30 minutes of wiping down into $50–$150 cash.",
       impact: "$0 risk startup",
       source: "r/Flipping & YouTube flipping playbooks",
     },
     {
-      title: "List new items on Friday mornings and Sunday afternoons",
-      detail: "Resellers on r/Flipping consistently report the biggest click surges right after payday on Friday mornings and during weekend browsing windows (well-priced dining tables and couches routinely pull 40–60+ clicks in the first hour). Avoid posting late Tuesday night when listings sink before weekend buyers open the app.",
-      impact: "2x–3x faster clicks",
-      source: "r/Flipping · 100+ deal seller consensus",
+      group: "Sourcing & Buying Right",
+      title: "Browse categories directly with 'Most Recent' — check Sat/Sun mornings & 11 PM–2 AM",
+      detail: "Never rely on Facebook's personalized homepage feed (deals are already sold by the time they show up there). Click directly into Furniture, Tools, Bicycles, and Free Stuff sorted by 'Date Listed: Newest First' inside a tight radius — Saturday/Sunday mornings (garage cleanouts) and 11 PM–2 AM (late-night clearouts) give you a massive head start on daytime buyers.",
+      impact: "First-mover deal access",
+      source: "r/Flipping · 100+ deal seller breakdown",
     },
     {
+      group: "Sourcing & Buying Right",
+      title: "Hunt common misspellings and ugly-photo listings with zero description",
+      detail: "The best local margins hide where casual buyers never look. Search misspellings like 'bycicle,' 'chan saw,' 'dresers,' 'kichen table,' or butchered brand names — and click listings with dark, sideways photos and 3-word titles. Sellers who put zero effort into listing usually just want the item gone today for 30% of real value.",
+      impact: "30%–50% below market buys",
+      source: "r/Flipping · Sourcing tactics consensus",
+    },
+    {
+      group: "Sourcing & Buying Right",
+      title: "Verify eBay 'Sold' comps on the spot and test every motor/electronic before paying",
+      detail: "Never guess resale value from asking prices (anyone can ask $500). Filter eBay by 'Sold Items' to confirm real clearing prices and sell-through speed in 30 seconds — and always plug in electronics, fire up lawn mowers/power tools, or play instruments in person before handing over cash. One untested broken item can erase three good flips.",
+      impact: "Eliminates bad buys",
+      source: "r/Flipping & YouTube 2026 flipping guides",
+    },
+    {
+      group: "Prep, Photos & Pricing",
       title: "Master the '3-Step Value Add': Clean, Daylight Photos, Exact Dimensions",
-      detail: "Half of Facebook Marketplace sellers post blurry, dark garage photos with 'couch for sale.' Simply vacuuming upholstery, wiping wood with cleaner, shooting 6–8 bright daytime photos against a clean wall, and listing exact length/width/height + 'smoke-free / pet-free' justifies a 50%–100% higher price immediately.",
+      detail: "Half of Facebook Marketplace sellers post blurry, dark garage photos with 'couch for sale.' Simply vacuuming upholstery, conditioning dry wood with Howard Feed-N-Wax, shooting 6–8 bright daytime photos against a clean wall, and listing exact length/width/height + 'smoke-free / pet-free' justifies a 50%–100% higher price immediately.",
       impact: "+50%–100% resale price",
       source: "r/Flipping & YouTube furniture flippers",
     },
     {
+      group: "Prep, Photos & Pricing",
+      title: "Put exact dimensions & pickup area in Lines 1–2 (and skip listing videos)",
+      detail: "Marketplace buyers aren't watching glossy promo videos — they want to know immediately if the dresser fits in their hatchback and how far away you live. Put exact L × W × H measurements, neighbourhood cross-streets, and key flaws right at the top of the description to cut repetitive DMs in half.",
+      impact: "Cuts tire-kicker questions",
+      source: "r/Flipping · Oct 2026 listing optimization threads",
+    },
+    {
+      group: "Prep, Photos & Pricing",
+      title: "Build a 15%–20% negotiation buffer into your asking price",
+      detail: "Local Marketplace buyers are psychologically wired to offer 15%–25% below asking — even on already-fair prices. If your target walk-away price is $200, list at $240 so you can gladly accept a fast $200 cash pickup the same afternoon while the buyer feels like they scored a win.",
+      impact: "Protects target margin",
+      source: "r/Flipping & r/FacebookMarketplace consensus",
+    },
+    {
+      group: "Prep, Photos & Pricing",
       title: "Offer optional driveway delivery for +$40–$80",
-      detail: "Most apartment buyers don't own a truck. Adding 'Curbside delivery available within 15 miles for $50 after you inspect or send a small deposit' eliminates the #1 objection on furniture and appliances — turning a $150 flip into a $200+ fast sale.",
+      detail: "Most apartment buyers don't own a truck. Adding 'Curbside delivery available within 15 miles for $50 after you inspect or send a small deposit' eliminates the #1 objection on furniture, appliances, and gym gear — turning a slow $150 pickup-only flip into a fast $200+ sale.",
       impact: "+$40–$80/flip",
       source: "YouTube couch & appliance flippers",
     },
     {
-      title: "Always check eBay 'Sold' comps before buying small high-value items",
-      detail: "For tools, audio receivers, cameras, golf sets, or collectibles, never guess value from asking prices (anyone can ask $500). Open the eBay app, filter by 'Sold Items', and confirm both the real selling price and how recently items actually sold. If an item sits locally but sells fast nationally on eBay, cross-list it there.",
-      impact: "Eliminates bad buys",
-      source: "r/Flipping & TheResellingConsultant",
+      group: "Algorithm, Timing & Relisting",
+      title: "List new items on Friday mornings and Sunday afternoons",
+      detail: "Resellers on r/Flipping consistently report the biggest click surges right after payday on Friday mornings (8–11 AM) and during weekend browsing windows (well-priced dining tables and couches routinely pull 40–60+ clicks in the first hour). Avoid posting late Tuesday night when listings sink before weekend buyers open the app.",
+      impact: "2x–3x faster clicks",
+      source: "r/Flipping · 100+ deal seller consensus",
     },
     {
+      group: "Algorithm, Timing & Relisting",
+      title: "Beat visibility decay by manually deleting, swapping the lead photo, and reposting",
+      detail: "Marketplace views drop sharply after 7–14 days (often falling from 50–80 views in Week 1 to single digits by Week 3). When a listing goes stale, delete it, wait an hour, swap the hero photo + tweak the title, and repost fresh on Friday morning. Keep listing copy in a phone note so manual reposting takes 60 seconds — and NEVER use browser-bot auto-relisters that trigger permanent account bans.",
+      impact: "Restores fresh feed reach",
+      source: "r/Flipping & r/FacebookAds visibility studies",
+    },
+    {
+      group: "Algorithm, Timing & Relisting",
+      title: "Never pay to 'Boost' a Marketplace listing",
+      detail: "Multiple high-volume resellers on r/Flipping warn that paying to boost even one listing often depresses free organic reach afterwards because Meta flags your account as a willing advertiser. Fix your price, lead photo, and title first — good local deals sell organically without ad spend.",
+      impact: "Preserves organic traffic",
+      source: "r/Flipping · 2026 algorithm discussions",
+    },
+    {
+      group: "Algorithm, Timing & Relisting",
+      title: "Cross-post bulky furniture to 2–3 top local Buy/Sell Facebook groups",
+      detail: "Spamming 20 dead groups adds zero value, but cross-posting clean furniture, patio sets, and baby gear into 2–3 hyper-active neighbourhood Buy/Sell groups (and Nextdoor) puts your listing directly into homeowners' main Facebook feeds where impulse buyers actually see it.",
+      impact: "Extra local eyeballs",
+      source: "r/Flipping & r/FacebookMarketplace",
+    },
+    {
+      group: "Screening, Closing & Scaling",
       title: "Use a canned filter reply to eliminate 'Is this still available?' flakes",
-      detail: "Save a 1-tap keyboard shortcut: 'Yes, still available! Pickup is near [Major Intersection]. Cash/instant transfer only — let me know what time today works for you.' Never hold items without a deposit, and never share your exact home address until the buyer messages 'on my way.'",
+      detail: "Save a 1-tap keyboard shortcut: 'Yes, still available! Pickup is near [Major Intersection]. Cash/instant transfer only — let me know what time today works for you.' Never hold items without a non-refundable deposit, and never share your exact home address until the buyer messages 'on my way.'",
       impact: "Cuts wasted messaging",
       source: "r/Flipping · Local seller workflow",
     },
     {
+      group: "Screening, Closing & Scaling",
       title: "Protect your 'Top-Rated Seller' badge for free algorithm boosts",
-      detail: "Facebook highlights listings under 'Great items from top-rated sellers' when you respond quickly, show up on time, and collect 5-star buyer ratings. Always mark items Sold promptly and politely ask smooth local buyers for a quick rating after pickup.",
+      detail: "Facebook highlights listings under 'Great items from top-rated sellers' when you respond quickly, show up on time, disclose minor flaws honestly, and collect 5-star ratings. Always mark items Sold promptly and politely ask smooth local buyers for a quick rating after pickup.",
       impact: "Free organic reach",
       source: "r/Flipping · Marketplace algorithm tips",
+    },
+    {
+      group: "Screening, Closing & Scaling",
+      title: "Arbitrage small, lightweight Marketplace finds onto eBay for 2×–3× local prices",
+      detail: "Small niche items — vintage audio receivers, cameras, brand-name golf clubs, calculator/tech gear, specialized power tools — sit cheap locally because only a handful of collectors live in your town. Source them locally for cash on Marketplace, then ship nationally via eBay + Pirate Ship to unlock nationwide demand.",
+      impact: "2x–3x niche margins",
+      source: "r/Flipping & TheResellingConsultant",
     },
   ]}
 />
@@ -163,12 +228,69 @@ Across `r/Flipping` and sold-price analyses, four categories consistently delive
 - **Week 3 (First 3 Paid Flips):** Reinvest your Week 1 cash into 3 undervalued items priced at 30%–50% of verified market value. Clean thoroughly, photograph cleanly, and relist Friday morning.
 - **Week 4 (Add eBay Cross-Listing or Scale):** Track your exact buy price, gas, time spent, and net profit per flip. If you want predictable recurring income alongside flipping, pair it with [House Cleaning](/side-hustles/house-cleaning-side-hustle/) or [Dog Walking](/side-hustles/dog-walking-side-hustle/).
 
-<h2 id="regional-notes">Regional Notes: US, Canada, UK & Australia</h2>
-
-- **United States:** Pair Facebook Marketplace with **OfferUp**, **Craigslist**, and **eBay** for cross-listing; keep receipts and a mileage/COGS spreadsheet because reselling for profit is taxable business income (even on cash flips).
-- **Canada:** Cross-list bulky items on **Kijiji** alongside Marketplace (and **Poshmark/eBay** for smalls). Interac e-Transfer is common for deposits, but enable Autodeposit and verify funds directly inside your banking app — never via emailed links.
-- **United Kingdom:** Pair Facebook Marketplace with **Gumtree**, **Vinted**, and **eBay UK**; HMRC requires reporting once gross trading receipts exceed the £1,000 trading allowance.
-- **Australia:** **Gumtree Australia** and **Facebook Marketplace** lead local furniture/tool flipping; PayID scams are frequent — verify funds are settled inside your bank app before releasing goods.
+<RecommendedTools
+  id="recommended-gear"
+  heading="Recommended Flipping Supplies, Shipping & Cross-Listing Tools"
+  intro="Start with your phone camera and basic household cleaners on Day 1. Once your first few flips generate $300–$500 in profit, reinvest into the hauling, touch-up, and cross-listing tools that double your hourly rate."
+  items={[
+    {
+      name: "Howard Feed-N-Wax & Wood Furniture Touch-Up Markers",
+      category: "Furniture Flipping",
+      badge: "Instant value boost",
+      why: "Ten minutes with wood conditioner and stain markers turns a dull, scuffed $40 solid-wood dresser into a gleaming $220 listing — without sanding or repainting.",
+      price: "~$15–$25",
+      program: "amazon-ca",
+      search: "Howard Feed-N-Wax wood polish furniture markers",
+      linkLabel: "Check options →",
+    },
+    {
+      name: "Heavy-Duty Moving Blankets & Ratchet Straps Set",
+      category: "Hauling & Delivery",
+      why: "Offering paid $30–$50 curbside delivery is one of the fastest ways to sell bulky sofas and tables first. Padded blankets and ratchet straps keep furniture scratch-free in your SUV, van, or truck bed.",
+      price: "~$35–$60",
+      program: "amazon-ca",
+      search: "heavy duty moving blankets ratchet straps",
+      linkLabel: "Check options →",
+    },
+    {
+      name: "Rollo Wireless Thermal Shipping Label Printer",
+      category: "Local-to-eBay Gear",
+      badge: "Zero ink costs",
+      why: "If you flip small high-value Marketplace finds (cameras, audio gear, tools, collectibles) onto eBay for 2×–3× local prices, a 4×6 thermal printer prints peel-and-stick shipping labels in 1 second with no ink cartridges.",
+      price: "~$180–$260",
+      program: "amazon-ca",
+      search: "Rollo thermal shipping label printer 4x6",
+      linkLabel: "Check price →",
+    },
+    {
+      name: "Digital Shipping & Heavy-Duty Postal Scale (110 lb)",
+      category: "Local-to-eBay Gear",
+      why: "Guessing package weight on eBay or shipped Marketplace orders causes painful surprise carrier surcharges. A $25 backlit digital scale pays for itself on your very first heavy box.",
+      price: "~$22–$35",
+      program: "amazon-ca",
+      search: "digital postal shipping scale 110 lb",
+      linkLabel: "Check options →",
+    },
+    {
+      name: "Vendoo — Multi-Marketplace Cross-Listing & Auto-Delist",
+      category: "Software",
+      badge: "Saves hours/week",
+      why: "Create a listing once and cross-post it to Facebook Marketplace, eBay, Mercari, Poshmark, and Depop — with automatic delisting when an item sells so you never double-sell inventory.",
+      price: "Free tier · Paid plans",
+      program: "vendoo",
+      linkLabel: "Try Vendoo →",
+    },
+    {
+      name: "Pirate Ship — Free Discounted USPS & UPS Labels",
+      category: "Free Tool",
+      badge: "100% Free",
+      why: "Zero monthly subscription and deep commercial discounts on USPS and UPS labels whenever you ship a Marketplace-sourced item to an eBay or online buyer.",
+      price: "Free (pay postage only)",
+      program: "pirate-ship",
+      linkLabel: "Use Pirate Ship →",
+    },
+  ]}
+/>
 
 <CommunitySources
   id="sources"

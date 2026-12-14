@@ -49,7 +49,7 @@ Required fields:
 - `title`: Crisp, high-CTR title (aim for **≤ 58 chars** so Google doesn't truncate it).
 - `description`: 135–158 characters highlighting the real practitioner tips, realistic pay, and verdict.
 - `pubDate`: `YYYY-MM-DD`
-- `category`: One of the 8 slugs above.
+- `category`: One of the 9 slugs above.
 - `tags`: 3–5 lowercase hyphenated tags.
 - `sample`: Always `false`.
 - `sources`: Array of `{ title, url, publisher }` covering the official docs, telemetry reports, forums, reviews, podcasts, Reddit threads, and YouTube breakdowns actually consulted. **Never put affiliate tags (`?tag=...`) inside `sources`.**
@@ -62,17 +62,22 @@ Optional fields: `updatedDate`, `updateNote`, `featured`, `draft`, `toc` (jump-l
 
 Every new playbook should use our four signature components (all in `src/components/`) plus clean entity-explicit H2s and fragment IDs:
 
-1. **Frontmatter `toc` + `howToSteps` + tight `description` (140–155 chars):** Renders the Jump-to-Section TOC bar at the top of the playbook, emits `HowTo` JSON-LD, and injects `sources` into `BlogPosting.citation` JSON-LD (automatically hiding duplicate `<Sources>` when `<CommunitySources>` is present).
+1. **Frontmatter `toc` + `howToSteps` + tight `description` (140–155 chars):** Renders the sticky desktop `On this page` rail (and mobile `Contents` dropdown), emits `HowTo` JSON-LD, and injects `sources` into `BlogPosting.citation` JSON-LD (automatically hiding duplicate `<Sources>` when `<CommunitySources>` is present).
 2. **`<StreetVerdict>`** (top of post, right after imports):
    - Realistic earnings range (gross vs. net), startup cost, time to first dollar, income ceiling, *"Best for"* vs *"Skip if"*, `#1 operator rule`, and `sourcesReviewed` summarizing the multi-source evidence base.
 3. **Direct answer opener (2–3 sentences):** Plain-English summary of how the hustle pays and what separates top earners from beginners who quit in week 2.
-4. **Pay & Economics (`<h2 id="pay">`):** Entity-explicit H2 (e.g., `How much do [Hustle] operators actually make?`) followed by a crisp 1-sentence answer, HTML comparison table anchored in hard telemetry/benchmarks (Gridwise, BLS, Thumbtack, IRS/CRA, or official fee tables), and a link to our interactive calculator.
-5. **`<OperatorTips id="tips" heading="7–8 Proven [Hustle] Tips...">`** (The core meat — 7 to 10 concrete tactics):
-   - Include `impact` (e.g., `+$4–$8/hr net`, `Protects margin`) and `source` attribution on each card.
+4. **Pay & Economics (`<h2 id="pay">`):** Entity-explicit H2 (e.g., `How much do [Hustle] operators actually make?`) followed by a crisp 1-sentence answer, clean 3-column Markdown comparison table anchored in hard telemetry/benchmarks (Gridwise, BLS, Thumbtack, IRS/CRA, or official fee tables — no `"Source Basis"` column), and a link to our interactive calculator.
+5. **`<OperatorTips id="tips" heading="Proven [Hustle] Tips & Tricks From Real Operators">`** (The core meat — **no artificial cap**):
+   - Include **as many distinct, genuinely valuable, non-redundant operator tips & tricks as verified research uncovers** (often 10–18+ for mature hustles — never cut good street tactics short to fit an arbitrary 6–8 limit, and never pad with generic fluff).
+   - Include `impact` (e.g., `+$4–$8/hr net`, `Protects margin`) and `source` attribution on every tip.
+   - When a playbook has **10+ tips**, use the optional `group` property (e.g., `"Pricing & Pay"`, `"Client Acquisition"`, `"Daily Operations"`, `"Scaling"`) so long lists stay effortless to scan while keeping continuous `01`–`NN` numbering.
 6. **`<RealityTraps id="traps" heading="[Hustle] Traps Nobody Tells You">`**:
-   - Top 4–5 real complaints, hidden fees, algorithm traps, policy changes, and account-ban triggers surfaced from recent reviews, official docs, and operator threads, each with `fix` and `source` attribution.
-7. **30-Day Fast-Start Plan (`<h2 id="30-day-plan">`)** matching `howToSteps` + **Regional Notes (`<h2 id="regional-notes">`)** covering US, Canada, UK, and Australia differences.
-8. **`<CommunitySources id="sources" heading="[Hustle] Multi-Source Field Research">`** (minimum 5 verified items across ≥ 3 distinct `platform` badges) + **`<Faq id="faq" heading="[Hustle] FAQ">`** (4–6 concise Q&As; first item opens by default for AEO extractability).
+   - Top 4–5+ real complaints, hidden fees, algorithm traps, policy changes, and account-ban triggers surfaced from recent reviews, official docs, and operator threads, each with `fix` and `source` attribution.
+7. **30-Day Fast-Start Plan (`<h2 id="30-day-plan">`)** matching `howToSteps`.
+8. **`<RecommendedTools id="recommended-gear" heading="Recommended [Hustle] Tools, Gear & Services">`** (Monetization & utility section — 4–7 operator-vetted items):
+   - Research the actual gear, software, insurance, and services operators recommend across Reddit, YouTube, and trade forums.
+   - Route links through `src/lib/affiliate-placeholders.ts` (using `<AffiliateLink>` automatically — `amazon-ca` with verified search keywords/ASINs for physical gear, and named SaaS/service programs for software/insurance). Always include honest free alternatives when a free tool is genuinely best.
+9. **`<CommunitySources id="sources" heading="[Hustle] Multi-Source Field Research">`** (minimum 5 verified items across ≥ 3 distinct `platform` badges) + **`<Faq id="faq" heading="[Hustle] FAQ">`** (4–6 concise Q&As; first item opens by default for AEO extractability).
 
 ---
 

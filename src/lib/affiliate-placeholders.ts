@@ -295,6 +295,96 @@ export const AFFILIATE_PROGRAMS = {
     href: 'https://www.grammarly.com/',
     approved: false,
   },
+  everbee: {
+    name: 'EverBee',
+    /** TODO-AFFILIATE: apply at https://www.everbee.io/affiliates (30% recurring for 12 mo). */
+    href: 'https://www.everbee.io/',
+    approved: false,
+  },
+  erank: {
+    name: 'eRank',
+    /** TODO-AFFILIATE: apply via FlexOffers eRank program. */
+    href: 'https://erank.com/',
+    approved: false,
+  },
+  kittl: {
+    name: 'Kittl',
+    /** TODO-AFFILIATE: apply at https://www.kittl.com/partners/affiliates (30% commission). */
+    href: 'https://www.kittl.com/',
+    approved: false,
+  },
+  'creative-fabrica': {
+    name: 'Creative Fabrica',
+    /** TODO-AFFILIATE: apply at https://www.creativefabrica.com/affiliates/ (25% commission). */
+    href: 'https://www.creativefabrica.com/',
+    approved: false,
+  },
+  'next-insurance': {
+    name: 'ERGO NEXT Insurance',
+    /** TODO-AFFILIATE: apply at https://www.nextinsurance.com/become-a-next-insurance-affiliate/ */
+    href: 'https://www.nextinsurance.com/',
+    approved: false,
+  },
+  zenmaid: {
+    name: 'ZenMaid',
+    /** TODO-AFFILIATE: check ZenMaid partner/referral program. */
+    href: 'https://www.zenmaid.com/',
+    approved: false,
+  },
+  gridwise: {
+    name: 'Gridwise',
+    /** TODO-AFFILIATE: check Gridwise partner/referral program. */
+    href: 'https://gridwise.io/',
+    approved: false,
+  },
+  stride: {
+    name: 'Stride',
+    /** Free mileage & tax tracker — plain outbound link. */
+    href: 'https://www.stridehealth.com/tax',
+    approved: false,
+  },
+  upside: {
+    name: 'Upside',
+    /** TODO-AFFILIATE: apply at https://www.upside.com/partnerships/affiliate (CJ Affiliate). */
+    href: 'https://www.upside.com/',
+    approved: false,
+  },
+  everlance: {
+    name: 'Everlance',
+    /** TODO-AFFILIATE: check Everlance affiliate program. */
+    href: 'https://www.everlance.com/',
+    approved: false,
+  },
+  'time-to-pet': {
+    name: 'Time To Pet',
+    /** TODO-AFFILIATE: check Time To Pet partner/referral program. */
+    href: 'https://www.timetopet.com/',
+    approved: false,
+  },
+  'pet-care-insurance': {
+    name: 'Pet Care Insurance (PCI)',
+    /** TODO-AFFILIATE: check PCI affiliate/partner program. */
+    href: 'https://www.petcareins.com/',
+    approved: false,
+  },
+  rover: {
+    name: 'Rover',
+    /** TODO-AFFILIATE: check Rover Impact/CJ affiliate program. */
+    href: 'https://www.rover.com/',
+    approved: false,
+  },
+  vendoo: {
+    name: 'Vendoo',
+    /** TODO-AFFILIATE: apply at https://www.vendoo.co/affiliate-program-1 (ShareASale/Awin). */
+    href: 'https://www.vendoo.co/',
+    approved: false,
+  },
+  'pirate-ship': {
+    name: 'Pirate Ship',
+    /** Free discounted USPS/UPS shipping labels — plain outbound link. */
+    href: 'https://www.pirateship.com/',
+    approved: false,
+  },
 } as const;
 
 export type AffiliateProgram = keyof typeof AFFILIATE_PROGRAMS;
