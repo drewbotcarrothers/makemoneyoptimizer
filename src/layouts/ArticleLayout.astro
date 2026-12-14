@@ -216,42 +216,39 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
 >
   <header class="article-hero">
     <div class="container-narrow">
-      <Breadcrumbs crumbs={crumbs.slice(0, -1)} lastIsCurrent={false} />
+      <Breadcrumbs crumbs={crumbs.slice(1, -1)} lastIsCurrent={false} />
       {sample && (
         <div class="article-meta">
           <span class="badge badge-sample">Sample article</span>
         </div>
       )}
       <h1>{title}</h1>
-      <p class="article-meta-line">
-        <span>By <a href={AUTHOR.path}>{AUTHOR.name}</a></span>
-        <span aria-hidden="true">·</span>
-        <span>
-          {updatedDate ? 'Updated ' : 'Published '}
-          <time datetime={dateModified.toISOString()}>{formatDate(dateModified)}</time>
-        </span>
-        <span aria-hidden="true">·</span>
-        <a href={catHref}>{categoryLabel}</a>
-        <span aria-hidden="true">·</span>
-        <a href="/how-we-create-content/">How we research</a>
-      </p>
-      {toc.length > 0 && (
-        <nav class="playbook-toc" aria-label="Jump to section">
-          <span class="playbook-toc-label">On this page:</span>
-          {toc.map((item, i) => (
-            <>
-              {i > 0 && <span class="playbook-toc-sep" aria-hidden="true">·</span>}
-              <a href={item.href}>{item.label}</a>
-            </>
-          ))}
-        </nav>
-      )}
+      <div class="article-meta-bar">
+        <p class="article-meta-line">
+          <span>By <a href={AUTHOR.path}>{AUTHOR.name}</a></span>
+          <span aria-hidden="true">·</span>
+          <span>
+            {updatedDate ? 'Updated ' : 'Published '}
+            <time datetime={dateModified.toISOString()}>{formatDate(dateModified)}</time>
+          </span>
+        </p>
+        {toc.length > 0 && (
+          <details class="toc-toggle">
+            <summary>Contents</summary>
+            <nav class="toc-dropdown" aria-label="Jump to section">
+              {toc.map((item) => (
+                <a href={item.href}>{item.label}</a>
+              ))}
+            </nav>
+          </details>
+        )}
+      </div>
     </div>
   </header>
 
   <AdSlot class="container-narrow ad-slot-inline" label="Ad slot · article top" />
 
-  <article class="section" style="padding-top:var(--space-8);padding-bottom:var(--space-10);">
+  <article class="section" style="padding-top:var(--space-6);padding-bottom:var(--space-10);">
     <div class="container-narrow prose">
       {youtubeId && (
         <YouTubeEmbed

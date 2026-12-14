@@ -48,11 +48,8 @@ export const authorSameAs = [
 ];
 
 export const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/start-here/', label: 'Start here' },
   { href: '/side-hustles/', label: 'Playbooks' },
   { href: '/side-hustles/categories/', label: 'Categories' },
   { href: '/tools/', label: 'Tools' },
   { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
 ] as const;
