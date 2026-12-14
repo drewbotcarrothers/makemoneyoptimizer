@@ -423,7 +423,7 @@ export const AFFILIATE_PROGRAMS = {
   },
   brightlocal: {
     name: 'BrightLocal',
-    /** TODO-AFFILIATE: apply via BrightLocal Affiliate program (recurring commission). */
+    /** BrightLocal closed its Awin affiliate program on Nov 28, 2026 ahead of an early-2027 relaunch; keep as plain link until relaunched. */
     href: 'https://www.brightlocal.com/',
     approved: false,
   },

@@ -1,6 +1,6 @@
 /**
  * Browsable global side-hustle categories. Each article belongs to one `category` (see src/content.config.ts).
- * Aligned to the 108-hustle roadmap in content-planning/global-108-side-hustles.csv.
+ * Aligned to the 126-hustle roadmap in content-planning/global-126-side-hustles.csv.
  */
 export const CATEGORY_SLUGS = [
   'gig-apps',

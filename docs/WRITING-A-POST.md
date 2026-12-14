@@ -17,7 +17,7 @@ Make Money Optimizer is a **global** side-hustle publication. Our job is to save
   7. **`Podcast`** — Unfiltered long-form operator interviews (*The Side Hustle Show*, *Sweaty Startup*, *The Rideshare Guy*, *Niche Pursuits*).
   8. **`Marketplace`** — Live public rate checks (Thumbtack pricing guides, eBay Sold listings, Rover/TaskRabbit/Upwork live rates).
 - **One definitive playbook per hustle:** Do NOT split one hustle into `-startup-costs`, `-pricing`, `-first-client`, and `-mistakes` thin sub-pages. Everything a reader needs to decide and execute belongs in one powerhouse URL.
-- **Publishing cadence:** Publish **3–5 deeply researched Field Playbooks per week** from [`docs/GLOBAL-CONTENT-ROADMAP.md`](./GLOBAL-CONTENT-ROADMAP.md) (`content-planning/global-108-side-hustles.csv`). Never mass-publish dozens of posts in a single week.
+- **Publishing cadence:** Publish **3–5 deeply researched Field Playbooks per week** from [`docs/GLOBAL-CONTENT-ROADMAP.md`](./GLOBAL-CONTENT-ROADMAP.md) (`content-planning/global-126-side-hustles.csv`). Never mass-publish dozens of posts in a single week.
 
 ---
 
