@@ -1405,12 +1405,19 @@ button.chip {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.breadcrumbs li {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
 }
 
 .breadcrumbs li + li::before {
   content: "›";
-  margin-right: var(--space-1);
+  margin-right: 0.35rem;
   color: var(--color-border-strong);
 }
 
