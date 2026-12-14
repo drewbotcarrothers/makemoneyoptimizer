@@ -45,13 +45,18 @@ Every playbook belongs to one of 9 global categories:
 - Tech & AI: https://makemoneyoptimizer.com/side-hustles/category/tech-ai/
 - Asset Rentals: https://makemoneyoptimizer.com/side-hustles/category/asset-rentals/
 
-## Global Field Playbooks (Wave 1)
+## Global Field Playbooks
 
 - DoorDash Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/doordash-side-hustle/
 - Dog Walking & Pet Sitting Field Playbook: https://makemoneyoptimizer.com/side-hustles/dog-walking-side-hustle/
 - Facebook Marketplace Flipping Field Playbook: https://makemoneyoptimizer.com/side-hustles/facebook-marketplace-flipping/
 - House Cleaning Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/house-cleaning-side-hustle/
 - Selling Digital Products on Etsy Field Playbook: https://makemoneyoptimizer.com/side-hustles/etsy-digital-products/
+- Freelance Bookkeeping Field Playbook: https://makemoneyoptimizer.com/side-hustles/freelance-bookkeeping-side-hustle/
+- UGC Creator Field Playbook: https://makemoneyoptimizer.com/side-hustles/ugc-creator-side-hustle/
+- Local SEO & Google Business Profile Field Playbook: https://makemoneyoptimizer.com/side-hustles/local-seo-side-hustle/
+- AI & Workflow Automation Field Playbook: https://makemoneyoptimizer.com/side-hustles/ai-automation-side-hustle/
+- Airbnb Co-Hosting Field Playbook: https://makemoneyoptimizer.com/side-hustles/airbnb-cohosting-side-hustle/
 
 ## Machine-readable feeds
 

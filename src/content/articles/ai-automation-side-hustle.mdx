@@ -1,0 +1,367 @@
+---
+title: "AI & Workflow Automation Playbook: n8n, Make & Zapier"
+description: "AI workflow automation playbook from r/n8n & 2026 pricing data: Zapier vs Make vs n8n costs, $1k–$5k SMB builds, maintenance retainers, and license traps."
+pubDate: 2026-12-14
+updatedDate: 2026-12-14
+updateNote: "Built from Oct 2026 Zapier vs Make vs n8n cost benchmarks, n8n Sustainable Use License docs, and r/n8n, r/automation & r/smallbusiness threads."
+category: tech-ai
+tags: [ai-automation, n8n, make, zapier, tech-ai, high-hourly]
+featured: true
+sample: false
+toc:
+  - { label: "Project & Retainer Pay", href: "#pay" }
+  - { label: "15 Automation Tips", href: "#tips" }
+  - { label: "Tech & License Traps", href: "#traps" }
+  - { label: "30-Day Plan", href: "#30-day-plan" }
+  - { label: "Platform Stack", href: "#recommended-gear" }
+  - { label: "FAQ", href: "#faq" }
+  - { label: "Sources", href: "#sources" }
+howToSteps:
+  - name: "Week 1: Master One Core Platform (Make or n8n) + Build 3 Real Portfolio Flows"
+    text: "Build 3 working end-to-end automations (missed-call/form lead follow-up, automated invoice-to-CRM onboarding, and AI support/inbox triage) with error notifications and clean Loom demos."
+  - name: "Week 2: Pick One Boring Operational Bottleneck in a Specific SMB Niche"
+    text: "Stop pitching 'AI agents' — package ONE measurable time-saver (e.g., 60-second lead response + calendar booking for home-service trades or automated client onboarding for agencies) at $1,000–$2,500."
+  - name: "Week 3: Pitch 25 Warm Contacts & Local Businesses With a Paid Workflow Audit"
+    text: "Offer a $250–$500 Process Audit mapping every repetitive copy-paste step costing their team 10+ hours/week, then credit the audit fee toward the fixed-price automation build."
+  - name: "Week 4: Deploy on the Client's Own Account & Attach a Monitoring Retainer"
+    text: "Build inside the client's own Make/Zapier/n8n account (respecting n8n licensing), document every node, add Slack/email failure alerts, and attach a $300–$750/mo maintenance and optimization retainer."
+sources:
+  - title: "Make vs n8n vs Zapier Pricing 2026: Real Workload Cost Benchmarks"
+    url: "https://droidcrunch.com/automation-platform-pricing/"
+    publisher: "DroidCrunch (Oct 2026)"
+  - title: "n8n vs Zapier vs Make: Self-Hosted or Cloud & Sustainable Use License Guide (2026)"
+    url: "https://www.unlocklive.com/blog/self-hosted-n8n-vs-zapier-vs-make"
+    publisher: "UnlockLive IT (Oct 2026)"
+  - title: "Is n8n + AI Agents worth learning for freelancing in 2026?"
+    url: "https://www.reddit.com/r/n8n/comments/1vocbhg/title_is_n8n_ai_agents_worth_learning_for/"
+    publisher: "Reddit (r/n8n)"
+  - title: "n8n vs Zapier vs Custom Build — Decision Matrix From Active Builders (2026)"
+    url: "https://www.reddit.com/r/automation/comments/1t590qi/n8n_vs_zapier_vs_custom_build_the_decision_matrix/"
+    publisher: "Reddit (r/automation)"
+  - title: "Anyone selling n8n/Zapier automation and AI agents to small businesses? (Oct 2026)"
+    url: "https://www.reddit.com/r/smallbusiness/comments/1x9bq08/anyone_selling_n8nzapier_automation_and_ai_agents/"
+    publisher: "Reddit (r/smallbusiness)"
+  - title: "n8n vs Zapier vs Make: 18-Month Total Cost of Ownership (2026)"
+    url: "https://talentsurge.io/blog/ai-cost-n8n-vs-zapier-vs-make-2026"
+    publisher: "Talent Surge"
+---
+
+import StreetVerdict from '../../components/StreetVerdict.astro';
+import OperatorTips from '../../components/OperatorTips.astro';
+import RealityTraps from '../../components/RealityTraps.astro';
+import RecommendedTools from '../../components/RecommendedTools.astro';
+import CommunitySources from '../../components/CommunitySources.astro';
+import Faq from '../../components/Faq.astro';
+
+<StreetVerdict
+  verdict="One of the highest-hourly remote tech side hustles available right now — if you ignore YouTube 'AI agency' hype and sell boring, reliable workflow fixes that save small businesses 10+ hours a week."
+  earningsRange="$75–$150/hr ($1,000–$5,000/build + $300–$1k/mo retainers)"
+  startupCost="$0–$100 (free tiers + Make/n8n starter)"
+  timeToFirstDollar="3–8 weeks"
+  ceiling="$3,000–$10,000+/mo part-time"
+  bestFor="Systems-minded problem solvers who enjoy connecting APIs, webhooks, CRMs, spreadsheets, and LLMs — and can translate messy business processes into clean, reliable workflows."
+  skipIf="You want a copy-paste template you can spam to cold leads without debugging API quirks, error handling, or real business discovery calls."
+  topRule="Small businesses do NOT care whether you use Zapier, Make, or n8n — they pay to eliminate missed leads, manual invoice copy-pasting, and slow client onboarding. Sell the solved business outcome, deploy on the client's own account, and always add error alerts."
+  sourcesReviewed="DroidCrunch Oct 2026 platform pricing tests · UnlockLive IT licensing analysis · r/n8n, r/automation & r/smallbusiness 2026 threads · Talent Surge 18-mo TCO study"
+/>
+
+Forget the loud YouTube gurus promising "$20k/month AI agent agencies overnight." Beneath the hype, real builders across `r/n8n`, `r/automation`, and `r/smallbusiness` are quietly earning **$1,000 to $5,000 per project** solving embarrassingly practical problems: automatically texting back missed leads in 30 seconds, syncing web forms into a CRM + QuickBooks invoice, routing PDF receipts into spreadsheets, or summarizing customer support tickets with an LLM.
+
+We cross-checked **October 2026 Make vs. n8n vs. Zapier cost benchmarks**, **n8n's Sustainable Use License rules**, and **active 2026 builder threads on `r/n8n`, `r/automation`, and `r/smallbusiness`**. Here is the street-tested Field Playbook.
+
+<h2 id="pay">How much do AI & workflow automation freelancers earn?</h2>
+
+Independent workflow automation consultants typically bill **$75 to $150/hour** — packaged as **$1,000 to $5,000 fixed-price builds** plus **$300 to $1,000/month** monitoring and optimization retainers — because automating a single 10-hour/week manual admin bottleneck saves a small business **$15,000 to $30,000+ per year** in payroll or lost leads.
+
+| Engagement Type | Typical Client Price | Real Take-Home Economics |
+|---|---|---|
+| **Process Audit + 1 Core Workflow (Lead / Onboarding)** | **$750 – $1,800 flat** | 6–12 hrs of build + testing (~$100–$150/hr); fastest way to win client trust |
+| **Multi-System Ops / AI Triage Build** | **$2,000 – $5,000+ flat** | CRM + invoicing + AI document/email classification + Slack/error alerts |
+| **Monthly Care, Monitoring & Iteration Retainer** | **$300 – $1,000/month** | Handles API token refreshes, broken webhooks, and 2–4 hrs/mo of tweaks |
+
+**Realistic part-time side-hustle math:** Delivering **1–2 fixed-price builds per month** ($1,500–$3,000) alongside **3 maintenance retainers** ($500/mo each) generates **$3,000–$4,500/month** in roughly **10 to 15 hours per week** with near-95% margins.
+
+Run your target build rate and non-billable sales time through our [Freelance Hourly Rate Calculator](/tools/freelance-rate-calculator/) before quoting fixed-price projects.
+
+<h2 id="platform-math">Zapier vs. Make vs. n8n: Which platform should you build on in 2026?</h2>
+
+Each platform bills a completely different unit — and picking the wrong one can blow up a client's monthly software bill by 10× (verified from October 2026 DroidCrunch & Talent Surge benchmarks):
+
+| Platform | Billing Unit | Best Client Fit (2026) |
+|---|---|---|
+| **Zapier** | Per **task** (expensive at volume; ~$39/mo at 300 leads, ~$769/mo at 30k runs) | Non-technical SMB teams running simple under-5,000 task/mo flows who want 7,000+ plug-and-play apps |
+| **Make** | Per **operation / module credit** (~$12/mo at 300 leads, ~$129/mo at 30k runs) | Best overall value for 80% of SMB multi-step workflows under ~40,000 credits/month |
+| **n8n** | Per **workflow execution** (looping 500 or 5,000 rows = **1 execution**; €20–€50/mo cloud or self-hosted) | High-volume data loops, multi-step AI agents, custom JS/Python nodes, and privacy-sensitive ops |
+
+<OperatorTips
+  id="tips"
+  heading="15 Proven AI & Workflow Automation Tips From Active Builders"
+  intro="Compiled from r/n8n, r/automation, r/smallbusiness, and Oct 2026 platform cost studies — grouped by choosing the right stack, selling outcomes, engineering reliability, and building retainers."
+  tips={[
+    {
+      group: "Stack & Architecture Decisions",
+      title: "Match the tool to the client's team — not your favorite Reddit subreddit",
+      detail: "If a 5-person dental office needs a 4-step lead notification and wants their office manager to tweak the SMS copy later, Zapier or Make beats a self-hosted Docker server every time. Save n8n for high-volume loops, complex AI chains, or clients on a monthly care retainer.",
+      impact: "Happier clients, fewer tickets",
+      source: "r/automation · 2026 decision matrix",
+    },
+    {
+      group: "Stack & Architecture Decisions",
+      title: "Use n8n whenever a workflow loops over hundreds or thousands of rows",
+      detail: "October 2026 cost testing shows a nightly 5,000-row sheet-to-CRM sync costs ~$237/mo on Make and ~$1,069/mo on Zapier — versus just 30 executions/month on n8n Pro (€50/mo) because n8n bills per run, not per looped item. Migrating an agency's bloated Zapier bill to n8n pays for your $2,500 build fee inside 90 days.",
+      impact: "Instant ROI migration pitch",
+      source: "DroidCrunch Oct 2026 pricing benchmark & r/n8n",
+    },
+    {
+      group: "Stack & Architecture Decisions",
+      title: "Use deterministic logic (if/else + regex) first — only call an LLM where language is messy",
+      detail: "Beginners throw GPT/Claude nodes at every step, creating slow, expensive, hallucination-prone workflows. Use plain code/filters for routing, math, and formatting, and reserve LLM nodes strictly for summarizing emails, classifying intent, or extracting fields from unstructured PDFs with strict JSON schemas.",
+      impact: "90% fewer bugs & lower API bills",
+      source: "r/n8n & production AI workflow engineers",
+    },
+    {
+      group: "Stack & Architecture Decisions",
+      title: "Build a reusable library of 5 'Boring High-ROI' templates instead of custom chaos",
+      detail: "The 5 workflows small businesses actually pay for right now are: (1) instant missed-call/web-form SMS + CRM logging, (2) proposal-signed → invoice + Slack channel + Drive folder onboarding, (3) invoice/receipt OCR to QuickBooks/Xero, (4) review-request follow-up after job completion, and (5) AI inbox/ticket triage with human approval.",
+      impact: "Cuts build time 60%",
+      source: "r/smallbusiness & r/n8n 2026 demand threads",
+    },
+    {
+      group: "Selling Outcomes (Not Buzzwords)",
+      title: "Ban the words 'n8n', 'webhook', and 'AI agent' from your sales pitch",
+      detail: "Small business owners on r/smallbusiness actively ignore cold emails pitching 'custom AI agentic ecosystems.' Pitch plain financial math: 'When a lead fills out your form at 7 PM and nobody replies until 9 AM, you lose 60% of them. I install a 30-second text-and-calendar booking flow for $1,500 flat.'",
+      impact: "3x higher reply rate",
+      source: "r/smallbusiness & r/n8n freelancer threads",
+    },
+    {
+      group: "Selling Outcomes (Not Buzzwords)",
+      title: "Sell a $250–$500 'Workflow Audit' first to bypass buyer skepticism",
+      detail: "Asking a stranger for $3,500 upfront is hard. Offer a 60-minute recorded Operations Audit mapping their 3 biggest manual time leaks (with exact hours/dollars saved per month), then credit the $500 audit fee toward the build when they say yes.",
+      impact: "Gets paid to scope projects",
+      source: "B2B automation consultants & r/automation",
+    },
+    {
+      group: "Selling Outcomes (Not Buzzwords)",
+      title: "Pitch Zapier-bill reduction to agencies & e-commerce stores already automating",
+      detail: "Businesses already paying $300–$1,000/month on bloated Zapier plans already believe in automation — you don't have to educate them. Auditing their Zaps, consolidating multi-step loops onto Make or n8n, and cutting their software bill by 70% is one of the easiest $2,000+ sales in tech.",
+      impact: "Self-funding client ROI",
+      source: "DroidCrunch 2026 cost data & r/n8n",
+    },
+    {
+      group: "Selling Outcomes (Not Buzzwords)",
+      title: "Record 2-minute live Loom demos solving one real problem — skip glossy slide decks",
+      detail: "Nothing sells automation faster than watching a real form submission trigger an instant CRM entry, formatted quote PDF, and SMS reply live on screen in 90 seconds. Build 3 tight Loom demos for your portfolio and attach the most relevant one to every warm outreach.",
+      impact: "Instant technical credibility",
+      source: "r/n8n · Portfolio & outreach threads",
+    },
+    {
+      group: "Engineering Reliability & Handoff",
+      title: "Build error-handling branches + instant Slack/email failure alerts on EVERY workflow",
+      detail: "APIs time out, OAuth tokens expire, and clients rename Google Sheet columns. Never ship a silent workflow that breaks unnoticed for 3 weeks while leads vanish. Wire a dedicated error trigger that pings you (and logs the failed payload) the second any node throws a 4xx/5xx error.",
+      impact: "Zero silent lead losses",
+      source: "r/automation & r/n8n production standards",
+    },
+    {
+      group: "Engineering Reliability & Handoff",
+      title: "Put a human-in-the-loop approval step before AI sends external emails or invoices",
+      detail: "Never let an unmonitored LLM email angry customers or send dollar quotes autonomously. Route AI-drafted replies into a Gmail Draft or Slack 'Approve / Edit' button so the client gets 90% of the time savings with 0% brand-reputation risk.",
+      impact: "Eliminates AI liability",
+      source: "r/smallbusiness & AI ops engineers",
+    },
+    {
+      group: "Engineering Reliability & Handoff",
+      title: "Always deploy on the client's own cloud account and API keys",
+      detail: "Hosting 10 clients inside your own personal Zapier/Make/n8n workspace creates security nightmares, messy billing pass-throughs, and potential licensing violations. Have the client open their own Make/Zapier/n8n Cloud account (or dedicated VPS) and pay their own OpenAI/Anthropic API bills directly.",
+      impact: "Clean legal & security boundary",
+      source: "UnlockLive IT & r/n8n licensing discussions",
+    },
+    {
+      group: "Engineering Reliability & Handoff",
+      title: "Deliver a 1-page Architecture Map + 5-minute walkthrough Loom at handoff",
+      detail: "Document every trigger, credential, environment variable, and 'what not to rename' (like spreadsheet header names) in a single Notion/PDF SOP. Professional documentation lets you charge agency prices ($2,500+) instead of hobbyist freelancer rates.",
+      impact: "Justifies $2k–$5k pricing",
+      source: "r/automation · Freelance delivery consensus",
+    },
+    {
+      group: "Retainers & Smart Scaling",
+      title: "Attach a $300–$750/month 'Monitoring & Tweaks' retainer to every build",
+      detail: "Software APIs change constantly. Frame your monthly care plan clearly: 'I monitor error logs daily, fix broken third-party API updates within 24 hours, and include 2 hours of workflow tweaks/month for $450/mo.' Half your build clients will happily say yes for peace of mind.",
+      impact: "Predictable recurring revenue",
+      source: "r/n8n & automation agency builders",
+    },
+    {
+      group: "Retainers & Smart Scaling",
+      title: "Watch n8n's plan-tier cliffs and execution timeout limits before quoting",
+      detail: "October 2026 testing highlights a sneaky n8n Cloud quirk: Starter (€20/mo) caps at 2,500 executions AND stops any single run after 5 minutes, while Pro (€50/mo) raises timeouts to 40 minutes and 50,000 executions. Always check batch runtime before picking a client's tier.",
+      impact: "Prevents mid-run timeouts",
+      source: "DroidCrunch Oct 2026 platform analysis",
+    },
+    {
+      group: "Retainers & Smart Scaling",
+      title: "Partner with Local SEO consultants, bookkeepers & agencies for white-label builds",
+      detail: "Marketing agencies and bookkeepers already have 20+ SMB clients begging for automated onboarding, reporting, and missed-call follow-up — and hate building technical workflows themselves. Partnering with 2–3 agencies gives you steady $1,500–$3,000 builds with zero cold outreach.",
+      impact: "Zero-effort B2B pipeline",
+      source: "r/automation & agency white-label consensus",
+    },
+  ]}
+/>
+
+<RealityTraps
+  id="traps"
+  heading="AI & Workflow Automation Traps Nobody Tells You"
+  traps={[
+    {
+      title: "Violating n8n's Sustainable Use License by reselling shared self-hosted SaaS",
+      detail: "Many YouTube videos tell beginners to spin up one $6 VPS running self-hosted n8n and sell multi-tenant 'AI SaaS' subscriptions to 50 clients on top of it — which violates n8n's fair-code Sustainable Use License without a paid commercial/embed license.",
+      fix: "Deploy custom client workflows directly inside each client's own n8n Cloud or client-owned internal VPS instance, and read n8n's current Sustainable Use License terms before packaging any hosted software.",
+      source: "UnlockLive IT (Oct 2026) & n8n License Docs",
+    },
+    {
+      title: "Over-engineering fragile 40-node 'autonomous AI agents' that break in Week 2",
+      detail: "Complex multi-agent loops burn unpredictable LLM tokens, hallucinate JSON formats, and fail silently when a single external API hiccups — triggering angry refund demands.",
+      fix: "Keep workflows modular (split into small sub-workflows), enforce structured JSON outputs, cap retries/spend limits on API keys, and keep humans in the loop for customer-facing actions.",
+      source: "r/n8n & r/automation production threads",
+    },
+    {
+      title: "Building without frozen scope or a 50% upfront deposit",
+      detail: "Clients routinely say 'oh, can it also sync with our legacy ERP and WhatsApp?' halfway through a fixed-price build — doubling your hours for free.",
+      fix: "Write a 1-page Scope of Work listing exact triggers, apps, and outputs (plus explicit out-of-scope rules), collect 50% upfront, and quote mid-project additions as Phase 2.",
+      source: "Freelance automation consultant consensus",
+    },
+    {
+      title: "Underestimating third-party API & compliance limits (SMS A2P 10DLC, rate limits)",
+      detail: "Promising an automated SMS lead bot in 48 hours without factoring in US A2P 10DLC carrier registration (which can take 1–3 weeks to approve) makes you look unprepared on Day 1.",
+      fix: "Audit API access, OAuth permissions, and SMS/email compliance requirements during your paid Discovery Audit before committing to launch dates.",
+      source: "r/automation & SaaS ops builders",
+    },
+  ]}
+/>
+
+<h2 id="30-day-plan">AI & Workflow Automation 30-Day Fast-Start Plan</h2>
+
+- **Week 1 (Master Stack & 3 Demo Flows):** Pick Make or n8n as your primary platform and build 3 clean, real-world portfolio workflows (missed-call/form lead follow-up, automated onboarding, invoice/receipt routing) with error alerts and 2-minute Loom demos.
+- **Week 2 (Productize One Niche Bottleneck):** Choose ONE SMB vertical (e.g., home-service trades, agencies, or e-commerce stores), package a clear $1,000–$2,500 fixed-scope solution, and draft a 1-page Scope of Work + Care Retainer menu.
+- **Week 3 (Warm Audits & Agency Partnerships):** Pitch 15 warm contacts / local businesses a $250–$500 Workflow Audit (or Zapier-bill reduction review) and message 10 Local SEO / bookkeeping / marketing freelancers offering white-label automation builds.
+- **Week 4 (Ship, Document & Retain):** Deploy your first paid build directly inside the client's own cloud account with error alerts and a 1-page SOP, then attach a $300–$600/month monitoring and tweaks retainer.
+
+<RecommendedTools
+  id="recommended-gear"
+  heading="Recommended Automation Platforms & Builder Stack"
+  intro="Start on free tiers while building your 3 portfolio demos, then let each client pay directly for their own platform tier based on their real monthly run volume."
+  items={[
+    {
+      name: "Make — Best All-Around Visual Automation Platform for SMBs",
+      category: "Core Platform",
+      badge: "Best SMB value",
+      why: "Oct 2026 cost testing puts Make far cheaper than Zapier for typical SMB lead, CRM, and onboarding workflows (under 40k operations/mo) with a clean visual builder clients understand.",
+      price: "Free tier · Paid from ~$10–$12/mo",
+      program: "make",
+      linkLabel: "Try Make →",
+    },
+    {
+      name: "n8n — High-Volume Loops, Custom Code & AI Agent Workflows",
+      category: "Power Platform",
+      badge: "Execution-based pricing",
+      why: "Bills per workflow execution rather than per looped row, making it dramatically cheaper for 500–5,000 row batch syncs, complex AI chains, and technical builds (cloud or self-hosted).",
+      price: "Self-host or Cloud from €20/mo",
+      program: "n8n",
+      linkLabel: "Explore n8n →",
+    },
+    {
+      name: "Zapier — Fastest Plug-and-Play Ecosystem (7,000+ Apps)",
+      category: "Core Platform",
+      why: "Pricier at scale, but unmatched when a non-technical client uses niche legacy apps only Zapier integrates with natively — and auditing bloated Zapier bills is a lucrative migration niche.",
+      price: "Free tier · Paid plans",
+      program: "zapier",
+      linkLabel: "Explore Zapier →",
+    },
+    {
+      name: "Airtable — Clean Operational Database & Client Dashboards",
+      category: "Database / Ops",
+      badge: "Client favorite",
+      why: "Replaces fragile Google Sheets as the clean relational backend for CRM pipelines, content trackers, and human-in-the-loop AI approval queues.",
+      price: "Free tier · Paid plans",
+      program: "airtable",
+      linkLabel: "Try Airtable →",
+    },
+    {
+      name: "Hostinger — Affordable VPS & Portfolio Site Hosting",
+      category: "Hosting / VPS",
+      why: "Clean, low-cost hosting for your automation portfolio site — or an affordable VPS sandbox for learning self-hosted n8n workflows before deploying on client infrastructure.",
+      price: "Low monthly plans",
+      program: "hostinger",
+      linkLabel: "Check Hostinger →",
+    },
+    {
+      name: "Wave — Free Project & Retainer Invoicing",
+      category: "Billing",
+      badge: "100% Free starter",
+      why: "Collect 50% upfront build deposits and recurring monthly maintenance retainers cleanly without paying monthly billing software fees.",
+      price: "Free starter plan",
+      program: "wave",
+      linkLabel: "Start with Wave →",
+    },
+  ]}
+/>
+
+Want to pair workflow automation with complementary recurring B2B skills? Read our [Local SEO & GBP Playbook](/side-hustles/local-seo-side-hustle/) and [Freelance Bookkeeping Playbook](/side-hustles/freelance-bookkeeping-side-hustle/).
+
+<Faq
+  id="faq"
+  heading="AI & Workflow Automation Side Hustle FAQ"
+  items={[
+    {
+      question: "Do you need to know how to code to start an AI & workflow automation side hustle?",
+      answer: "No — you can build 80% of profitable SMB automations visually in Make, Zapier, or n8n without writing code. Learning basic JSON, webhooks, API authentication headers, and simple JavaScript expressions over your first month will let you charge significantly higher rates.",
+    },
+    {
+      question: "Should I learn Zapier, Make, or n8n first in 2026?",
+      answer: "If you want the fastest path to SMB clients with low monthly software costs, start with Make (cheapest for most sub-40,000-credit workflows). If you are technical and want to sell high-volume batch loops, custom API integrations, or multi-step AI workflows, learn n8n alongside Make.",
+    },
+    {
+      question: "How much can you charge for a single workflow automation build?",
+      answer: "Solo automation freelancers typically charge $750 to $1,800 for a focused single-process build (like instant lead follow-up or automated onboarding) and $2,000 to $5,000+ for multi-system CRM/invoicing/AI pipelines, plus $300 to $1,000/month for ongoing monitoring and tweaks.",
+    },
+    {
+      question: "What workflows are small businesses actually willing to pay for?",
+      answer: "Active builders on r/smallbusiness and r/n8n consistently point to boring revenue-and-time workflows: instant missed-call/form SMS follow-up, automated client onboarding (contract → invoice → folders), receipt/invoice OCR into accounting software, review requests, and human-approved AI inbox triage.",
+    },
+  ]}
+/>
+
+<CommunitySources
+  id="sources"
+  heading="AI & Workflow Automation Multi-Source Field Research Reviewed"
+  items={[
+    {
+      platform: "Data",
+      label: "DroidCrunch — Make vs n8n vs Zapier Pricing 2026 (Real Workload Benchmarks)",
+      url: "https://droidcrunch.com/automation-platform-pricing/",
+      takeaway: "Verified Oct 2026 unit-billing math across 300-lead, 3,000-lead, 30,000-run, and 5,000-row loop workloads plus n8n timeout limits.",
+    },
+    {
+      platform: "Official",
+      label: "UnlockLive IT — n8n vs Zapier vs Make: Self-Hosted Cloud & Sustainable Use License (Oct 2026)",
+      url: "https://www.unlocklive.com/blog/self-hosted-n8n-vs-zapier-vs-make",
+      takeaway: "Critical warning on n8n's fair-code Sustainable Use License and total maintenance cost of self-hosting vs. cloud.",
+    },
+    {
+      platform: "Reddit",
+      label: "r/n8n — Is n8n + AI Agents Worth Learning for Freelancing? (2026)",
+      url: "https://www.reddit.com/r/n8n/comments/1vocbhg/title_is_n8n_ai_agents_worth_learning_for/",
+      takeaway: "What clients actually pay for vs. overhyped agent templates, and why solving business bottlenecks beats tool jargon.",
+    },
+    {
+      platform: "Reddit",
+      label: "r/automation — n8n vs Zapier vs Custom Build Decision Matrix (2026)",
+      url: "https://www.reddit.com/r/automation/comments/1t590qi/n8n_vs_zapier_vs_custom_build_the_decision_matrix/",
+      takeaway: "Real practitioner criteria for choosing Zapier/Make vs. n8n based on team technicality, loops, and error recovery.",
+    },
+    {
+      platform: "Reddit",
+      label: "r/smallbusiness — Selling n8n/Zapier Automation to Small Businesses (Oct 2026)",
+      url: "https://www.reddit.com/r/smallbusiness/comments/1x9bq08/anyone_selling_n8nzapier_automation_and_ai_agents/",
+      takeaway: "Candid small-business owner feedback on why lead follow-up and admin elimination sell while AI buzzwords get ignored.",
+    },
+  ]}
+/>

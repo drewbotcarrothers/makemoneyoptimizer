@@ -385,6 +385,96 @@ export const AFFILIATE_PROGRAMS = {
     href: 'https://www.pirateship.com/',
     approved: false,
   },
+  xero: {
+    name: 'Xero',
+    /** TODO-AFFILIATE: apply via Xero Partner/Affiliate program. */
+    href: 'https://www.xero.com/',
+    approved: false,
+  },
+  gusto: {
+    name: 'Gusto',
+    /** TODO-AFFILIATE: apply via Gusto Accountant/Affiliate Partner program. */
+    href: 'https://gusto.com/',
+    approved: false,
+  },
+  dext: {
+    name: 'Dext',
+    /** TODO-AFFILIATE: check Dext Partner program. */
+    href: 'https://dext.com/',
+    approved: false,
+  },
+  billo: {
+    name: 'Billo',
+    /** TODO-AFFILIATE: apply via Billo Partner/Affiliate program. */
+    href: 'https://billo.app/',
+    approved: false,
+  },
+  insense: {
+    name: 'Insense',
+    /** TODO-AFFILIATE: apply via Insense PartnerStack/Affiliate program. */
+    href: 'https://insense.pro/',
+    approved: false,
+  },
+  capcut: {
+    name: 'CapCut',
+    /** TODO-AFFILIATE: check CapCut Creator/Affiliate program. */
+    href: 'https://www.capcut.com/',
+    approved: false,
+  },
+  brightlocal: {
+    name: 'BrightLocal',
+    /** TODO-AFFILIATE: apply via BrightLocal Affiliate program (recurring commission). */
+    href: 'https://www.brightlocal.com/',
+    approved: false,
+  },
+  whitespark: {
+    name: 'Whitespark',
+    /** TODO-AFFILIATE: apply via Whitespark Affiliate program. */
+    href: 'https://whitespark.ca/',
+    approved: false,
+  },
+  callrail: {
+    name: 'CallRail',
+    /** TODO-AFFILIATE: apply via CallRail Partner/Affiliate program. */
+    href: 'https://www.callrail.com/',
+    approved: false,
+  },
+  n8n: {
+    name: 'n8n',
+    /** TODO-AFFILIATE: apply via n8n Creator/Affiliate program (30% recurring). */
+    href: 'https://n8n.io/',
+    approved: false,
+  },
+  airtable: {
+    name: 'Airtable',
+    /** TODO-AFFILIATE: check Airtable Partner program. */
+    href: 'https://www.airtable.com/',
+    approved: false,
+  },
+  hospitable: {
+    name: 'Hospitable',
+    /** TODO-AFFILIATE: apply via Hospitable Affiliate program. */
+    href: 'https://hospitable.com/',
+    approved: false,
+  },
+  pricelabs: {
+    name: 'PriceLabs',
+    /** TODO-AFFILIATE: apply via PriceLabs Referral/Affiliate program. */
+    href: 'https://hello.pricelabs.co/',
+    approved: false,
+  },
+  turno: {
+    name: 'Turno',
+    /** TODO-AFFILIATE: check Turno Partner/Affiliate program. */
+    href: 'https://turno.com/',
+    approved: false,
+  },
+  'airbnb-cohost': {
+    name: 'Airbnb Co-Host Network',
+    /** Official Airbnb Co-Host Network — plain outbound link. */
+    href: 'https://www.airbnb.com/host/co-hosts',
+    approved: false,
+  },
 } as const;
 
 export type AffiliateProgram = keyof typeof AFFILIATE_PROGRAMS;

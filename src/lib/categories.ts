@@ -62,7 +62,7 @@ export const CATEGORIES: readonly Category[] = [
       'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, and web design from anywhere.',
     intro:
       'Online freelancing turns a marketable skill into remote, location-independent income with near-zero startup cost. Our playbooks cut past generic portfolio advice to show how active freelancers actually land recurring retainers, avoid race-to-the-bottom marketplaces, and price profitably.',
-    popular: [],
+    popular: ['freelance-bookkeeping-side-hustle'],
   },
   {
     slug: 'reselling-ecommerce',
@@ -92,7 +92,7 @@ export const CATEGORIES: readonly Category[] = [
       'UGC for brands, YouTube channels, faceless YouTube, Amazon Influencer videos, TikTok Shop affiliate, newsletters, and SEO blogging.',
     intro:
       'Creator side hustles take longer to build than gig or service work, but carry the highest long-term upside. These playbooks synthesize what active creators say actually drives views, brand deals, and affiliate revenue without buying overpriced guru courses.',
-    popular: ['seo-blogging-side-hustle-canada'],
+    popular: ['ugc-creator-side-hustle', 'seo-blogging-side-hustle-canada'],
   },
   {
     slug: 'marketing-sales',
@@ -102,7 +102,7 @@ export const CATEGORIES: readonly Category[] = [
       'Social media management, local SEO, Google Business Profile optimization, paid ads, email retention retainers, affiliate marketing, and remote sales.',
     intro:
       'Small businesses gladly pay monthly retainers to anyone who reliably brings them leads or customers. These playbooks break down real client-acquisition angles, service deliverables, pricing tiers, and churn traps shared by solo marketers.',
-    popular: [],
+    popular: ['local-seo-side-hustle'],
   },
   {
     slug: 'tech-ai',
@@ -112,7 +112,7 @@ export const CATEGORIES: readonly Category[] = [
       'AI workflow automation (Zapier, Make, n8n), AI data annotation, paid research studies (Prolific, UserTesting), website care plans, micro-SaaS, and 3D printing.',
     intro:
       'Turn technical workflows, AI training platforms, and small software tools into flexible remote side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
-    popular: [],
+    popular: ['ai-automation-side-hustle'],
   },
   {
     slug: 'asset-rentals',
@@ -122,7 +122,7 @@ export const CATEGORIES: readonly Category[] = [
       'Airbnb co-hosting, Turo car sharing, spare room/parking/storage rentals (Neighbor), camera & party equipment rentals, and vending machines.',
     intro:
       'Put underused space, vehicles, or gear to work — or manage other owners’ assets for a revenue share. These playbooks break down true depreciation, insurance gaps, occupancy math, and the operator habits that protect your ROI.',
-    popular: [],
+    popular: ['airbnb-cohosting-side-hustle'],
   },
 ];
 

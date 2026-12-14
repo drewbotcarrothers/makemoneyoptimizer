@@ -43,7 +43,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 42,Home Organization & Decluttering,home-organization-side-hustle,local-services,Tier 2 High-Demand,$0-$100,2-4 weeks,$40-$85/hr,r/declutter; r/sidehustle,Wave 4
 43,Freelance Writing & B2B Content,freelance-writing-side-hustle,freelancing,Tier 1 Flagship,$0-$100,2-6 weeks,$35-$100+/hr,r/freelanceWriters; r/HireaWriter,Wave 2
 44,Virtual Assistant (Admin & Ops),virtual-assistant-side-hustle,freelancing,Tier 1 Flagship,$0-$100,2-4 weeks,$20-$50/hr,r/VirtualAssistant; r/freelance,Wave 2
-45,Freelance Bookkeeping,freelance-bookkeeping-side-hustle,freelancing,Tier 1 Flagship,$0-$300,3-8 weeks,$40-$85/hr or $300-$800/client/mo,r/Bookkeeping,Wave 2
+45,Freelance Bookkeeping,freelance-bookkeeping-side-hustle,freelancing,Tier 1 Flagship,$0-$300,3-8 weeks,$40-$85/hr or $300-$800/client/mo,r/Bookkeeping,Wave 2 (Live)
 46,Online Tutoring (Math, Science, Test Prep),online-tutoring-side-hustle,freelancing,Tier 1 Flagship,$0-$80,1-3 weeks,$25-$80/hr,r/Tutors; r/OnlineTutoring,Wave 2
 47,Teaching English Online (ESL),teach-english-online-side-hustle,freelancing,Tier 2 High-Demand,$50-$250 (TEFL),2-4 weeks,$15-$35/hr,r/OnlineESLTeaching,Wave 3
 48,Freelance Video Editing (Short & Long Form),video-editing-side-hustle,freelancing,Tier 1 Flagship,$0-$100 (with PC),2-4 weeks,$30-$85/hr or $50-$400/video,r/VideoEditing; r/editors,Wave 2
@@ -82,7 +82,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 81,Stock Photography, Video & Drone Footage,stock-media-side-hustle,digital-products,Tier 3 Niche,$0 (with gear),2-6 months,$100-$1000/mo,r/stockphotography,Wave 5
 82,Digital Craft Patterns (SVG, Crochet, Laser Files),craft-patterns-side-hustle,digital-products,Tier 2 High-Demand,$0-$50,1-3 months,$300-$3000/mo,r/EtsySellers; r/Laserengraving,Wave 3
 83,Paid Niche Communities & Membership Clubs,paid-community-side-hustle,digital-products,Tier 2 High-Demand,$0-$100/mo,2-4 months,$500-$5000/mo,r/Entrepreneur; r/SideProject,Wave 4
-84,UGC Creator (User-Generated Content for Brands),ugc-creator-side-hustle,content-creators,Tier 1 Flagship,$0-$150,2-6 weeks,$150-$500/video,r/UGCcreators; r/ContentCreators,Wave 2
+84,UGC Creator (User-Generated Content for Brands),ugc-creator-side-hustle,content-creators,Tier 1 Flagship,$0-$150,2-6 weeks,$150-$500/video,r/UGCcreators; r/ContentCreators,Wave 2 (Live)
 85,YouTube Channel (Search & Education),youtube-side-hustle,content-creators,Tier 1 Flagship,$0-$250,6-12 months,$500-$10000+/mo,r/NewTubers; r/PartneredYoutube,Wave 2
 86,Faceless YouTube Automation Channels,faceless-youtube-side-hustle,content-creators,Tier 1 Flagship,$50-$300,4-9 months,$500-$5000+/mo,r/NewTubers; r/PartneredYoutube,Wave 2
 87,Amazon Influencer Onsite Videos,amazon-influencer-side-hustle,content-creators,Tier 1 Flagship,$0-$100,1-3 months,$300-$4000/mo,r/Amazon_Influencer,Wave 2
@@ -91,18 +91,18 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 90,SEO Niche Blogging & Tool Sites,seo-blogging-side-hustle,content-creators,Tier 2 High-Demand,$50-$150,6-12 months,$500-$5000+/mo,r/juststart; r/SEO,Wave 3
 91,Niche Podcasting & B2B Sponsorships,podcasting-side-hustle,content-creators,Tier 3 Niche,$100-$300,4-12 months,$300-$3000/mo,r/podcasting,Wave 5
 92,Social Media Management for Local Businesses,social-media-manager-side-hustle,marketing-sales,Tier 1 Flagship,$0-$100,2-6 weeks,$500-$1500/client/mo,r/SocialMediaMarketing; r/freelance,Wave 2
-93,Local SEO & Google Business Profile Optimization,local-seo-side-hustle,marketing-sales,Tier 1 Flagship,$0-$150,2-6 weeks,$400-$1500/client/mo,r/LocalSEO; r/SEO,Wave 2
+93,Local SEO & Google Business Profile Optimization,local-seo-side-hustle,marketing-sales,Tier 1 Flagship,$0-$150,2-6 weeks,$400-$1500/client/mo,r/LocalSEO; r/SEO,Wave 2 (Live)
 94,Paid Ads Management (Google & Meta Ads),paid-ads-manager-side-hustle,marketing-sales,Tier 1 Flagship,$0-$100,3-8 weeks,$750-$2500/client/mo,r/PPC; r/FacebookAds,Wave 3
 95,Email Marketing & Klaviyo Retention Retainers,email-marketing-side-hustle,marketing-sales,Tier 2 High-Demand,$0-$50,3-8 weeks,$750-$2500/client/mo,r/emailmarketing; r/klaviyo,Wave 3
 96,Affiliate Marketing (Content & Comparison),affiliate-marketing-side-hustle,marketing-sales,Tier 2 High-Demand,$50-$150,3-9 months,$300-$5000+/mo,r/Affiliatemarketing,Wave 3
 97,Remote Appointment Setting & Sales Closing,remote-sales-closing-side-hustle,marketing-sales,Tier 2 High-Demand,$0,2-6 weeks,$2000-$6000/mo commission,r/sales; r/RemoteJobs,Wave 3
 98,Cold Email & B2B Lead Generation,b2b-lead-generation-side-hustle,marketing-sales,Tier 2 High-Demand,$100-$300,3-8 weeks,$1000-$4000/client/mo,r/coldemail; r/agency,Wave 4
-99,AI & Workflow Automation (Zapier, Make, n8n),ai-automation-side-hustle,tech-ai,Tier 1 Flagship,$0-$100,2-6 weeks,$75-$150/hr or $1000-$5000/build,r/n8n; r/zapier; r/automation,Wave 2
+99,AI & Workflow Automation (Zapier, Make, n8n),ai-automation-side-hustle,tech-ai,Tier 1 Flagship,$0-$100,2-6 weeks,$75-$150/hr or $1000-$5000/build,r/n8n; r/zapier; r/automation,Wave 2 (Live)
 100,AI Data Annotation & Model Training (DataAnnotation / Outlier),ai-data-annotation-side-hustle,tech-ai,Tier 1 Flagship,$0,1-3 weeks,$20-$45/hr (varies by project),r/DataAnnotationTech; r/outlier_ai,Wave 2
 101,Paid User Testing & Research Studies (Prolific / UserTesting),paid-research-studies-side-hustle,tech-ai,Tier 1 Flagship,$0,Days,$12-$60/hr per study (part-time cap),r/ProlificAc; r/usertesting; r/beermoney,Wave 2
 102,Website Maintenance & Care Plans,website-maintenance-side-hustle,tech-ai,Tier 2 High-Demand,$0-$100,2-6 weeks,$75-$250/site/mo recurring,r/Wordpress; r/webdev,Wave 3
 103,Micro-SaaS & Niche Browser Extensions,micro-saas-side-hustle,tech-ai,Tier 2 High-Demand,$50-$300,2-6 months,$500-$10000+/mo,r/SideProject; r/microsaas; r/SaaS,Wave 3
-104,Airbnb & Short-Term Rental Co-Hosting,airbnb-cohosting-side-hustle,asset-rentals,Tier 1 Flagship,$0-$200,3-8 weeks,15%-25% of booking revenue,r/AirBnB; r/airbnb_hosts,Wave 2
+104,Airbnb & Short-Term Rental Co-Hosting,airbnb-cohosting-side-hustle,asset-rentals,Tier 1 Flagship,$0-$200,3-8 weeks,15%-25% of booking revenue,r/AirBnB; r/airbnb_hosts,Wave 2 (Live)
 105,Renting Out a Spare Room, Parking, or Storage (Neighbor),rent-out-space-side-hustle,asset-rentals,Tier 2 High-Demand,$0-$100,1-4 weeks,$100-$1000/mo,r/sidehustle; r/landlord,Wave 3
 106,Camera, Audio & Party Equipment Rentals,equipment-rental-side-hustle,asset-rentals,Tier 2 High-Demand,$300-$2000,1-3 weeks,$300-$2000/mo,r/sweatystartup; r/videography,Wave 4
 107,Vending Machines & Micro-Markets,vending-machine-side-hustle,asset-rentals,Tier 2 High-Demand,$1500-$4000,1-2 months,$200-$600/mo per machine,r/vending,Wave 4
