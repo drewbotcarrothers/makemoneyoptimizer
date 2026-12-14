@@ -77,7 +77,7 @@ Every new playbook should use our four signature components (all in `src/compone
 8. **`<RecommendedTools id="recommended-gear" heading="Recommended [Hustle] Tools, Gear & Services">`** (Monetization & utility section — 4–7 operator-vetted items):
    - Research the actual gear, software, insurance, and services operators recommend across Reddit, YouTube, and trade forums.
    - Route links through `src/lib/affiliate-placeholders.ts` (using `<AffiliateLink>` automatically — `amazon-ca` with verified search keywords/ASINs for physical gear, and named SaaS/service programs for software/insurance). Always include honest free alternatives when a free tool is genuinely best.
-9. **`<CommunitySources id="sources" heading="[Hustle] Multi-Source Field Research">`** (minimum 5 verified items across ≥ 3 distinct `platform` badges) + **`<Faq id="faq" heading="[Hustle] FAQ">`** (4–6 concise Q&As; first item opens by default for AEO extractability).
+9. **`<Faq id="faq" heading="[Hustle] FAQ">`** (4–6 concise Q&As; first item opens by default for AEO extractability) + **`<CommunitySources id="sources" heading="[Hustle] Multi-Source Field Research">`** below the FAQ (minimum 5 verified items across ≥ 3 distinct `platform` badges).
 
 ---
 
