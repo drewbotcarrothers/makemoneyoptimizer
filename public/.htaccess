@@ -35,6 +35,11 @@ RewriteRule ^side-hustles/category/marketing-for-hire/?$ /side-hustles/category/
 RewriteRule ^side-hustles/category/tech-ai-assets/?$ /side-hustles/category/tech-ai/ [R=301,L,NC]
 RewriteRule ^side-hustles/category/taxes-money/?$ /tools/ [R=301,L,NC]
 
+# Retired Canada-only regional tax tools -> global tools hub
+RewriteRule ^tools/side-hustle-income-calculator/?$ /tools/ [R=301,L,NC]
+RewriteRule ^tools/gst-hst-threshold-calculator/?$ /tools/ [R=301,L,NC]
+RewriteRule ^free-side-hustle-tax-checklist/?$ /tools/ [R=301,L,NC]
+
 # Exact 1-to-1 301 redirects from retired -canada posts to new Global Field Playbooks
 RewriteRule ^side-hustles/doordash-dasher-review-canada/?$ /side-hustles/doordash-side-hustle/ [R=301,L]
 RewriteRule ^side-hustles/food-delivery-side-hustle-canada/?$ /side-hustles/doordash-side-hustle/ [R=301,L]

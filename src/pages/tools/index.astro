@@ -6,7 +6,7 @@ import { breadcrumbJsonLd } from '../../lib/categories';
 
 const title = 'Free Side Hustle Calculators & Tools';
 const description =
-  'Free browser-based side hustle calculators: gig driver real hourly wage, freelance rate calculator, 60-second hustle matcher quiz, plus regional Canadian tax tools.';
+  'Free browser-based side hustle calculators: gig driver real hourly wage, freelance rate calculator, 60-second hustle matcher quiz, and Take-Home Ticket comparisons.';
 const path = '/tools/';
 const url = `${SITE.url}${path}`;
 const crumbs = [
@@ -45,31 +45,6 @@ const globalTools = [
   },
 ];
 
-const canadaTools = [
-  {
-    badge: 'Canada · CRA',
-    title: 'Canadian Side Hustle Tax & CPP Calculator',
-    href: '/tools/side-hustle-income-calculator/',
-    desc: 'Estimate 2026 federal and provincial tax across all 13 provinces/territories, both CPP/QPP shares, and CRA mileage allowances in CAD.',
-    cta: 'Open Canada tax calculator →',
-  },
-  {
-    badge: 'Canada · CRA',
-    title: 'GST/HST $30,000 Rolling Threshold Calculator',
-    href: '/tools/gst-hst-threshold-calculator/',
-    desc: 'Check the CRA 4-quarter small-supplier rule, registration trigger date, and provincial GST/HST/QST rates.',
-    cta: 'Check your 4 quarters →',
-  },
-  {
-    badge: 'Canada · PDF',
-    title: 'Free Canadian Side Hustle Tax Checklist',
-    href: '/free-side-hustle-tax-checklist/',
-    desc: 'Printable one-page CRA checklist covering Form T2125, deductions, instalments, and filing dates.',
-    cta: 'Get the free PDF →',
-  },
-];
-
-const allTools = [...globalTools, ...canadaTools];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -80,8 +55,8 @@ const jsonLd = [
     inLanguage: 'en',
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: allTools.length,
-      itemListElement: allTools.map((t, i) => ({
+      numberOfItems: globalTools.length,
+      itemListElement: globalTools.map((t, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: t.title,
@@ -107,28 +82,9 @@ const jsonLd = [
 
   <section class="section">
     <div class="container">
-      <h2>Global Side Hustle Calculators</h2>
+      <h2>Side Hustle Calculators &amp; Tools</h2>
       <div class="card-grid cols-2" style="margin-top:1.25rem;">
         {globalTools.map((t) => (
-          <a class="card" href={t.href}>
-            <span class="badge">{t.badge}</span>
-            <h3>{t.title}</h3>
-            <p>{t.desc}</p>
-            <span class="card-link">{t.cta}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-muted">
-    <div class="container">
-      <h2>Regional Tax Tools (Canada)</h2>
-      <p class="muted" style="margin-bottom:1.25rem;">
-        Dedicated CRA-sourced calculators and printable checklists for Canadian side hustlers.
-      </p>
-      <div class="card-grid cols-3">
-        {canadaTools.map((t) => (
           <a class="card" href={t.href}>
             <span class="badge">{t.badge}</span>
             <h3>{t.title}</h3>
