@@ -47,11 +47,12 @@ const {
   </dl>
 
   <div class="sv-fit">
-    <p><strong class="sv-label-good">Best for:</strong> {bestFor}</p>
-    <p><strong class="sv-label-skip">Skip if:</strong> {skipIf}</p>
+    <p><span class="sv-icon sv-icon-good" aria-hidden="true">✓</span><strong class="sv-label-good">Best for:</strong> {bestFor}</p>
+    <p><span class="sv-icon sv-icon-skip" aria-hidden="true">✕</span><strong class="sv-label-skip">Skip if:</strong> {skipIf}</p>
   </div>
 
-  <p class="sv-top-rule">
-    <strong>#1 rule:</strong> {topRule}
-  </p>
+  <div class="sv-top-rule">
+    <span class="sv-rule-label">#1 Rule</span>
+    <p>{topRule}</p>
+  </div>
 </section>

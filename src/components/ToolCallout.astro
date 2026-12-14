@@ -52,11 +52,13 @@ if (category === 'gig-apps') {
 }
 ---
 <aside class="tool-callout" aria-label="Interactive calculator">
-  <p class="eyebrow" style="margin-bottom:0.35rem;">{rec.eyebrow}</p>
-  <p class="tool-callout-title">{rec.title}</p>
-  <p class="tool-callout-body">{rec.body}</p>
-  <div class="btn-group">
+  <div class="tool-callout-copy">
+    <p class="tool-callout-eyebrow">{rec.eyebrow}</p>
+    <p class="tool-callout-title">{rec.title}</p>
+    <p class="tool-callout-body">{rec.body}</p>
+  </div>
+  <div class="tool-callout-actions">
     <a class="btn btn-primary" href={rec.primaryHref}>{rec.primaryLabel}</a>
-    <a class="btn btn-secondary" href={rec.secondaryHref}>{rec.secondaryLabel}</a>
+    <a class="tool-callout-secondary" href={rec.secondaryHref}>{rec.secondaryLabel}</a>
   </div>
 </aside>
