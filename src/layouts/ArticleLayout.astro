@@ -104,7 +104,7 @@ const imageObject = {
 const dateModified = updatedDate || pubDate;
 
 const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -227,10 +227,13 @@ if (videoJsonLd) pageJsonLd.push(videoJsonLd);
         <p class="article-meta-line">
           <span>By <a href={AUTHOR.path}>{AUTHOR.name}</a></span>
           <span aria-hidden="true">·</span>
-          <span>
-            {updatedDate ? 'Updated ' : 'Published '}
-            <time datetime={dateModified.toISOString()}>{formatDate(dateModified)}</time>
-          </span>
+          <span>Published <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></span>
+          {updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></span>
+            </>
+          )}
         </p>
         {toc.length > 0 && (
           <details class="toc-toggle">
