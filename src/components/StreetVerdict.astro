@@ -23,15 +23,13 @@ const {
   sourcesReviewed,
 } = Astro.props;
 ---
-<section class="street-verdict" aria-label="Street Consensus Verdict">
-  <div class="sv-header">
-    <span class="sv-badge">Street Verdict</span>
-    <p class="sv-headline">{verdict}</p>
-  </div>
+<section class="street-verdict" aria-label="At a glance summary">
+  <p class="sv-kicker">At a glance</p>
+  <p class="sv-headline">{verdict}</p>
 
   <dl class="sv-metrics">
     <div>
-      <dt>Reported pay range</dt>
+      <dt>Typical pay</dt>
       <dd>{earningsRange}</dd>
     </div>
     <div>
@@ -39,31 +37,21 @@ const {
       <dd>{startupCost}</dd>
     </div>
     <div>
-      <dt>Time to first dollar</dt>
+      <dt>First dollar</dt>
       <dd>{timeToFirstDollar}</dd>
     </div>
     <div>
-      <dt>Income ceiling</dt>
+      <dt>Ceiling</dt>
       <dd>{ceiling}</dd>
     </div>
   </dl>
 
   <div class="sv-fit">
-    <div class="sv-fit-good">
-      <strong>Best for:</strong> {bestFor}
-    </div>
-    <div class="sv-fit-skip">
-      <strong>Skip if:</strong> {skipIf}
-    </div>
+    <p><strong class="sv-label-good">Best for:</strong> {bestFor}</p>
+    <p><strong class="sv-label-skip">Skip if:</strong> {skipIf}</p>
   </div>
 
   <p class="sv-top-rule">
-    <strong>#1 operator rule:</strong> {topRule}
+    <strong>#1 rule:</strong> {topRule}
   </p>
-
-  {sourcesReviewed && (
-    <p class="sv-sources">
-      <strong>Sources synthesized:</strong> {sourcesReviewed}
-    </p>
-  )}
 </section>

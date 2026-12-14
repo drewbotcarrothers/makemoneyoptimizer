@@ -14,26 +14,16 @@ interface Props {
 
 const {
   id = 'sources',
-  heading = 'Multi-Source Field Research Reviewed',
+  heading = 'Sources & Field Research',
   items,
 } = Astro.props;
-
-const distinctTypes = new Set(items.map((i) => i.platform)).size;
 ---
 <section class="community-sources" aria-labelledby={id}>
-  <div class="cs-header">
-    <h2 id={id}>{heading}</h2>
-    <span class="cs-summary">{items.length} sources · {distinctTypes} source types</span>
-  </div>
-  <p class="cs-intro">
-    Every tip, pay range, and warning in this playbook is cross-checked across multiple independent
-    sources — operator communities, official platform docs, industry telemetry, live market pricing,
-    and worker reviews — never fabricated anecdotes.
-  </p>
+  <h2 id={id}>{heading}</h2>
   <ul class="cs-list">
     {items.map((item) => (
       <li>
-        <span class={`cs-pill cs-pill-${item.platform.toLowerCase()}`}>{item.platform}</span>
+        <span class="cs-tag">{item.platform}</span>
         <a href={item.url} rel="noopener noreferrer">{item.label}</a>
         <span class="cs-takeaway"> — {item.takeaway}</span>
       </li>

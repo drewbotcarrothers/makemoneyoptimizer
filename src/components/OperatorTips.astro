@@ -16,24 +16,25 @@ interface Props {
 const {
   id = 'tips',
   heading = 'The Playbook: Proven Tips & Tricks From Real Operators',
-  intro = 'Synthesized from active practitioners across Reddit, YouTube breakdowns, trade forums, podcasts, and official docs — the specific habits that separate top earners from beginners who burn out.',
+  intro,
   tips,
 } = Astro.props;
 ---
 <section class="operator-tips" aria-labelledby={id}>
   <h2 id={id}>{heading}</h2>
-  <p class="ot-intro">{intro}</p>
+  {intro && <p class="ot-intro">{intro}</p>}
   <ol class="ot-list">
     {tips.map((tip, i) => (
-      <li class="ot-card">
-        <div class="ot-num" aria-hidden="true">{i + 1}</div>
+      <li class="ot-item">
+        <span class="ot-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <div class="ot-body">
           <h3>{tip.title}</h3>
           <p>{tip.detail}</p>
-          <div class="ot-meta">
-            {tip.impact && <span class="ot-impact">{tip.impact}</span>}
-            <span class="ot-source">{tip.source}</span>
-          </div>
+          <p class="ot-meta-line">
+            {tip.impact && <strong class="ot-impact-text">{tip.impact}</strong>}
+            {tip.impact && <span aria-hidden="true"> · </span>}
+            <span>{tip.source}</span>
+          </p>
         </div>
       </li>
     ))}
