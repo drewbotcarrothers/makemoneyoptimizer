@@ -475,6 +475,30 @@ export const AFFILIATE_PROGRAMS = {
     href: 'https://www.airbnb.com/host/co-hosts',
     approved: false,
   },
+  notion: {
+    name: 'Notion',
+    /** TODO-AFFILIATE: apply via Notion Affiliate Partner program (50% recurring for 12 mo). */
+    href: 'https://www.notion.com/',
+    approved: false,
+  },
+  '1password': {
+    name: '1Password',
+    /** TODO-AFFILIATE: apply via 1Password Impact/CJ affiliate program. */
+    href: 'https://1password.com/',
+    approved: false,
+  },
+  loom: {
+    name: 'Loom',
+    /** Async screen & webcam video pitching — plain outbound link. */
+    href: 'https://www.loom.com/',
+    approved: false,
+  },
+  toggl: {
+    name: 'Toggl Track',
+    /** Time tracking for VA hour-block retainers — plain outbound link. */
+    href: 'https://toggl.com/track/',
+    approved: false,
+  },
 } as const;
 
 export type AffiliateProgram = keyof typeof AFFILIATE_PROGRAMS;

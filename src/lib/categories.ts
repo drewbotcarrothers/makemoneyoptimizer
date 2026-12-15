@@ -37,7 +37,12 @@ export const CATEGORIES: readonly Category[] = [
       'DoorDash, Uber Eats, Instacart, rideshare, Amazon Flex, Spark, TaskRabbit, and Rover playbooks built from real driver & gig-worker consensus.',
     intro:
       'Gig and delivery apps are the fastest way to turn spare hours into cash — because demand already lives on the app. The catch is that screen pay rarely equals real take-home pay. These field playbooks synthesize the exact offer filters, peak-hour schedules, multi-apping rules, and traps active drivers report across Reddit, YouTube, and gig telemetry.',
-    popular: ['doordash-side-hustle', 'uber-eats-vs-doordash-vs-skip-canada'],
+    popular: [
+      'doordash-side-hustle',
+      'uber-eats-side-hustle',
+      'instacart-shopper-side-hustle',
+      'uber-eats-vs-doordash-vs-skip-canada',
+    ],
   },
   {
     slug: 'local-services',
@@ -49,6 +54,7 @@ export const CATEGORIES: readonly Category[] = [
       'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
       'house-cleaning-side-hustle',
+      'lawn-care-side-hustle',
       'dog-walking-side-hustle',
       'snow-removal-side-hustle-canada',
       'best-winter-side-hustles-canada',
@@ -62,7 +68,7 @@ export const CATEGORIES: readonly Category[] = [
       'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, and web design from anywhere.',
     intro:
       'Online freelancing turns a marketable skill into remote, location-independent income with near-zero startup cost. Our playbooks cut past generic portfolio advice to show how active freelancers actually land recurring retainers, avoid race-to-the-bottom marketplaces, and price profitably.',
-    popular: ['freelance-bookkeeping-side-hustle'],
+    popular: ['freelance-bookkeeping-side-hustle', 'virtual-assistant-side-hustle'],
   },
   {
     slug: 'reselling-ecommerce',
@@ -72,7 +78,7 @@ export const CATEGORIES: readonly Category[] = [
       'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, and Etsy handmade.',
     intro:
       'Reselling turns underpriced local goods, thrift finds, and niche products into fast cash flow. These playbooks consolidate real reseller wisdom on fast-selling categories, sourcing alerts, photo & listing hacks, and the platform ban or return traps to avoid.',
-    popular: ['facebook-marketplace-flipping'],
+    popular: ['facebook-marketplace-flipping', 'ebay-reselling-side-hustle'],
   },
   {
     slug: 'digital-products',

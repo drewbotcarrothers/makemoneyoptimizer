@@ -57,6 +57,11 @@ Every playbook belongs to one of 9 global categories:
 - Local SEO & Google Business Profile Field Playbook: https://makemoneyoptimizer.com/side-hustles/local-seo-side-hustle/
 - AI & Workflow Automation Field Playbook: https://makemoneyoptimizer.com/side-hustles/ai-automation-side-hustle/
 - Airbnb Co-Hosting Field Playbook: https://makemoneyoptimizer.com/side-hustles/airbnb-cohosting-side-hustle/
+- Uber Eats Driver Field Playbook: https://makemoneyoptimizer.com/side-hustles/uber-eats-side-hustle/
+- Instacart Shopper Field Playbook: https://makemoneyoptimizer.com/side-hustles/instacart-shopper-side-hustle/
+- eBay Reselling Field Playbook: https://makemoneyoptimizer.com/side-hustles/ebay-reselling-side-hustle/
+- Lawn Care Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/lawn-care-side-hustle/
+- Virtual Assistant Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/virtual-assistant-side-hustle/
 
 ## Machine-readable feeds
 
