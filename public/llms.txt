@@ -62,6 +62,11 @@ Every playbook belongs to one of 9 global categories:
 - eBay Reselling Field Playbook: https://makemoneyoptimizer.com/side-hustles/ebay-reselling-side-hustle/
 - Lawn Care Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/lawn-care-side-hustle/
 - Virtual Assistant Side Hustle Field Playbook: https://makemoneyoptimizer.com/side-hustles/virtual-assistant-side-hustle/
+- Amazon KDP Self-Publishing Field Playbook: https://makemoneyoptimizer.com/side-hustles/amazon-kdp-side-hustle/
+- Amazon Influencer Onsite Videos Field Playbook: https://makemoneyoptimizer.com/side-hustles/amazon-influencer-side-hustle/
+- Social Media Management Field Playbook: https://makemoneyoptimizer.com/side-hustles/social-media-manager-side-hustle/
+- AI Data Annotation & Model Training Field Playbook: https://makemoneyoptimizer.com/side-hustles/ai-data-annotation-side-hustle/
+- Mobile Car Detailing Field Playbook: https://makemoneyoptimizer.com/side-hustles/car-detailing-side-hustle/
 
 ## Machine-readable feeds
 

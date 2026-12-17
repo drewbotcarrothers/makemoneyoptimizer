@@ -54,6 +54,7 @@ export const CATEGORIES: readonly Category[] = [
       'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
       'house-cleaning-side-hustle',
+      'car-detailing-side-hustle',
       'lawn-care-side-hustle',
       'dog-walking-side-hustle',
       'snow-removal-side-hustle-canada',
@@ -88,7 +89,7 @@ export const CATEGORIES: readonly Category[] = [
       'Etsy digital printables, Notion templates, spreadsheet toolkits, Amazon KDP, mini-courses, Canva kits, and craft patterns you build once.',
     intro:
       'Digital products trade upfront creation and niche research for high margins and zero shipping. Because generic templates are now flooded, our playbooks focus on what active sellers report actually converts: boring utility niches, high-AOV bundles, and organic traffic loops.',
-    popular: ['etsy-digital-products'],
+    popular: ['etsy-digital-products', 'amazon-kdp-side-hustle'],
   },
   {
     slug: 'content-creators',
@@ -98,7 +99,11 @@ export const CATEGORIES: readonly Category[] = [
       'UGC for brands, YouTube channels, faceless YouTube, Amazon Influencer videos, TikTok Shop affiliate, newsletters, and SEO blogging.',
     intro:
       'Creator side hustles take longer to build than gig or service work, but carry the highest long-term upside. These playbooks synthesize what active creators say actually drives views, brand deals, and affiliate revenue without buying overpriced guru courses.',
-    popular: ['ugc-creator-side-hustle', 'seo-blogging-side-hustle-canada'],
+    popular: [
+      'ugc-creator-side-hustle',
+      'amazon-influencer-side-hustle',
+      'seo-blogging-side-hustle-canada',
+    ],
   },
   {
     slug: 'marketing-sales',
@@ -108,7 +113,7 @@ export const CATEGORIES: readonly Category[] = [
       'Social media management, local SEO, Google Business Profile optimization, paid ads, email retention retainers, affiliate marketing, and remote sales.',
     intro:
       'Small businesses gladly pay monthly retainers to anyone who reliably brings them leads or customers. These playbooks break down real client-acquisition angles, service deliverables, pricing tiers, and churn traps shared by solo marketers.',
-    popular: ['local-seo-side-hustle'],
+    popular: ['local-seo-side-hustle', 'social-media-manager-side-hustle'],
   },
   {
     slug: 'tech-ai',
@@ -118,7 +123,7 @@ export const CATEGORIES: readonly Category[] = [
       'AI workflow automation (Zapier, Make, n8n), AI data annotation, paid research studies (Prolific, UserTesting), website care plans, micro-SaaS, and 3D printing.',
     intro:
       'Turn technical workflows, AI training platforms, and small software tools into flexible remote side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
-    popular: ['ai-automation-side-hustle'],
+    popular: ['ai-automation-side-hustle', 'ai-data-annotation-side-hustle'],
   },
   {
     slug: 'asset-rentals',

@@ -499,6 +499,30 @@ export const AFFILIATE_PROGRAMS = {
     href: 'https://toggl.com/track/',
     approved: false,
   },
+  'publisher-rocket': {
+    name: 'Publisher Rocket',
+    /** TODO-AFFILIATE: apply via Kindlepreneur / Publisher Rocket affiliate program (50% commission). */
+    href: 'https://publisherrocket.com/',
+    approved: false,
+  },
+  atticus: {
+    name: 'Atticus',
+    /** TODO-AFFILIATE: apply via Kindlepreneur / Atticus affiliate program (50% commission). */
+    href: 'https://www.atticus.io/',
+    approved: false,
+  },
+  metricool: {
+    name: 'Metricool',
+    /** TODO-AFFILIATE: apply via Metricool Partner/Affiliate program (recurring commission). */
+    href: 'https://metricool.com/',
+    approved: false,
+  },
+  insureon: {
+    name: 'Insureon',
+    /** TODO-AFFILIATE: apply via Insureon / Impact small-business insurance affiliate program. */
+    href: 'https://www.insureon.com/auto-services-business-insurance/car-detailing-wash',
+    approved: false,
+  },
 } as const;
 
 export type AffiliateProgram = keyof typeof AFFILIATE_PROGRAMS;
