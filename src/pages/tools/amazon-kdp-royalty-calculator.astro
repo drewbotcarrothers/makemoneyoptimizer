@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+
+const title = 'Amazon KDP Royalty & Print Cost Calculator (2026–2027)';
+const description =
+  'Calculate exact Amazon KDP eBook (new July 2026 $12.99 70% cap), paperback ($9.99 50%/60% print royalty cliff), and hardcover royalties plus monthly net profit after ads.';
+const path = '/tools/amazon-kdp-royalty-calculator/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Amazon KDP royalty calculator', href: path },
+];
+const embedSnippet = `<iframe title="Amazon KDP Royalty & Print Cost Calculator" src="${url}?embed=1" style="width:100%;max-width:760px;height:1000px;border:1px solid #e2e8f0;border-radius:12px;"></iframe>
+<p>Calculator by <a href="${url}">Make Money Optimizer</a>.</p>`;
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: title,
+  description,
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  inLanguage: 'en',
+  provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tool-kdp-royalty.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
+  <header class="page-hero">
+    <div class="container-narrow">
+      <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="eyebrow">Updated for July 2026 KDP rules</p>
+      <h1>Amazon KDP Royalty &amp; Print Cost Calculator</h1>
+      <p class="lead">
+        Model exact per-copy royalties under Amazon's July 2026 <strong>$12.99 70% eBook cap</strong>{' '}
+        and the <strong>$9.99 paperback royalty cliff</strong> (50% vs. 60%), plus monthly ad
+        break-even math.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-layout">
+        <form id="kdp-calc" class="calc-form" autocomplete="off">
+          <div class="field-grid">
+            <label>
+              <span>Book format</span>
+              <select name="format">
+                <option value="paperback" selected>Paperback (50% under $9.99 · 60% at $9.99+)</option>
+                <option value="ebook">Kindle eBook (70% at $2.99–$12.99 · 35% outside)</option>
+                <option value="hardcover">Hardcover (50% under $9.99 · 60% at $9.99+)</option>
+              </select>
+            </label>
+            <label>
+              <span>List price (USD — Amazon.com)</span>
+              <input name="listPrice" type="number" inputmode="decimal" min="0.99" step="0.5" value="12.99" required />
+              <span class="form-hint" id="price-hint">Try $9.95 vs. $9.99 on paperbacks to see the 50%/60% cliff.</span>
+            </label>
+            <label id="ink-wrap">
+              <span>Interior ink &amp; paper type</span>
+              <select name="inkType">
+                <option value="bw" selected>Black &amp; White (Standard)</option>
+                <option value="std-color">Standard Color (72+ pages)</option>
+                <option value="prem-color">Premium Color</option>
+              </select>
+            </label>
+            <label id="pages-wrap">
+              <span>Page count</span>
+              <input name="pages" type="number" inputmode="numeric" min="24" max="828" step="10" value="160" />
+              <span class="form-hint">Standard paperback: 24–828 pages (hardcover: 75–550).</span>
+            </label>
+            <label id="mb-wrap" hidden>
+              <span>eBook file size (MB)</span>
+              <input name="fileMb" type="number" inputmode="decimal" min="0.1" max="50" step="0.5" value="2.5" />
+              <span class="form-hint">Amazon deducts $0.15/MB delivery fee on the 70% eBook tier.</span>
+            </label>
+            <label>
+              <span>Estimated monthly copies sold</span>
+              <input name="monthlyCopies" type="number" inputmode="numeric" min="1" step="5" value="60" />
+            </label>
+            <label>
+              <span>Monthly Amazon Ads spend (USD)</span>
+              <input name="adSpend" type="number" inputmode="decimal" min="0" step="10" value="75" />
+              <span class="form-hint">Enter $0 for organic-only estimates.</span>
+            </label>
+          </div>
+          <p class="form-hint calc-example">
+            Runs 100% locally in your browser using Amazon.com KDP US 2026 standard trim-size print cost formulas.
+          </p>
+        </form>
+
+        <div id="kdp-results" class="calc-results" aria-live="polite">
+          <p class="result-kicker">Royalty Per Copy Sold</p>
+          <p class="result-figure" data-out="royaltyPerCopy">—</p>
+          <p class="result-sub" data-out="tierSummary"></p>
+
+          <dl class="result-lines">
+            <div><dt>Applied KDP royalty tier</dt><dd data-out="tierPct">—</dd></div>
+            <div><dt>Gross royalty share</dt><dd data-out="grossShare">—</dd></div>
+            <div><dt id="cost-label">Printing cost per copy</dt><dd data-out="unitCost">—</dd></div>
+            <div><dt>Minimum allowed list price</dt><dd data-out="minPrice">—</dd></div>
+            <div><dt>Monthly gross royalties</dt><dd data-out="monthlyGross">—</dd></div>
+            <div><dt>Monthly Amazon Ads spend</dt><dd data-out="monthlyAds">—</dd></div>
+            <div><dt><strong>Estimated monthly net profit</strong></dt><dd data-out="monthlyNet">—</dd></div>
+            <div><dt>Max break-even CPC (at 10% CVR)</dt><dd data-out="maxCpc">—</dd></div>
+          </dl>
+
+          <p class="result-alert" id="kdp-alert" hidden></p>
+          <p class="result-note">
+            US Amazon.com estimate for standard trim sizes (6×9 or smaller). Large trim sizes and non-US marketplaces vary slightly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted no-embed">
+    <div class="container-narrow prose">
+      <h2>Two 2026 Amazon KDP pricing rules every publisher must know</h2>
+      <p>
+        First, on <strong>paperbacks and hardcovers</strong>, Amazon pays <strong>60% minus print cost</strong>{' '}
+        only at <strong>$9.99 or higher</strong> on Amazon.com — dropping to <strong>50%</strong> at $9.98
+        or below. Raising a 160-page paperback by 4 cents from $9.95 to $9.99 immediately increases
+        your take-home royalty by roughly $1.00 per copy.
+      </p>
+      <p>
+        Second, effective <strong>July 7, 2026</strong>, Amazon expanded the <strong>70% Kindle eBook band</strong>{' '}
+        from $2.99–$9.99 up to <strong>$2.99–$12.99</strong> (opt-in for existing books priced above $9.99),
+        making 3-book box sets and comprehensive non-fiction guides dramatically more profitable.
+      </p>
+      <ul>
+        <li>Read the <a href="/side-hustles/amazon-kdp-side-hustle/">Amazon KDP Self-Publishing Field Playbook (2026)</a></li>
+        <li>Compare with <a href="/side-hustles/etsy-digital-products/">Etsy Digital Products &amp; Printables</a></li>
+        <li>Compare marketplace fees in our <a href="/tools/reseller-profit-calculator/">eBay &amp; Etsy Reseller Profit Calculator</a></li>
+      </ul>
+
+      <h2>Embed this calculator</h2>
+      <label class="embed-label" for="kdp-embed-snippet">Embed code</label>
+      <textarea id="kdp-embed-snippet" class="embed-snippet" rows="3" readonly>{embedSnippet}</textarea>
+      <button id="kdp-embed-copy" type="button" class="btn btn-secondary">Copy embed code</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#kdp-calc');
+  const results = document.querySelector<HTMLElement>('#kdp-results');
+  const alertEl = document.querySelector<HTMLElement>('#kdp-alert');
+  const inkWrap = document.querySelector<HTMLElement>('#ink-wrap');
+  const pagesWrap = document.querySelector<HTMLElement>('#pages-wrap');
+  const mbWrap = document.querySelector<HTMLElement>('#mb-wrap');
+  const costLabel = document.querySelector<HTMLElement>('#cost-label');
+  const priceHint = document.querySelector<HTMLElement>('#price-hint');
+
+  if (form && results) {
+    const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+    const setText = (key: string, val: string) => {
+      const el = results.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = val;
+    };
+
+    function calcPrintCost(format: string, inkType: string, pages: number): number {
+      if (format === 'hardcover') {
+        const p = Math.max(75, Math.min(550, pages));
+        if (inkType === 'prem-color') return 5.65 + p * 0.065;
+        return 5.65 + p * 0.012;
+      }
+      // Standard paperback (US Amazon.com standard trim)
+      const p = Math.max(24, Math.min(828, pages));
+      if (inkType === 'bw') {
+        return p <= 108 ? 2.30 : 1.00 + p * 0.012;
+      }
+      if (inkType === 'std-color') {
+        const scPages = Math.max(72, p);
+        return 1.00 + scPages * 0.0255;
+      }
+      // Premium color
+      return p <= 40 ? 3.60 : 1.00 + p * 0.065;
+    }
+
+    function render() {
+      const fd = new FormData(form!);
+      const format = String(fd.get('format') || 'paperback');
+      const listPrice = Math.max(0.99, Number(fd.get('listPrice')) || 0.99);
+      const inkType = String(fd.get('inkType') || 'bw');
+      const pages = Math.max(24, Math.min(828, Number(fd.get('pages')) || 160));
+      const fileMb = Math.max(0.1, Number(fd.get('fileMb')) || 1);
+      const monthlyCopies = Math.max(0, Number(fd.get('monthlyCopies')) || 0);
+      const adSpend = Math.max(0, Number(fd.get('adSpend')) || 0);
+
+      const isEbook = format === 'ebook';
+      if (inkWrap) inkWrap.hidden = isEbook;
+      if (pagesWrap) pagesWrap.hidden = isEbook;
+      if (mbWrap) mbWrap.hidden = !isEbook;
+      if (costLabel) costLabel.textContent = isEbook ? 'File delivery fee ($0.15/MB on 70%)' : 'Printing cost per copy';
+      if (priceHint) {
+        priceHint.textContent = isEbook
+          ? '70% eBook royalty applies from $2.99 to $12.99 (updated July 7, 2026).'
+          : 'Try $9.95 vs. $9.99 on print books to see the 50%/60% royalty cliff.';
+      }
+
+      let tierRate = 0.60;
+      let unitCost = 0;
+      let minPrice = 0.99;
+      let alertMsg = '';
+
+      if (isEbook) {
+        const eligible70 = listPrice >= 2.99 && listPrice <= 12.99;
+        tierRate = eligible70 ? 0.70 : 0.35;
+        unitCost = eligible70 ? fileMb * 0.15 : 0;
+        minPrice = 0.99;
+        if (listPrice > 9.99 && listPrice <= 12.99) {
+          alertMsg = 'July 7, 2026 update: eBooks priced $10.00–$12.99 now earn 70% royalty (previously 35%). For older books, manually flip the 70% option in KDP Bookshelf.';
+        } else if (listPrice > 12.99) {
+          alertMsg = `Pricing above $12.99 drops eBook royalties from 70% to 35% (${fmt.format(listPrice * 0.35)} vs. ${fmt.format(12.99 * 0.70 - fileMb * 0.15)} at $12.99).`;
+        }
+      } else {
+        unitCost = calcPrintCost(format, inkType, pages);
+        tierRate = listPrice >= 9.99 ? 0.60 : 0.50;
+        minPrice = Math.ceil((unitCost / tierRate) * 100) / 100;
+
+        if (listPrice >= 7.50 && listPrice < 9.99) {
+          const currentRoy = Math.max(0, listPrice * 0.50 - unitCost);
+          const at999Roy = Math.max(0, 9.99 * 0.60 - unitCost);
+          const diff = at999Roy - currentRoy;
+          alertMsg = `$9.99 Royalty Cliff Alert: At ${fmt.format(listPrice)}, Amazon pays 50% (${fmt.format(currentRoy)}/copy). Raising to $9.99 unlocks 60% (${fmt.format(at999Roy)}/copy — +${fmt.format(diff)} more per book!).`;
+        } else if (listPrice < minPrice) {
+          alertMsg = `List price is below KDP's minimum price (${fmt.format(minPrice)}) required to cover the ${fmt.format(unitCost)} printing cost.`;
+        }
+      }
+
+      const grossShare = listPrice * tierRate;
+      const royaltyPerCopy = Math.max(0, grossShare - unitCost);
+      const monthlyGross = royaltyPerCopy * monthlyCopies;
+      const monthlyNet = monthlyGross - adSpend;
+      const maxCpc = royaltyPerCopy * 0.10; // assuming 10% click-to-buy conversion
+
+      setText('royaltyPerCopy', fmt.format(royaltyPerCopy));
+      setText(
+        'tierSummary',
+        `${Math.round(tierRate * 100)}% KDP tier · ${fmt.format(monthlyGross)}/mo gross on ${monthlyCopies} copies`,
+      );
+      setText('tierPct', `${Math.round(tierRate * 100)}%`);
+      setText('grossShare', fmt.format(grossShare));
+      setText('unitCost', `-${fmt.format(unitCost)}`);
+      setText('minPrice', fmt.format(minPrice));
+      setText('monthlyGross', fmt.format(monthlyGross));
+      setText('monthlyAds', adSpend > 0 ? `-${fmt.format(adSpend)}` : fmt.format(0));
+      setText('monthlyNet', fmt.format(monthlyNet));
+      setText('maxCpc', `${fmt.format(maxCpc)}/click`);
+
+      if (alertEl) {
+        if (alertMsg) {
+          alertEl.hidden = false;
+          alertEl.textContent = alertMsg;
+        } else {
+          alertEl.hidden = true;
+        }
+      }
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+
+  const copyBtn = document.querySelector<HTMLButtonElement>('#kdp-embed-copy');
+  const snippet = document.querySelector<HTMLTextAreaElement>('#kdp-embed-snippet');
+  copyBtn?.addEventListener('click', async () => {
+    if (!snippet) return;
+    snippet.select();
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      copyBtn.textContent = 'Copied';
+    } catch {
+      copyBtn.textContent = 'Select and copy above';
+    }
+  });
+</script>
+
+<style>
+  .calc-layout { display: grid; gap: var(--space-6); }
+  @media (min-width: 960px) {
+    .calc-layout { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); align-items: start; }
+    .calc-results { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  }
+  .field-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) {
+    .field-grid { grid-template-columns: 1fr 1fr; }
+    .field-wide { grid-column: 1 / -1; }
+  }
+  .calc-form label { display: grid; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); }
+  .calc-form input, .calc-form select, .embed-snippet {
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink);
+  }
+  .calc-results { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+  .result-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-800); text-transform: uppercase; letter-spacing: 0.04em; }
+  .result-figure { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1.1; color: var(--color-ink); }
+  .result-sub, .result-note { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  .result-lines { margin: var(--space-4) 0; }
+  .result-lines div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 0.45rem 0; border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .result-lines dt { color: var(--color-ink-muted); }
+  .result-lines dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .result-alert {
+    margin: var(--space-3) 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-md);
+    background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; font-size: var(--text-sm); font-weight: 500;
+  }
+  .embed-snippet { width: 100%; margin: var(--space-2) 0 var(--space-3); }
+  .embed-label { font-weight: 700; }
+</style>

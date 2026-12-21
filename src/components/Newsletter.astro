@@ -1,10 +1,10 @@
 ---
-import { AUTHOR, NEWSLETTER_FORM_ACTION } from '../lib/site';
+import { AUTHOR, NEWSLETTER_EMAIL_FIELD, NEWSLETTER_FORM_ACTION } from '../lib/site';
 
 interface Props {
   heading?: string;
 }
-const { heading = 'Run your real take-home numbers first' } = Astro.props;
+const { heading = 'Get 1 street-tested side hustle playbook each week' } = Astro.props;
 const liveForm = Boolean(NEWSLETTER_FORM_ACTION);
 ---
 <section class="newsletter" aria-labelledby="newsletter-heading">
@@ -12,33 +12,33 @@ const liveForm = Boolean(NEWSLETTER_FORM_ACTION);
   {liveForm ? (
     <>
       <p>
-        Weekly street-tested side hustle playbooks distilled from real operator threads and YouTube
-        breakdowns. No hype, no get-rich pitches.
+        Real net pay math, 2026–2027 platform fee updates, and operator tips distilled from Reddit,
+        YouTube breakdowns, and official docs. Zero fluff, zero get-rich pitches.
       </p>
       <form class="newsletter-form" action={NEWSLETTER_FORM_ACTION} method="post">
         <label class="sr-only" for="newsletter-email">Email address</label>
         <input
           id="newsletter-email"
           type="email"
-          name="email"
+          name={NEWSLETTER_EMAIL_FIELD}
           placeholder="you@example.com"
           autocomplete="email"
           required
         />
-        <button type="submit">Get playbooks</button>
+        <button type="submit">Send me playbooks</button>
       </form>
-      <p class="newsletter-note">Unsubscribe any time. Zero spam.</p>
+      <p class="newsletter-note">Free weekly Field Playbook digest. Unsubscribe in one click.</p>
     </>
   ) : (
     <>
       <p>
         Screen pay is never what you keep. Match a side hustle to your weekly schedule, calculate your
-        real gig hourly pay after gas and wear, or set a profitable freelance rate — all free in your browser.
+        real gig hourly pay, or audit eBay, Etsy, and Amazon KDP margins — all free in your browser.
       </p>
       <div class="btn-group" style="margin-top:1rem;">
         <a class="btn btn-primary" href="/tools/side-hustle-matcher/">60-second hustle matcher</a>
-        <a class="btn btn-secondary" href="/tools/gig-driver-wage-calculator/">Gig real hourly wage calculator</a>
-        <a class="btn btn-secondary" href="/tools/freelance-rate-calculator/">Freelance rate calculator</a>
+        <a class="btn btn-secondary" href="/tools/reseller-profit-calculator/">eBay &amp; Etsy profit calculator</a>
+        <a class="btn btn-secondary" href="/tools/amazon-kdp-royalty-calculator/">KDP royalty calculator</a>
       </div>
       <p class="newsletter-note">
         Want new playbooks as they drop? Follow{' '}

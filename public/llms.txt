@@ -30,6 +30,8 @@ Primary formats: Global Field Playbooks (MDX) and interactive browser calculator
 - 60-Second Side Hustle Matcher Quiz: https://makemoneyoptimizer.com/tools/side-hustle-matcher/
 - Gig Driver Real Hourly Wage Calculator (USD/CAD/GBP/AUD/EUR, miles/km): https://makemoneyoptimizer.com/tools/gig-driver-wage-calculator/
 - Freelance Hourly Rate Calculator (USD/CAD/GBP/AUD/EUR): https://makemoneyoptimizer.com/tools/freelance-rate-calculator/
+- eBay, Etsy & Marketplace Reseller Profit Calculator (2026–2027): https://makemoneyoptimizer.com/tools/reseller-profit-calculator/
+- Amazon KDP Royalty & Print Cost Calculator (July 2026 Rules): https://makemoneyoptimizer.com/tools/amazon-kdp-royalty-calculator/
 
 ## Global Categories
 

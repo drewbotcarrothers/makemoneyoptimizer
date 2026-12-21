@@ -14,8 +14,11 @@ export const SITE = {
 /** When false, AdSlot renders nothing (no placeholder boxes or reserved space). Flip to true to restore placements. */
 export const ADS_ENABLED = false;
 
-/** Paste a live Kit, Beehiiv, or Buttondown form POST URL here to activate inline email signup across the site. */
+/** Paste a live Kit (ConvertKit), Beehiiv, or Buttondown form POST URL here to activate inline email signup across the site. */
 export const NEWSLETTER_FORM_ACTION = '';
+
+/** Input field name expected by your email provider: 'email_address' for Kit (ConvertKit), 'email' for Beehiiv/Buttondown/Formspree. */
+export const NEWSLETTER_EMAIL_FIELD = 'email_address';
 
 /** Paste a live Formspree / Tally endpoint here to activate the contact form on /contact/. */
 export const CONTACT_FORM_ACTION = '';

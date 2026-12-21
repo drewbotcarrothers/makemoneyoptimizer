@@ -581,6 +581,22 @@ def main():
             "PERSONALIZED MATCH",
         ),
         (
+            os.path.join(OG_DIR, "tool-reseller-profit.png"),
+            "Free Calculator",
+            "eBay, Etsy & Reseller Profit Calculator",
+            "Model true net profit after eBay 13.6% fees on shipping and tax, Promoted Listings, Etsy Offsite Ads, and COGS.",
+            CATEGORY_META["reselling-ecommerce"],
+            "2026 FEE SCHEDULES",
+        ),
+        (
+            os.path.join(OG_DIR, "tool-kdp-royalty.png"),
+            "Free Calculator",
+            "Amazon KDP Royalty & Print Cost Calculator",
+            "Updated for Amazon's July 2026 $12.99 70% eBook cap and the $9.99 50%/60% paperback print cliff.",
+            CATEGORY_META["digital-products"],
+            "JULY 2026 KDP RULES",
+        ),
+        (
             os.path.join(OG_DIR, "take-home-ticket.png"),
             "Real Net Pay",
             "The Take-Home Ticket: Hustles Compared",

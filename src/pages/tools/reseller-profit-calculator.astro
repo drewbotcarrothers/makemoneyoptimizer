@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../lib/site';
+import { breadcrumbJsonLd } from '../../lib/categories';
+
+const title = 'eBay, Etsy & Marketplace Reseller Profit Calculator (2026–2027)';
+const description =
+  'Calculate true net profit, effective fees, and real hourly wage on eBay (13.6% + shipping + tax + Promoted Listings), Etsy (incl. Offsite Ads), Facebook Marketplace, and Poshmark.';
+const path = '/tools/reseller-profit-calculator/';
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tools', href: '/tools/' },
+  { name: 'Reseller profit calculator', href: path },
+];
+const embedSnippet = `<iframe title="eBay, Etsy & Marketplace Reseller Profit Calculator" src="${url}?embed=1" style="width:100%;max-width:760px;height:1020px;border:1px solid #e2e8f0;border-radius:12px;"></iframe>
+<p>Calculator by <a href="${url}">Make Money Optimizer</a>.</p>`;
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: title,
+  description,
+  url,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  inLanguage: 'en',
+  provider: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/tool-reseller-profit.png"
+  jsonLd={[pageJsonLd, breadcrumbJsonLd(crumbs, SITE.url)]}
+>
+  <header class="page-hero">
+    <div class="container-narrow">
+      <div class="no-embed"><Breadcrumbs crumbs={crumbs} /></div>
+      <p class="eyebrow">Free 2026–2027 seller fee tool</p>
+      <h1>eBay, Etsy &amp; Reseller Profit Calculator</h1>
+      <p class="lead">
+        See what you actually keep after marketplace fees on shipping &amp; sales tax, Promoted
+        Listings ad creep, Etsy Offsite Ads, postage, COGS, and your own time.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-layout">
+        <form id="reseller-calc" class="calc-form" autocomplete="off">
+          <div class="field-grid">
+            <label>
+              <span>Platform</span>
+              <select name="platform">
+                <option value="ebay" selected>eBay (Standard 13.6% + $0.40)</option>
+                <option value="ebay-store">eBay Basic Store (~12.7% + $0.40)</option>
+                <option value="etsy">Etsy (6.5% + 3% + $0.45)</option>
+                <option value="poshmark">Poshmark (20% or $2.95 flat)</option>
+                <option value="fb-local">Facebook Marketplace (Local Cash — 0%)</option>
+                <option value="fb-shipped">Facebook Marketplace (Shipped — 10%)</option>
+              </select>
+            </label>
+            <label>
+              <span>Currency</span>
+              <select name="currency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </label>
+            <label>
+              <span>Item sale price</span>
+              <input name="salePrice" type="number" inputmode="decimal" min="0" step="1" value="65" required />
+            </label>
+            <label>
+              <span>Cost of goods (COGS)</span>
+              <input name="cogs" type="number" inputmode="decimal" min="0" step="0.5" value="12" />
+              <span class="form-hint">What you paid at the thrift store, garage sale, or supplier.</span>
+            </label>
+            <label>
+              <span>Shipping charged to buyer</span>
+              <input name="buyerShipping" type="number" inputmode="decimal" min="0" step="0.5" value="9.95" />
+              <span class="form-hint">Enter $0 if offering free shipping.</span>
+            </label>
+            <label>
+              <span>Your actual shipping label cost</span>
+              <input name="labelCost" type="number" inputmode="decimal" min="0" step="0.5" value="8.40" />
+              <span class="form-hint">Pirate Ship / eBay discounted label cost.</span>
+            </label>
+            <label>
+              <span>Buyer sales tax / VAT (%)</span>
+              <input name="salesTax" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="7" />
+              <span class="form-hint">eBay charges its 13.6% FVF on item + shipping + sales tax.</span>
+            </label>
+            <label>
+              <span>Packaging &amp; supplies cost</span>
+              <input name="supplies" type="number" inputmode="decimal" min="0" step="0.25" value="0.75" />
+              <span class="form-hint">Poly mailer, box, bubble wrap, thermal label.</span>
+            </label>
+            <label id="ad-rate-wrap">
+              <span>Promoted Listings / Offsite Ads (%)</span>
+              <input name="adRate" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="2" />
+              <span class="form-hint" id="ad-rate-hint">eBay vets cap Promoted Listings at 0%–2% (not 12% suggested).</span>
+            </label>
+            <label>
+              <span>Total time spent (minutes)</span>
+              <input name="minutes" type="number" inputmode="decimal" min="1" step="5" value="25" />
+              <span class="form-hint">Sourcing, cleaning, photos, listing, packing &amp; drop-off.</span>
+            </label>
+            <label class="field-wide check-row" id="trp-wrap">
+              <input name="topRatedPlus" type="checkbox" />
+              <span>eBay Top Rated Plus seller (10% discount on Final Value Fee)</span>
+            </label>
+          </div>
+          <p class="form-hint calc-example">
+            Runs 100% locally in your browser. Fee schedules reflect verified late-2026 US marketplace rates.
+          </p>
+        </form>
+
+        <div id="reseller-results" class="calc-results" aria-live="polite">
+          <p class="result-kicker">True Net Profit</p>
+          <p class="result-figure" data-out="netProfit">—</p>
+          <p class="result-sub" data-out="summaryLine"></p>
+
+          <dl class="result-lines">
+            <div><dt>Total collected (incl. buyer shipping)</dt><dd data-out="grossCollected">—</dd></div>
+            <div><dt>Fee basis (incl. buyer tax on eBay)</dt><dd data-out="feeBasis">—</dd></div>
+            <div><dt>Marketplace &amp; payment fees</dt><dd data-out="platformFees">—</dd></div>
+            <div><dt>Promoted / Offsite ad fees</dt><dd data-out="adFees">—</dd></div>
+            <div><dt>Actual postage + supplies</dt><dd data-out="shipTotal">—</dd></div>
+            <div><dt>Cost of goods (COGS)</dt><dd data-out="cogsOut">—</dd></div>
+            <div><dt>Effective fee % of sale price</dt><dd data-out="effectiveFeePct">—</dd></div>
+            <div><dt><strong>Real hourly wage</strong></dt><dd data-out="hourlyWage">—</dd></div>
+          </dl>
+
+          <p class="result-alert" id="reseller-alert" hidden></p>
+          <p class="result-note">
+            Estimate only. Verify exact category FVF exceptions (guitars, media, bullion) in your seller dashboard.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted no-embed">
+    <div class="container-narrow prose">
+      <h2>Why real reseller fees are higher than the headline rate</h2>
+      <p>
+        Most new sellers calculate eBay fees as <code>13.6% × item price</code> — and get blindsided
+        by payout statements. eBay calculates its Final Value Fee AND Promoted Listings ad fee on
+        the <strong>total transaction including buyer-paid shipping and sales tax</strong>, turning
+        13.6% into <strong>15%–17%+</strong> of your sale price before ads. On Etsy, Offsite Ads
+        add an extra 12%–15% on attributed clicks.
+      </p>
+      <ul>
+        <li>Read the <a href="/side-hustles/ebay-reselling-side-hustle/">eBay Reselling &amp; Thrift Flipping Field Playbook</a></li>
+        <li>Read the <a href="/side-hustles/etsy-digital-products/">Etsy Digital Products Field Playbook</a></li>
+        <li>Read the <a href="/side-hustles/facebook-marketplace-flipping/">Facebook Marketplace Flipping Field Playbook</a></li>
+      </ul>
+
+      <h2>Embed this calculator</h2>
+      <label class="embed-label" for="reseller-embed-snippet">Embed code</label>
+      <textarea id="reseller-embed-snippet" class="embed-snippet" rows="3" readonly>{embedSnippet}</textarea>
+      <button id="reseller-embed-copy" type="button" class="btn btn-secondary">Copy embed code</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#reseller-calc');
+  const results = document.querySelector<HTMLElement>('#reseller-results');
+  const alertEl = document.querySelector<HTMLElement>('#reseller-alert');
+  const adHint = document.querySelector<HTMLElement>('#ad-rate-hint');
+  const trpWrap = document.querySelector<HTMLElement>('#trp-wrap');
+
+  if (form && results) {
+    const setText = (key: string, val: string) => {
+      const el = results.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = val;
+    };
+
+    const platformSelect = form.querySelector<HTMLSelectElement>('select[name="platform"]');
+    const adInput = form.querySelector<HTMLInputElement>('input[name="adRate"]');
+
+    platformSelect?.addEventListener('change', () => {
+      const p = platformSelect.value;
+      if (p === 'ebay' || p === 'ebay-store') {
+        if (adInput) adInput.value = '2';
+        if (adHint) adHint.textContent = 'eBay vets cap Promoted Listings at 0%–2% (Jan 2026 30-day attribution rule).';
+      } else if (p === 'etsy') {
+        if (adInput) adInput.value = '0';
+        if (adHint) adHint.textContent = 'Enter 15% (under $10k/yr) or 12% ($10k+/yr) if order comes from Etsy Offsite Ads.';
+      } else {
+        if (adInput) adInput.value = '0';
+        if (adHint) adHint.textContent = 'Optional ad boost or promo percentage.';
+      }
+      render();
+    });
+
+    function render() {
+      const fd = new FormData(form!);
+      const platform = String(fd.get('platform') || 'ebay');
+      const currency = String(fd.get('currency') || 'USD');
+      const salePrice = Math.max(0, Number(fd.get('salePrice')) || 0);
+      const cogs = Math.max(0, Number(fd.get('cogs')) || 0);
+      const buyerShipping = Math.max(0, Number(fd.get('buyerShipping')) || 0);
+      const labelCost = Math.max(0, Number(fd.get('labelCost')) || 0);
+      const salesTaxPct = Math.max(0, Math.min(25, Number(fd.get('salesTax')) || 0)) / 100;
+      const supplies = Math.max(0, Number(fd.get('supplies')) || 0);
+      const adRate = Math.max(0, Math.min(30, Number(fd.get('adRate')) || 0)) / 100;
+      const minutes = Math.max(1, Number(fd.get('minutes')) || 1);
+      const topRatedPlus = fd.get('topRatedPlus') === 'on';
+
+      if (trpWrap) {
+        trpWrap.style.display = platform === 'ebay' || platform === 'ebay-store' ? 'flex' : 'none';
+      }
+
+      const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 2 });
+      const grossCollected = salePrice + buyerShipping;
+      const estimatedTax = grossCollected * salesTaxPct;
+
+      let feeBasis = grossCollected;
+      let platformFees = 0;
+      let adFees = 0;
+
+      if (platform === 'ebay' || platform === 'ebay-store') {
+        feeBasis = grossCollected + estimatedTax;
+        const baseRate = platform === 'ebay-store' ? 0.127 : 0.136;
+        const perOrder = feeBasis <= 10 ? 0.30 : 0.40;
+        let fvf = feeBasis * baseRate;
+        if (topRatedPlus) fvf *= 0.90;
+        platformFees = fvf + perOrder;
+        adFees = feeBasis * adRate;
+      } else if (platform === 'etsy') {
+        feeBasis = grossCollected;
+        const listingFee = 0.20;
+        const txFee = grossCollected * 0.065;
+        const payFee = grossCollected * 0.03 + 0.25;
+        platformFees = listingFee + txFee + payFee;
+        adFees = grossCollected * adRate;
+      } else if (platform === 'poshmark') {
+        feeBasis = salePrice;
+        platformFees = salePrice < 15 ? 2.95 : salePrice * 0.20;
+        adFees = salePrice * adRate;
+      } else if (platform === 'fb-local') {
+        feeBasis = salePrice;
+        platformFees = 0;
+        adFees = salePrice * adRate;
+      } else if (platform === 'fb-shipped') {
+        feeBasis = grossCollected;
+        platformFees = Math.max(0.80, grossCollected * 0.10);
+        adFees = grossCollected * adRate;
+      }
+
+      const shipTotal = labelCost + supplies;
+      const netProfit = grossCollected - platformFees - adFees - shipTotal - cogs;
+      const marginPct = salePrice > 0 ? (netProfit / salePrice) * 100 : 0;
+      const roiPct = cogs > 0 ? (netProfit / cogs) * 100 : 0;
+      const effFeePct = salePrice > 0 ? ((platformFees + adFees) / salePrice) * 100 : 0;
+      const hourly = netProfit / (minutes / 60);
+
+      setText('netProfit', fmt.format(netProfit));
+      setText(
+        'summaryLine',
+        `${marginPct.toFixed(1)}% net margin${cogs > 0 ? ` · ${Math.round(roiPct)}% ROI on COGS` : ''}`,
+      );
+      setText('grossCollected', fmt.format(grossCollected));
+      setText('feeBasis', fmt.format(feeBasis));
+      setText('platformFees', `-${fmt.format(platformFees)}`);
+      setText('adFees', adFees > 0 ? `-${fmt.format(adFees)}` : fmt.format(0));
+      setText('shipTotal', `-${fmt.format(shipTotal)}`);
+      setText('cogsOut', `-${fmt.format(cogs)}`);
+      setText('effectiveFeePct', `${effFeePct.toFixed(1)}% of item price`);
+      setText('hourlyWage', `${fmt.format(hourly)}/hr`);
+
+      if (alertEl) {
+        if ((platform === 'ebay' || platform === 'ebay-store') && adRate > 0.03) {
+          alertEl.hidden = false;
+          alertEl.textContent = `Heads up: ${(adRate * 100).toFixed(1)}% Promoted Listings adds ${fmt.format(adFees)} in ad fees on top of shipping & sales tax. Under eBay's Jan 2026 30-day attribution rule, veterans cap ads at 0%–2%.`;
+        } else if (netProfit < 20 && salePrice > 0) {
+          alertEl.hidden = false;
+          alertEl.textContent = `Thin margin alert: At ${fmt.format(netProfit)} net (${fmt.format(hourly)}/hr), sourcing, photos, and packing eat your hourly pay. Experienced flippers target $25+ net per sourced item.`;
+        } else {
+          alertEl.hidden = true;
+        }
+      }
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+
+  const copyBtn = document.querySelector<HTMLButtonElement>('#reseller-embed-copy');
+  const snippet = document.querySelector<HTMLTextAreaElement>('#reseller-embed-snippet');
+  copyBtn?.addEventListener('click', async () => {
+    if (!snippet) return;
+    snippet.select();
+    try {
+      await navigator.clipboard.writeText(snippet.value);
+      copyBtn.textContent = 'Copied';
+    } catch {
+      copyBtn.textContent = 'Select and copy above';
+    }
+  });
+</script>
+
+<style>
+  .calc-layout { display: grid; gap: var(--space-6); }
+  @media (min-width: 960px) {
+    .calc-layout { grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr); align-items: start; }
+    .calc-results { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  }
+  .field-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 640px) {
+    .field-grid { grid-template-columns: 1fr 1fr; }
+    .field-wide { grid-column: 1 / -1; }
+  }
+  .calc-form label { display: grid; gap: var(--space-2); font-weight: 600; font-size: var(--text-sm); }
+  .calc-form label.check-row {
+    display: flex; align-items: center; gap: 0.65rem; font-weight: 500;
+    padding: 0.65rem 0.85rem; border: 1px solid var(--color-border); border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .calc-form label.check-row input { width: 1.05rem; height: 1.05rem; margin: 0; }
+  .calc-form input, .calc-form select, .embed-snippet {
+    font: inherit; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-ink);
+  }
+  .calc-results { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); padding: var(--space-5); box-shadow: var(--shadow-sm); }
+  .result-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-primary-800); text-transform: uppercase; letter-spacing: 0.04em; }
+  .result-figure { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1.1; color: var(--color-ink); }
+  .result-sub, .result-note { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  .result-lines { margin: var(--space-4) 0; }
+  .result-lines div { display: flex; justify-content: space-between; gap: var(--space-3); padding: 0.45rem 0; border-top: 1px solid var(--color-border); font-size: var(--text-sm); }
+  .result-lines dt { color: var(--color-ink-muted); }
+  .result-lines dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .result-alert {
+    margin: var(--space-3) 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-md);
+    background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; font-size: var(--text-sm); font-weight: 500;
+  }
+  .embed-snippet { width: 100%; margin: var(--space-2) 0 var(--space-3); }
+  .embed-label { font-weight: 700; }
+</style>
