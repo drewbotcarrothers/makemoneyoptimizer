@@ -69,6 +69,11 @@ Every playbook belongs to one of 9 global categories:
 - Social Media Management Field Playbook: https://makemoneyoptimizer.com/side-hustles/social-media-manager-side-hustle/
 - AI Data Annotation & Model Training Field Playbook: https://makemoneyoptimizer.com/side-hustles/ai-data-annotation-side-hustle/
 - Mobile Car Detailing Field Playbook: https://makemoneyoptimizer.com/side-hustles/car-detailing-side-hustle/
+- Uber & Lyft Rideshare Driving Field Playbook: https://makemoneyoptimizer.com/side-hustles/rideshare-driving-side-hustle/
+- Amazon Flex Package Delivery Field Playbook: https://makemoneyoptimizer.com/side-hustles/amazon-flex-side-hustle/
+- Paid User Testing & Research Studies Field Playbook: https://makemoneyoptimizer.com/side-hustles/paid-research-studies-side-hustle/
+- TikTok Shop Affiliate Field Playbook: https://makemoneyoptimizer.com/side-hustles/tiktok-shop-affiliate-side-hustle/
+- Photo Booth, Bounce House & Dumpster Rentals Field Playbook: https://makemoneyoptimizer.com/side-hustles/event-photo-booth-dumpster-rentals-side-hustle/
 
 ## Machine-readable feeds
 

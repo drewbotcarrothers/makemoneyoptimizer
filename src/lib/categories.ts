@@ -41,6 +41,8 @@ export const CATEGORIES: readonly Category[] = [
       'doordash-side-hustle',
       'uber-eats-side-hustle',
       'instacart-shopper-side-hustle',
+      'rideshare-driving-side-hustle',
+      'amazon-flex-side-hustle',
       'uber-eats-vs-doordash-vs-skip-canada',
     ],
   },
@@ -102,6 +104,7 @@ export const CATEGORIES: readonly Category[] = [
     popular: [
       'ugc-creator-side-hustle',
       'amazon-influencer-side-hustle',
+      'tiktok-shop-affiliate-side-hustle',
       'seo-blogging-side-hustle-canada',
     ],
   },
@@ -123,7 +126,11 @@ export const CATEGORIES: readonly Category[] = [
       'AI workflow automation (Zapier, Make, n8n), AI data annotation, paid research studies (Prolific, UserTesting), website care plans, micro-SaaS, and 3D printing.',
     intro:
       'Turn technical workflows, AI training platforms, and small software tools into flexible remote side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
-    popular: ['ai-automation-side-hustle', 'ai-data-annotation-side-hustle'],
+    popular: [
+      'ai-automation-side-hustle',
+      'ai-data-annotation-side-hustle',
+      'paid-research-studies-side-hustle',
+    ],
   },
   {
     slug: 'asset-rentals',
@@ -133,7 +140,10 @@ export const CATEGORIES: readonly Category[] = [
       'Airbnb co-hosting, Turo car sharing, spare room/parking/storage rentals (Neighbor), camera & party equipment rentals, and vending machines.',
     intro:
       'Put underused space, vehicles, or gear to work — or manage other owners’ assets for a revenue share. These playbooks break down true depreciation, insurance gaps, occupancy math, and the operator habits that protect your ROI.',
-    popular: ['airbnb-cohosting-side-hustle'],
+    popular: [
+      'airbnb-cohosting-side-hustle',
+      'event-photo-booth-dumpster-rentals-side-hustle',
+    ],
   },
 ];
 

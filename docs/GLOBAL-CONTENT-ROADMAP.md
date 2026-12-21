@@ -19,23 +19,23 @@ Why the October 2026 426-post burst got trapped at 11 indexed pages: Google trea
 
 | # | Category Slug | Category Name | Count | Live Now | Core Focus |
 |---|---|---|---:|---:|---|
-| 1 | `gig-apps` | Gig & Delivery Apps | 17 | 3 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, Medical Courier, Focus Groups, Surveys, Shift Apps, TaskRabbit, Rover |
+| 1 | `gig-apps` | Gig & Delivery Apps | 17 | 5 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, Medical Courier, Focus Groups, Surveys, Shift Apps, TaskRabbit, Rover |
 | 2 | `local-services` | Local & Home Services | 33 | 4 | House cleaning, dog walking, lawn care, car detailing, snow removal, handyman, pressure washing, painting, mobile mechanic, home bakery, photography/drone |
 | 3 | `freelancing` | Online Freelancing | 21 | 2 | Bookkeeping, writing, VA, tutoring, video editing, design, copywriting, web design, personal training/coaching, remote data entry/support, ghostwriting |
 | 4 | `reselling-ecommerce` | Reselling & Ecommerce | 18 | 2 | Facebook Marketplace flipping, eBay, furniture/couch flipping, Whatnot live selling, dropshipping, used car flipping, sneakers, Poshmark/Depop, Amazon FBA, POD |
 | 5 | `digital-products` | Digital Products | 9 | 2 | Etsy printables, Amazon KDP, Notion templates, spreadsheet templates, courses, Canva kits, craft patterns |
-| 6 | `content-creators` | Content Creators | 8 | 2 | UGC creator, Amazon Influencer, YouTube, faceless YouTube, TikTok Shop affiliate, newsletters, SEO blogging |
+| 6 | `content-creators` | Content Creators | 8 | 3 | UGC creator, Amazon Influencer, TikTok Shop affiliate, YouTube, faceless YouTube, newsletters, SEO blogging |
 | 7 | `marketing-sales` | Marketing & Sales | 7 | 2 | Local SEO/GBP, social media management, paid ads, email/Klaviyo, affiliate marketing, remote closing |
-| 8 | `tech-ai` | Tech & AI | 7 | 2 | AI automation (Zapier/Make/n8n), AI data annotation, AI consulting/custom SMB tools, Prolific/UserTesting, website care plans, micro-SaaS, 3D printing |
-| 9 | `asset-rentals` | Asset Rentals | 6 | 1 | Airbnb co-hosting, Turo car sharing, photo booth/bounce house/dumpster rentals, spare room/parking/storage, equipment rentals, vending machines |
+| 8 | `tech-ai` | Tech & AI | 7 | 3 | AI automation (Zapier/Make/n8n), AI data annotation, Prolific/UserTesting, AI consulting/custom SMB tools, website care plans, micro-SaaS, 3D printing |
+| 9 | `asset-rentals` | Asset Rentals | 6 | 2 | Airbnb co-hosting, photo booth/bounce house/dumpster rentals, Turo car sharing, spare room/parking/storage, equipment rentals, vending machines |
 
 Full sortable dataset with primary Reddit communities, startup cost bands, time-to-first-dollar, and wave assignments: [`content-planning/global-126-side-hustles.csv`](../content-planning/global-126-side-hustles.csv).
 
 ---
 
-## Rollout Waves (20 Live Global Flagships → 126 Playbooks)
+## Rollout Waves (25 Live Global Flagships → 126 Playbooks)
 
-### Live Now — Wave 1 + Wave 2 Batches 1–3 (20 Playbooks, All 9 Hubs Populated)
+### Live Now — Wave 1 + Wave 2 Batches 1–4 (25 Playbooks, Every Hub Has 2+ Flagships)
 1. **DoorDash Delivery** (`/side-hustles/doordash-side-hustle/`) — `gig-apps`
 2. **House Cleaning** (`/side-hustles/house-cleaning-side-hustle/`) — `local-services`
 3. **Dog Walking & Pet Sitting** (`/side-hustles/dog-walking-side-hustle/`) — `local-services`
@@ -56,16 +56,20 @@ Full sortable dataset with primary Reddit communities, startup cost bands, time-
 18. **Social Media Management for Local Businesses** (`/side-hustles/social-media-manager-side-hustle/`) — `marketing-sales`
 19. **AI Data Annotation & Model Training** (`/side-hustles/ai-data-annotation-side-hustle/`) — `tech-ai`
 20. **Mobile Car Detailing** (`/side-hustles/car-detailing-side-hustle/`) — `local-services`
+21. **Uber & Lyft Rideshare Driving** (`/side-hustles/rideshare-driving-side-hustle/`) — `gig-apps`
+22. **Amazon Flex Package Delivery** (`/side-hustles/amazon-flex-side-hustle/`) — `gig-apps`
+23. **Paid User Testing & Research Studies (Prolific / UserTesting)** (`/side-hustles/paid-research-studies-side-hustle/`) — `tech-ai`
+24. **TikTok Shop Affiliate & Short-Form Video** (`/side-hustles/tiktok-shop-affiliate-side-hustle/`) — `content-creators`
+25. **Photo Booth, Bounce House & Dumpster Rentals** (`/side-hustles/event-photo-booth-dumpster-rentals-side-hustle/`) — `asset-rentals`
 
-### Next Up — Remaining Wave 2 Tier 1 High-Search Flagships (32 Hustles · 3–5/Week)
-- **Gig Apps:** Uber/Lyft, Amazon Flex, Walmart Spark, TaskRabbit, Rover, Medical Courier, Paid Focus Groups & Mystery Shopping, Online Surveys & Cash-Back Apps
+### Next Up — Remaining Wave 2 Tier 1 High-Search Flagships (27 Hustles · 3–5/Week)
+- **Gig Apps:** Walmart Spark, TaskRabbit, Rover, Medical Courier, Paid Focus Groups & Mystery Shopping, Online Surveys & Cash-Back Apps
 - **Local Services:** Snow Removal, Handyman, Pressure Washing, Airbnb Turnover Cleaning, Real Estate & Drone Photography, House Painting, Mobile Mechanic, Home Bakery / Cottage Food
 - **Freelancing:** Freelance Writing, Online Tutoring, Video Editing, Graphic Design, Copywriting, Web Design, Personal Training / Online Fitness Coaching, Remote Data Entry & Customer Support
 - **Reselling:** Furniture/Couch Flipping, Clothing Resale (Poshmark/Depop/Vinted), Amazon FBA, Print-on-Demand, Dropshipping (Shopify/TikTok Shop), Whatnot Live Selling, Used Car Flipping
 - **Digital Products:** Notion Templates, Spreadsheet Templates
-- **Content Creators:** YouTube, Faceless YouTube, TikTok Shop Affiliate
-- **Tech & AI:** Paid Research Studies (Prolific/UserTesting), AI Consulting & Custom SMB Tools
-- **Asset Rentals:** Photo Booth, Bounce House & Dumpster Rentals
+- **Content Creators:** YouTube, Faceless YouTube
+- **Tech & AI:** AI Consulting & Custom SMB Tools
 
 ### Wave 3 — High-Demand Expansion (34 Hustles)
 Shipt, Turo, On-Demand Shift Apps (Instawork/Shiftsmart), Catering Delivery Apps, Junk Removal, Window Cleaning, Holiday Light Installation, Pet Waste Removal, Moving Help, Furniture Assembly, Commercial Cleaning, Mobile Notary / Loan Signing, Dog Training & Mobile Pet Grooming, ESL Teaching, Proofreading, Resume Writing, Executive/LinkedIn Ghostwriting, Podcast Editing, Spreadsheet Consulting, Etsy Handmade / 3D Printing, Shopify Niche Stores, Book Flipping, Estate Sale Arbitrage, Sneaker Reselling, Online Courses, Canva Templates, Craft Patterns, Newsletters, SEO Blogging, Paid Ads Management, Klaviyo Email Retainers, Affiliate Marketing, Remote Sales Closing, Website Maintenance, Micro-SaaS, Spare Space Rentals.
