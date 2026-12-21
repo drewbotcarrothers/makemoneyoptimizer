@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from './BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
@@ -91,9 +93,13 @@ const crumbs = [
   { name: cat.name, href: catHref },
   { name: title, href: `/side-hustles/${slug}/` },
 ];
+const articleOgRel = `/og/article-${slug}.png`;
+const hasArticleOg = fs.existsSync(path.join(process.cwd(), 'public', 'og', `article-${slug}.png`));
 const ogImagePath = youtubeId
   ? `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`
-  : `/og/cat-${cat.slug}.png`;
+  : hasArticleOg
+    ? articleOgRel
+    : `/og/cat-${cat.slug}.png`;
 const image = new URL(ogImagePath, SITE.url).toString();
 const imageObject = {
   '@type': 'ImageObject',
