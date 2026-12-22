@@ -43,6 +43,7 @@ export const CATEGORIES: readonly Category[] = [
       'instacart-shopper-side-hustle',
       'rideshare-driving-side-hustle',
       'amazon-flex-side-hustle',
+      'spark-driver-side-hustle',
       'uber-eats-vs-doordash-vs-skip-canada',
     ],
   },
@@ -56,6 +57,7 @@ export const CATEGORIES: readonly Category[] = [
       'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
       'house-cleaning-side-hustle',
+      'handyman-side-hustle',
       'car-detailing-side-hustle',
       'lawn-care-side-hustle',
       'dog-walking-side-hustle',
@@ -71,7 +73,11 @@ export const CATEGORIES: readonly Category[] = [
       'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, and web design from anywhere.',
     intro:
       'Online freelancing turns a marketable skill into remote, location-independent income with near-zero startup cost. Our playbooks cut past generic portfolio advice to show how active freelancers actually land recurring retainers, avoid race-to-the-bottom marketplaces, and price profitably.',
-    popular: ['freelance-bookkeeping-side-hustle', 'virtual-assistant-side-hustle'],
+    popular: [
+      'freelance-bookkeeping-side-hustle',
+      'virtual-assistant-side-hustle',
+      'freelance-writing-side-hustle',
+    ],
   },
   {
     slug: 'reselling-ecommerce',
@@ -81,7 +87,11 @@ export const CATEGORIES: readonly Category[] = [
       'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, and Etsy handmade.',
     intro:
       'Reselling turns underpriced local goods, thrift finds, and niche products into fast cash flow. These playbooks consolidate real reseller wisdom on fast-selling categories, sourcing alerts, photo & listing hacks, and the platform ban or return traps to avoid.',
-    popular: ['facebook-marketplace-flipping', 'ebay-reselling-side-hustle'],
+    popular: [
+      'facebook-marketplace-flipping',
+      'ebay-reselling-side-hustle',
+      'furniture-flipping-side-hustle',
+    ],
   },
   {
     slug: 'digital-products',
@@ -91,7 +101,11 @@ export const CATEGORIES: readonly Category[] = [
       'Etsy digital printables, Notion templates, spreadsheet toolkits, Amazon KDP, mini-courses, Canva kits, and craft patterns you build once.',
     intro:
       'Digital products trade upfront creation and niche research for high margins and zero shipping. Because generic templates are now flooded, our playbooks focus on what active sellers report actually converts: boring utility niches, high-AOV bundles, and organic traffic loops.',
-    popular: ['etsy-digital-products', 'amazon-kdp-side-hustle'],
+    popular: [
+      'etsy-digital-products',
+      'amazon-kdp-side-hustle',
+      'notion-templates-side-hustle',
+    ],
   },
   {
     slug: 'content-creators',
