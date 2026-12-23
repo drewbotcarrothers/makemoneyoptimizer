@@ -79,6 +79,11 @@ Every playbook belongs to one of 9 global categories:
 - Freelance Writing & B2B Content Field Playbook: https://makemoneyoptimizer.com/side-hustles/freelance-writing-side-hustle/
 - Furniture & Couch Flipping Field Playbook: https://makemoneyoptimizer.com/side-hustles/furniture-flipping-side-hustle/
 - Notion Templates & Productivity Systems Field Playbook: https://makemoneyoptimizer.com/side-hustles/notion-templates-side-hustle/
+- TaskRabbit Odd Jobs & Assembly Field Playbook: https://makemoneyoptimizer.com/side-hustles/taskrabbit-side-hustle/
+- Pressure Washing & Soft Washing Field Playbook: https://makemoneyoptimizer.com/side-hustles/pressure-washing-side-hustle/
+- Online Tutoring (Math, Science & Test Prep) Field Playbook: https://makemoneyoptimizer.com/side-hustles/online-tutoring-side-hustle/
+- Clothing Resale (Poshmark, Depop & Vinted) Field Playbook: https://makemoneyoptimizer.com/side-hustles/clothing-resale-side-hustle/
+- YouTube Channel (Search & Education) Field Playbook: https://makemoneyoptimizer.com/side-hustles/youtube-side-hustle/
 
 ## Machine-readable feeds
 

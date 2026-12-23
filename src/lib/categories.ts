@@ -44,6 +44,7 @@ export const CATEGORIES: readonly Category[] = [
       'rideshare-driving-side-hustle',
       'amazon-flex-side-hustle',
       'spark-driver-side-hustle',
+      'taskrabbit-side-hustle',
       'uber-eats-vs-doordash-vs-skip-canada',
     ],
   },
@@ -58,6 +59,7 @@ export const CATEGORIES: readonly Category[] = [
     popular: [
       'house-cleaning-side-hustle',
       'handyman-side-hustle',
+      'pressure-washing-side-hustle',
       'car-detailing-side-hustle',
       'lawn-care-side-hustle',
       'dog-walking-side-hustle',
@@ -77,6 +79,7 @@ export const CATEGORIES: readonly Category[] = [
       'freelance-bookkeeping-side-hustle',
       'virtual-assistant-side-hustle',
       'freelance-writing-side-hustle',
+      'online-tutoring-side-hustle',
     ],
   },
   {
@@ -91,6 +94,7 @@ export const CATEGORIES: readonly Category[] = [
       'facebook-marketplace-flipping',
       'ebay-reselling-side-hustle',
       'furniture-flipping-side-hustle',
+      'clothing-resale-side-hustle',
     ],
   },
   {
@@ -117,6 +121,7 @@ export const CATEGORIES: readonly Category[] = [
       'Creator side hustles take longer to build than gig or service work, but carry the highest long-term upside. These playbooks synthesize what active creators say actually drives views, brand deals, and affiliate revenue without buying overpriced guru courses.',
     popular: [
       'ugc-creator-side-hustle',
+      'youtube-side-hustle',
       'amazon-influencer-side-hustle',
       'tiktok-shop-affiliate-side-hustle',
       'seo-blogging-side-hustle-canada',
