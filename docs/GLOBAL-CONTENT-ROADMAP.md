@@ -19,23 +19,23 @@ Why the October 2026 426-post burst got trapped at 11 indexed pages: Google trea
 
 | # | Category Slug | Category Name | Count | Live Now | Core Focus |
 |---|---|---|---:|---:|---|
-| 1 | `gig-apps` | Gig & Delivery Apps | 17 | 7 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Medical Courier, Focus Groups, Surveys, Shift Apps, Rover |
-| 2 | `local-services` | Local & Home Services | 33 | 6 | House cleaning, dog walking, lawn care, car detailing, handyman, pressure washing, snow removal, painting, mobile mechanic, home bakery, photography/drone |
-| 3 | `freelancing` | Online Freelancing | 21 | 4 | Bookkeeping, writing, VA, tutoring, video editing, design, copywriting, web design, personal training/coaching, remote data entry/support, ghostwriting |
-| 4 | `reselling-ecommerce` | Reselling & Ecommerce | 18 | 4 | Facebook Marketplace flipping, eBay, furniture/couch flipping, clothing resale (Poshmark/Depop/Vinted), Whatnot live selling, dropshipping, used car flipping, sneakers, Amazon FBA, POD |
-| 5 | `digital-products` | Digital Products | 9 | 3 | Etsy printables, Amazon KDP, Notion templates, spreadsheet templates, courses, Canva kits, craft patterns |
-| 6 | `content-creators` | Content Creators | 8 | 4 | UGC creator, YouTube, Amazon Influencer, TikTok Shop affiliate, faceless YouTube, newsletters, SEO blogging |
+| 1 | `gig-apps` | Gig & Delivery Apps | 17 | 9 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Medical Courier, Focus Groups, Surveys, Shift Apps |
+| 2 | `local-services` | Local & Home Services | 33 | 7 | House cleaning, Airbnb turnover cleaning, dog walking, lawn care, car detailing, handyman, pressure washing, snow removal, painting, mobile mechanic, home bakery, photography/drone |
+| 3 | `freelancing` | Online Freelancing | 21 | 6 | Bookkeeping, writing, copywriting, VA, tutoring, video editing, design, web design, personal training/coaching, remote data entry/support, ghostwriting |
+| 4 | `reselling-ecommerce` | Reselling & Ecommerce | 18 | 6 | Facebook Marketplace flipping, eBay, furniture/couch flipping, clothing resale (Poshmark/Depop/Vinted), Amazon FBA, POD, Whatnot live selling, dropshipping, used car flipping, sneakers |
+| 5 | `digital-products` | Digital Products | 9 | 4 | Etsy printables, Amazon KDP, Notion templates, spreadsheet templates, courses, Canva kits, craft patterns |
+| 6 | `content-creators` | Content Creators | 8 | 5 | UGC creator, YouTube, faceless YouTube, Amazon Influencer, TikTok Shop affiliate, newsletters, SEO blogging |
 | 7 | `marketing-sales` | Marketing & Sales | 7 | 2 | Local SEO/GBP, social media management, paid ads, email/Klaviyo, affiliate marketing, remote closing |
-| 8 | `tech-ai` | Tech & AI | 7 | 3 | AI automation (Zapier/Make/n8n), AI data annotation, Prolific/UserTesting, AI consulting/custom SMB tools, website care plans, micro-SaaS, 3D printing |
+| 8 | `tech-ai` | Tech & AI | 7 | 4 | AI automation (Zapier/Make/n8n), AI consulting/custom SMB tools, AI data annotation, Prolific/UserTesting, website care plans, micro-SaaS, 3D printing |
 | 9 | `asset-rentals` | Asset Rentals | 6 | 2 | Airbnb co-hosting, photo booth/bounce house/dumpster rentals, Turo car sharing, spare room/parking/storage, equipment rentals, vending machines |
 
 Full sortable dataset with primary Reddit communities, startup cost bands, time-to-first-dollar, and wave assignments: [`content-planning/global-126-side-hustles.csv`](../content-planning/global-126-side-hustles.csv).
 
 ---
 
-## Rollout Waves (35 Live Global Flagships → 126 Playbooks)
+## Rollout Waves (45 Live Global Flagships → 126 Playbooks)
 
-### Live Now — Wave 1 + Wave 2 Batches 1–6 (35 Playbooks, Every Hub Has 2+ Flagships)
+### Live Now — Wave 1 + Wave 2 Batches 1–8 (45 Playbooks, Every Hub Has 2+ Flagships)
 1. **DoorDash Delivery** (`/side-hustles/doordash-side-hustle/`) — `gig-apps`
 2. **House Cleaning** (`/side-hustles/house-cleaning-side-hustle/`) — `local-services`
 3. **Dog Walking & Pet Sitting** (`/side-hustles/dog-walking-side-hustle/`) — `local-services`
@@ -71,15 +71,22 @@ Full sortable dataset with primary Reddit communities, startup cost bands, time-
 33. **Online Tutoring (Math, Science & Test Prep)** (`/side-hustles/online-tutoring-side-hustle/`) — `freelancing`
 34. **Clothing Resale (Poshmark, Depop & Vinted)** (`/side-hustles/clothing-resale-side-hustle/`) — `reselling-ecommerce`
 35. **YouTube Channel (Search & Education)** (`/side-hustles/youtube-side-hustle/`) — `content-creators`
+36. **Rover Pet Sitting & Dog Boarding** (`/side-hustles/rover-pet-sitting-side-hustle/`) — `gig-apps`
+37. **Airbnb & Short-Term Rental Turnover Cleaning** (`/side-hustles/airbnb-turnover-cleaning-side-hustle/`) — `local-services`
+38. **Freelance Video Editing (Short & Long Form)** (`/side-hustles/video-editing-side-hustle/`) — `freelancing`
+39. **Amazon FBA & Retail Arbitrage** (`/side-hustles/amazon-fba-side-hustle/`) — `reselling-ecommerce`
+40. **Spreadsheet Templates (Excel & Google Sheets)** (`/side-hustles/spreadsheet-templates-side-hustle/`) — `digital-products`
+41. **Print-on-Demand (Merch, Apparel & Mugs)** (`/side-hustles/print-on-demand-side-hustle/`) — `reselling-ecommerce`
+42. **Faceless YouTube Automation Channels** (`/side-hustles/faceless-youtube-side-hustle/`) — `content-creators`
+43. **AI Consulting & Custom SMB AI Tools** (`/side-hustles/ai-consulting-vibe-coding-side-hustle/`) — `tech-ai`
+44. **Conversion Copywriting & Email Flows** (`/side-hustles/copywriting-side-hustle/`) — `freelancing`
+45. **Medical Courier & Independent Delivery** (`/side-hustles/medical-courier-side-hustle/`) — `gig-apps`
 
-### Next Up — Remaining Wave 2 Tier 1 High-Search Flagships (17 Hustles · 3–5/Week)
-- **Gig Apps:** Rover, Medical Courier, Paid Focus Groups & Mystery Shopping, Online Surveys & Cash-Back Apps
-- **Local Services:** Snow Removal, Airbnb Turnover Cleaning, Real Estate & Drone Photography, House Painting, Mobile Mechanic, Home Bakery / Cottage Food
-- **Freelancing:** Video Editing, Graphic Design, Copywriting, Web Design, Personal Training / Online Fitness Coaching, Remote Data Entry & Customer Support
-- **Reselling:** Amazon FBA, Print-on-Demand, Dropshipping (Shopify/TikTok Shop), Whatnot Live Selling, Used Car Flipping
-- **Digital Products:** Spreadsheet Templates
-- **Content Creators:** Faceless YouTube
-- **Tech & AI:** AI Consulting & Custom SMB Tools
+### Next Up — Remaining Wave 2 Tier 1 High-Search Flagships (7 Hustles · 3–5/Week)
+- **Gig Apps:** Paid Focus Groups & Mystery Shopping, Online Surveys & Cash-Back Apps
+- **Local Services:** Snow Removal, Real Estate & Drone Photography, House Painting, Mobile Mechanic, Home Bakery / Cottage Food
+- **Freelancing:** Graphic Design, Web Design, Personal Training / Online Fitness Coaching, Remote Data Entry & Customer Support
+- **Reselling:** Dropshipping (Shopify/TikTok Shop), Whatnot Live Selling, Used Car Flipping
 
 ### Wave 3 — High-Demand Expansion (34 Hustles)
 Shipt, Turo, On-Demand Shift Apps (Instawork/Shiftsmart), Catering Delivery Apps, Junk Removal, Window Cleaning, Holiday Light Installation, Pet Waste Removal, Moving Help, Furniture Assembly, Commercial Cleaning, Mobile Notary / Loan Signing, Dog Training & Mobile Pet Grooming, ESL Teaching, Proofreading, Resume Writing, Executive/LinkedIn Ghostwriting, Podcast Editing, Spreadsheet Consulting, Etsy Handmade / 3D Printing, Shopify Niche Stores, Book Flipping, Estate Sale Arbitrage, Sneaker Reselling, Online Courses, Canva Templates, Craft Patterns, Newsletters, SEO Blogging, Paid Ads Management, Klaviyo Email Retainers, Affiliate Marketing, Remote Sales Closing, Website Maintenance, Micro-SaaS, Spare Space Rentals.

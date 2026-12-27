@@ -45,6 +45,8 @@ export const CATEGORIES: readonly Category[] = [
       'amazon-flex-side-hustle',
       'spark-driver-side-hustle',
       'taskrabbit-side-hustle',
+      'rover-pet-sitting-side-hustle',
+      'medical-courier-side-hustle',
       'uber-eats-vs-doordash-vs-skip-canada',
     ],
   },
@@ -58,6 +60,7 @@ export const CATEGORIES: readonly Category[] = [
       'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
       'house-cleaning-side-hustle',
+      'airbnb-turnover-cleaning-side-hustle',
       'handyman-side-hustle',
       'pressure-washing-side-hustle',
       'car-detailing-side-hustle',
@@ -79,7 +82,9 @@ export const CATEGORIES: readonly Category[] = [
       'freelance-bookkeeping-side-hustle',
       'virtual-assistant-side-hustle',
       'freelance-writing-side-hustle',
+      'copywriting-side-hustle',
       'online-tutoring-side-hustle',
+      'video-editing-side-hustle',
     ],
   },
   {
@@ -95,6 +100,8 @@ export const CATEGORIES: readonly Category[] = [
       'ebay-reselling-side-hustle',
       'furniture-flipping-side-hustle',
       'clothing-resale-side-hustle',
+      'amazon-fba-side-hustle',
+      'print-on-demand-side-hustle',
     ],
   },
   {
@@ -109,6 +116,7 @@ export const CATEGORIES: readonly Category[] = [
       'etsy-digital-products',
       'amazon-kdp-side-hustle',
       'notion-templates-side-hustle',
+      'spreadsheet-templates-side-hustle',
     ],
   },
   {
@@ -122,6 +130,7 @@ export const CATEGORIES: readonly Category[] = [
     popular: [
       'ugc-creator-side-hustle',
       'youtube-side-hustle',
+      'faceless-youtube-side-hustle',
       'amazon-influencer-side-hustle',
       'tiktok-shop-affiliate-side-hustle',
       'seo-blogging-side-hustle-canada',
@@ -147,6 +156,7 @@ export const CATEGORIES: readonly Category[] = [
       'Turn technical workflows, AI training platforms, and small software tools into flexible remote side income. Our playbooks separate real paid platforms and automation retainers from overhyped AI "passive income" schemes.',
     popular: [
       'ai-automation-side-hustle',
+      'ai-consulting-vibe-coding-side-hustle',
       'ai-data-annotation-side-hustle',
       'paid-research-studies-side-hustle',
     ],
