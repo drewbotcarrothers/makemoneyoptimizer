@@ -47,6 +47,7 @@ export const CATEGORIES: readonly Category[] = [
       'taskrabbit-side-hustle',
       'rover-pet-sitting-side-hustle',
       'medical-courier-side-hustle',
+      'focus-groups-mystery-shopping-side-hustle',
       'uber-eats-vs-doordash-vs-skip-canada',
     ],
   },
@@ -64,6 +65,7 @@ export const CATEGORIES: readonly Category[] = [
       'handyman-side-hustle',
       'pressure-washing-side-hustle',
       'car-detailing-side-hustle',
+      'real-estate-drone-photography-side-hustle',
       'lawn-care-side-hustle',
       'dog-walking-side-hustle',
       'snow-removal-side-hustle-canada',
@@ -83,6 +85,7 @@ export const CATEGORIES: readonly Category[] = [
       'virtual-assistant-side-hustle',
       'freelance-writing-side-hustle',
       'copywriting-side-hustle',
+      'web-design-side-hustle',
       'online-tutoring-side-hustle',
       'video-editing-side-hustle',
     ],
@@ -92,7 +95,7 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Reselling & Ecommerce',
     emoji: '📦',
     description:
-      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, and Etsy handmade.',
+      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, Whatnot live selling, and dropshipping.',
     intro:
       'Reselling turns underpriced local goods, thrift finds, and niche products into fast cash flow. These playbooks consolidate real reseller wisdom on fast-selling categories, sourcing alerts, photo & listing hacks, and the platform ban or return traps to avoid.',
     popular: [
@@ -102,6 +105,8 @@ export const CATEGORIES: readonly Category[] = [
       'clothing-resale-side-hustle',
       'amazon-fba-side-hustle',
       'print-on-demand-side-hustle',
+      'whatnot-live-selling-side-hustle',
+      'dropshipping-side-hustle',
     ],
   },
   {

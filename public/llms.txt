@@ -94,6 +94,11 @@ Every playbook belongs to one of 9 global categories:
 - AI Consulting & Custom SMB Tools Field Playbook: https://makemoneyoptimizer.com/side-hustles/ai-consulting-vibe-coding-side-hustle/
 - Conversion Copywriting & Email Flows Field Playbook: https://makemoneyoptimizer.com/side-hustles/copywriting-side-hustle/
 - Medical Courier & Independent Delivery Field Playbook: https://makemoneyoptimizer.com/side-hustles/medical-courier-side-hustle/
+- Dropshipping (Shopify & TikTok Shop) Field Playbook: https://makemoneyoptimizer.com/side-hustles/dropshipping-side-hustle/
+- Whatnot Live Selling & Auctions Field Playbook: https://makemoneyoptimizer.com/side-hustles/whatnot-live-selling-side-hustle/
+- Web Design (Webflow, Framer & WordPress) Field Playbook: https://makemoneyoptimizer.com/side-hustles/web-design-side-hustle/
+- Real Estate & Drone Photography Field Playbook: https://makemoneyoptimizer.com/side-hustles/real-estate-drone-photography-side-hustle/
+- Paid Focus Groups & Mystery Shopping Field Playbook: https://makemoneyoptimizer.com/side-hustles/focus-groups-mystery-shopping-side-hustle/
 
 ## Machine-readable feeds
 
