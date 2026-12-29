@@ -99,6 +99,11 @@ Every playbook belongs to one of 9 global categories:
 - Web Design (Webflow, Framer & WordPress) Field Playbook: https://makemoneyoptimizer.com/side-hustles/web-design-side-hustle/
 - Real Estate & Drone Photography Field Playbook: https://makemoneyoptimizer.com/side-hustles/real-estate-drone-photography-side-hustle/
 - Paid Focus Groups & Mystery Shopping Field Playbook: https://makemoneyoptimizer.com/side-hustles/focus-groups-mystery-shopping-side-hustle/
+- Graphic Design & YouTube Thumbnails Field Playbook: https://makemoneyoptimizer.com/side-hustles/graphic-design-side-hustle/
+- Interior & Exterior House Painting Field Playbook: https://makemoneyoptimizer.com/side-hustles/house-painting-side-hustle/
+- Mobile Mechanic (Brakes, Oil & Diagnostics) Field Playbook: https://makemoneyoptimizer.com/side-hustles/mobile-mechanic-side-hustle/
+- Personal Training & Online Fitness Coaching Field Playbook: https://makemoneyoptimizer.com/side-hustles/personal-training-fitness-coaching-side-hustle/
+- Used Car Flipping Field Playbook: https://makemoneyoptimizer.com/side-hustles/used-car-flipping-side-hustle/
 
 ## Machine-readable feeds
 

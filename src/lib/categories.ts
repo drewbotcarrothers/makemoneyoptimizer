@@ -65,6 +65,8 @@ export const CATEGORIES: readonly Category[] = [
       'handyman-side-hustle',
       'pressure-washing-side-hustle',
       'car-detailing-side-hustle',
+      'house-painting-side-hustle',
+      'mobile-mechanic-side-hustle',
       'real-estate-drone-photography-side-hustle',
       'lawn-care-side-hustle',
       'dog-walking-side-hustle',
@@ -77,7 +79,7 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Online Freelancing',
     emoji: '💻',
     description:
-      'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, and web design from anywhere.',
+      'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, web design, and fitness coaching from anywhere.',
     intro:
       'Online freelancing turns a marketable skill into remote, location-independent income with near-zero startup cost. Our playbooks cut past generic portfolio advice to show how active freelancers actually land recurring retainers, avoid race-to-the-bottom marketplaces, and price profitably.',
     popular: [
@@ -86,6 +88,8 @@ export const CATEGORIES: readonly Category[] = [
       'freelance-writing-side-hustle',
       'copywriting-side-hustle',
       'web-design-side-hustle',
+      'graphic-design-side-hustle',
+      'personal-training-fitness-coaching-side-hustle',
       'online-tutoring-side-hustle',
       'video-editing-side-hustle',
     ],
@@ -95,7 +99,7 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Reselling & Ecommerce',
     emoji: '📦',
     description:
-      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, Whatnot live selling, and dropshipping.',
+      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, Whatnot live selling, dropshipping, and car flipping.',
     intro:
       'Reselling turns underpriced local goods, thrift finds, and niche products into fast cash flow. These playbooks consolidate real reseller wisdom on fast-selling categories, sourcing alerts, photo & listing hacks, and the platform ban or return traps to avoid.',
     popular: [
@@ -107,6 +111,7 @@ export const CATEGORIES: readonly Category[] = [
       'print-on-demand-side-hustle',
       'whatnot-live-selling-side-hustle',
       'dropshipping-side-hustle',
+      'used-car-flipping-side-hustle',
     ],
   },
   {
