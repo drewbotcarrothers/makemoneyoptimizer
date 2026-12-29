@@ -48,6 +48,7 @@ export const CATEGORIES: readonly Category[] = [
       'rover-pet-sitting-side-hustle',
       'medical-courier-side-hustle',
       'focus-groups-mystery-shopping-side-hustle',
+      'online-surveys-gpt-apps-side-hustle',
       'uber-eats-vs-doordash-vs-skip-canada',
     ],
   },
@@ -56,7 +57,7 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Local & Home Services',
     emoji: '🏡',
     description:
-      'House cleaning, dog walking, lawn care, snow removal, handyman, car detailing, pressure washing, and high-margin neighbourhood routes.',
+      'House cleaning, dog walking, lawn care, snow removal, handyman, car detailing, pressure washing, house painting, mobile mechanic, and home bakery routes.',
     intro:
       'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
@@ -68,6 +69,8 @@ export const CATEGORIES: readonly Category[] = [
       'house-painting-side-hustle',
       'mobile-mechanic-side-hustle',
       'real-estate-drone-photography-side-hustle',
+      'snow-removal-side-hustle',
+      'home-bakery-cottage-food-side-hustle',
       'lawn-care-side-hustle',
       'dog-walking-side-hustle',
       'snow-removal-side-hustle-canada',
@@ -79,7 +82,7 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Online Freelancing',
     emoji: '💻',
     description:
-      'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, web design, and fitness coaching from anywhere.',
+      'Freelance writing, virtual assistance, bookkeeping, online tutoring, video editing, graphic design, copywriting, web design, fitness coaching, and remote support.',
     intro:
       'Online freelancing turns a marketable skill into remote, location-independent income with near-zero startup cost. Our playbooks cut past generic portfolio advice to show how active freelancers actually land recurring retainers, avoid race-to-the-bottom marketplaces, and price profitably.',
     popular: [
@@ -90,6 +93,7 @@ export const CATEGORIES: readonly Category[] = [
       'web-design-side-hustle',
       'graphic-design-side-hustle',
       'personal-training-fitness-coaching-side-hustle',
+      'remote-data-entry-support-side-hustle',
       'online-tutoring-side-hustle',
       'video-editing-side-hustle',
     ],

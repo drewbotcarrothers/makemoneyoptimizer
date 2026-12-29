@@ -104,6 +104,10 @@ Every playbook belongs to one of 9 global categories:
 - Mobile Mechanic (Brakes, Oil & Diagnostics) Field Playbook: https://makemoneyoptimizer.com/side-hustles/mobile-mechanic-side-hustle/
 - Personal Training & Online Fitness Coaching Field Playbook: https://makemoneyoptimizer.com/side-hustles/personal-training-fitness-coaching-side-hustle/
 - Used Car Flipping Field Playbook: https://makemoneyoptimizer.com/side-hustles/used-car-flipping-side-hustle/
+- Snow Removal & Driveway Clearing Field Playbook: https://makemoneyoptimizer.com/side-hustles/snow-removal-side-hustle/
+- Home Bakery & Cottage Food Business Field Playbook: https://makemoneyoptimizer.com/side-hustles/home-bakery-cottage-food-side-hustle/
+- Remote Data Entry & Customer Support (Scam-Filtered) Field Playbook: https://makemoneyoptimizer.com/side-hustles/remote-data-entry-support-side-hustle/
+- Online Surveys & Cash-Back Apps (Reality Check) Field Playbook: https://makemoneyoptimizer.com/side-hustles/online-surveys-gpt-apps-side-hustle/
 
 ## Machine-readable feeds
 
