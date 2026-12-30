@@ -19,23 +19,23 @@ Why the October 2026 426-post burst got trapped at 11 indexed pages: Google trea
 
 | # | Category Slug | Category Name | Count | Live Now | Core Focus |
 |---|---|---|---:|---:|---|
-| 1 | `gig-apps` | Gig & Delivery Apps | 17 | 11 | DoorDash, Uber Eats, Instacart, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Medical Courier, Focus Groups & Mystery Shopping, Online Surveys & Cash-Back Apps, Shift Apps |
-| 2 | `local-services` | Local & Home Services | 33 | 12 | House cleaning, Airbnb turnover cleaning, dog walking, lawn care, snow removal, car detailing, handyman, pressure washing, house painting, mobile mechanic, real estate/drone photography, home bakery |
+| 1 | `gig-apps` | Gig & Delivery Apps | 17 | 12 | DoorDash, Uber Eats, Instacart, Shipt, Uber/Lyft, Amazon Flex, Spark, TaskRabbit, Rover, Medical Courier, Focus Groups & Mystery Shopping, Online Surveys & Cash-Back Apps |
+| 2 | `local-services` | Local & Home Services | 33 | 13 | House cleaning, Airbnb turnover cleaning, dog walking, lawn care, snow removal, car detailing, handyman, junk removal, pressure washing, house painting, mobile mechanic, real estate/drone photography, home bakery |
 | 3 | `freelancing` | Online Freelancing | 21 | 10 | Bookkeeping, writing, copywriting, web design, graphic design, personal training/coaching, remote data entry & support, VA, tutoring, video editing, ghostwriting |
-| 4 | `reselling-ecommerce` | Reselling & Ecommerce | 18 | 9 | Facebook Marketplace flipping, eBay, furniture/couch flipping, clothing resale (Poshmark/Depop/Vinted), Amazon FBA, POD, Whatnot live selling, dropshipping, used car flipping, sneakers |
+| 4 | `reselling-ecommerce` | Reselling & Ecommerce | 18 | 10 | Facebook Marketplace flipping, eBay, furniture/couch flipping, clothing resale, Amazon FBA, POD, Etsy handmade/3D printing, Whatnot live selling, dropshipping, used car flipping |
 | 5 | `digital-products` | Digital Products | 9 | 4 | Etsy printables, Amazon KDP, Notion templates, spreadsheet templates, courses, Canva kits, craft patterns |
 | 6 | `content-creators` | Content Creators | 8 | 5 | UGC creator, YouTube, faceless YouTube, Amazon Influencer, TikTok Shop affiliate, newsletters, SEO blogging |
-| 7 | `marketing-sales` | Marketing & Sales | 7 | 2 | Local SEO/GBP, social media management, paid ads, email/Klaviyo, affiliate marketing, remote closing |
+| 7 | `marketing-sales` | Marketing & Sales | 7 | 3 | Local SEO/GBP, paid ads (Google & Meta), social media management, email/Klaviyo, affiliate marketing, remote closing |
 | 8 | `tech-ai` | Tech & AI | 7 | 4 | AI automation (Zapier/Make/n8n), AI consulting/custom SMB tools, AI data annotation, Prolific/UserTesting, website care plans, micro-SaaS, 3D printing |
-| 9 | `asset-rentals` | Asset Rentals | 6 | 2 | Airbnb co-hosting, photo booth/bounce house/dumpster rentals, Turo car sharing, spare room/parking/storage, equipment rentals, vending machines |
+| 9 | `asset-rentals` | Asset Rentals | 6 | 3 | Airbnb co-hosting, Turo car sharing, photo booth/bounce house/dumpster rentals, spare room/parking/storage, equipment rentals, vending machines |
 
 Full sortable dataset with primary Reddit communities, startup cost bands, time-to-first-dollar, and wave assignments: [`content-planning/global-126-side-hustles.csv`](../content-planning/global-126-side-hustles.csv).
 
 ---
 
-## Rollout Waves (59 Live Global Flagships → 126 Playbooks · Wave 1 & Wave 2 100% Complete)
+## Rollout Waves (64 Live Global Playbooks → 126 Playbooks · Wave 3 In Progress)
 
-### Live Now — Wave 1 + Wave 2 Batches 1–11 (59 Playbooks, All Tier 1 Flagships Live)
+### Live Now — Wave 1 + Wave 2 (100% Complete) + Wave 3 Batch 1 (64 Playbooks, Every Hub Has 3+ Flagships)
 1. **DoorDash Delivery** (`/side-hustles/doordash-side-hustle/`) — `gig-apps`
 2. **House Cleaning** (`/side-hustles/house-cleaning-side-hustle/`) — `local-services`
 3. **Dog Walking & Pet Sitting** (`/side-hustles/dog-walking-side-hustle/`) — `local-services`
@@ -95,9 +95,14 @@ Full sortable dataset with primary Reddit communities, startup cost bands, time-
 57. **Home Bakery & Cottage Food Business** (`/side-hustles/home-bakery-cottage-food-side-hustle/`) — `local-services`
 58. **Remote Data Entry & Customer Support (Scam-Filtered)** (`/side-hustles/remote-data-entry-support-side-hustle/`) — `freelancing`
 59. **Online Surveys & Cash-Back Apps (Reality Check)** (`/side-hustles/online-surveys-gpt-apps-side-hustle/`) — `gig-apps`
+60. **Turo Car Sharing Host** (`/side-hustles/turo-host-side-hustle/`) — `asset-rentals`
+61. **Junk Removal & Hauling** (`/side-hustles/junk-removal-side-hustle/`) — `local-services`
+62. **Paid Ads Management (Google & Meta Ads)** (`/side-hustles/paid-ads-manager-side-hustle/`) — `marketing-sales`
+63. **Etsy Handmade, Laser & 3D Printing** (`/side-hustles/etsy-handmade-side-hustle/`) — `reselling-ecommerce`
+64. **Shipt Grocery Delivery** (`/side-hustles/shipt-shopper-side-hustle/`) — `gig-apps`
 
-### Next Up — Wave 3 High-Demand Expansion (34 Hustles · 3–5/Week)
-Shipt, Turo, On-Demand Shift Apps (Instawork/Shiftsmart), Catering Delivery Apps, Junk Removal, Window Cleaning, Holiday Light Installation, Pet Waste Removal, Moving Help, Furniture Assembly, Commercial Cleaning, Mobile Notary / Loan Signing, Dog Training & Mobile Pet Grooming, ESL Teaching, Proofreading, Resume Writing, Executive/LinkedIn Ghostwriting, Podcast Editing, Spreadsheet Consulting, Etsy Handmade / 3D Printing, Shopify Niche Stores, Book Flipping, Estate Sale Arbitrage, Sneaker Reselling, Online Courses, Canva Templates, Craft Patterns, Newsletters, SEO Blogging, Paid Ads Management, Klaviyo Email Retainers, Affiliate Marketing, Remote Sales Closing, Website Maintenance, Micro-SaaS, Spare Space Rentals.
+### Next Up — Wave 3 Remaining High-Demand Expansion (31 Hustles · 3–5/Week)
+On-Demand Shift Apps (Instawork/Shiftsmart), Catering Delivery Apps, Window Cleaning, Holiday Light Installation, Pet Waste Removal, Moving Help, Furniture Assembly, Commercial Cleaning, Mobile Notary / Loan Signing, Dog Training & Mobile Pet Grooming, ESL Teaching, Proofreading, Resume Writing, Executive/LinkedIn Ghostwriting, Podcast Editing, Spreadsheet Consulting, Shopify Niche Stores, Book Flipping, Estate Sale Arbitrage, Sneaker Reselling, Online Courses, Canva Templates, Craft Patterns, Newsletters, SEO Blogging, Klaviyo Email Retainers, Affiliate Marketing, Remote Sales Closing, Website Maintenance, Micro-SaaS, Spare Space Rentals.
 
 ### Waves 4 & 5 — Niche Winners & Long-Tail Completers (40 Hustles)
 Roadie, Grubhub, Gopuff, Gutter Cleaning, Trash Bin Cleaning, Carpet Cleaning, Pool Cleaning, Event Bartending, Sports Refereeing, Babysitting, House Sitting, Home Organization, Senior Tech Help, Mobile Bike Repair, Dryer Vent Cleaning, Voiceover, Translation, Pitch Deck Design, Fractional Ops, Transcription, Liquidation Pallets, Sports Cards/Collectibles, Craft Markets, Small Engine Flipping, Paid Communities, Stock Media, Podcasting, Cold Email Lead Gen, Equipment Rentals, Vending Machines, 3D Printing Services.

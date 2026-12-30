@@ -41,6 +41,7 @@ export const CATEGORIES: readonly Category[] = [
       'doordash-side-hustle',
       'uber-eats-side-hustle',
       'instacart-shopper-side-hustle',
+      'shipt-shopper-side-hustle',
       'rideshare-driving-side-hustle',
       'amazon-flex-side-hustle',
       'spark-driver-side-hustle',
@@ -57,13 +58,14 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Local & Home Services',
     emoji: '🏡',
     description:
-      'House cleaning, dog walking, lawn care, snow removal, handyman, car detailing, pressure washing, house painting, mobile mechanic, and home bakery routes.',
+      'House cleaning, dog walking, lawn care, snow removal, handyman, junk removal, car detailing, pressure washing, house painting, mobile mechanic, and home bakery.',
     intro:
       'Local services consistently deliver the highest real hourly pay for solo side hustlers ($35–$100+/hr) with low startup overhead and recurring clients. These playbooks distill proven pricing formulas, first-client scripts, and retention habits straight from experienced local operators.',
     popular: [
       'house-cleaning-side-hustle',
       'airbnb-turnover-cleaning-side-hustle',
       'handyman-side-hustle',
+      'junk-removal-side-hustle',
       'pressure-washing-side-hustle',
       'car-detailing-side-hustle',
       'house-painting-side-hustle',
@@ -103,7 +105,7 @@ export const CATEGORIES: readonly Category[] = [
     name: 'Reselling & Ecommerce',
     emoji: '📦',
     description:
-      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, Whatnot live selling, dropshipping, and car flipping.',
+      'Facebook Marketplace flipping, eBay reselling, couch & furniture flipping, clothing resale, Amazon FBA, print-on-demand, Etsy handmade/3D printing, Whatnot, and dropshipping.',
     intro:
       'Reselling turns underpriced local goods, thrift finds, and niche products into fast cash flow. These playbooks consolidate real reseller wisdom on fast-selling categories, sourcing alerts, photo & listing hacks, and the platform ban or return traps to avoid.',
     popular: [
@@ -113,6 +115,7 @@ export const CATEGORIES: readonly Category[] = [
       'clothing-resale-side-hustle',
       'amazon-fba-side-hustle',
       'print-on-demand-side-hustle',
+      'etsy-handmade-side-hustle',
       'whatnot-live-selling-side-hustle',
       'dropshipping-side-hustle',
       'used-car-flipping-side-hustle',
@@ -158,7 +161,7 @@ export const CATEGORIES: readonly Category[] = [
       'Social media management, local SEO, Google Business Profile optimization, paid ads, email retention retainers, affiliate marketing, and remote sales.',
     intro:
       'Small businesses gladly pay monthly retainers to anyone who reliably brings them leads or customers. These playbooks break down real client-acquisition angles, service deliverables, pricing tiers, and churn traps shared by solo marketers.',
-    popular: ['local-seo-side-hustle', 'social-media-manager-side-hustle'],
+    popular: ['local-seo-side-hustle', 'paid-ads-manager-side-hustle', 'social-media-manager-side-hustle'],
   },
   {
     slug: 'tech-ai',
@@ -185,6 +188,7 @@ export const CATEGORIES: readonly Category[] = [
       'Put underused space, vehicles, or gear to work — or manage other owners’ assets for a revenue share. These playbooks break down true depreciation, insurance gaps, occupancy math, and the operator habits that protect your ROI.',
     popular: [
       'airbnb-cohosting-side-hustle',
+      'turo-host-side-hustle',
       'event-photo-booth-dumpster-rentals-side-hustle',
     ],
   },
