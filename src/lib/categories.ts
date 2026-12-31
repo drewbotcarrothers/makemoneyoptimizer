@@ -67,6 +67,8 @@ export const CATEGORIES: readonly Category[] = [
       'handyman-side-hustle',
       'junk-removal-side-hustle',
       'pressure-washing-side-hustle',
+      'window-cleaning-side-hustle',
+      'notary-loan-signing-side-hustle',
       'car-detailing-side-hustle',
       'house-painting-side-hustle',
       'mobile-mechanic-side-hustle',
@@ -134,6 +136,7 @@ export const CATEGORIES: readonly Category[] = [
       'amazon-kdp-side-hustle',
       'notion-templates-side-hustle',
       'spreadsheet-templates-side-hustle',
+      'online-courses-side-hustle',
     ],
   },
   {
@@ -161,7 +164,12 @@ export const CATEGORIES: readonly Category[] = [
       'Social media management, local SEO, Google Business Profile optimization, paid ads, email retention retainers, affiliate marketing, and remote sales.',
     intro:
       'Small businesses gladly pay monthly retainers to anyone who reliably brings them leads or customers. These playbooks break down real client-acquisition angles, service deliverables, pricing tiers, and churn traps shared by solo marketers.',
-    popular: ['local-seo-side-hustle', 'paid-ads-manager-side-hustle', 'social-media-manager-side-hustle'],
+    popular: [
+      'local-seo-side-hustle',
+      'paid-ads-manager-side-hustle',
+      'email-marketing-side-hustle',
+      'social-media-manager-side-hustle',
+    ],
   },
   {
     slug: 'tech-ai',
@@ -189,6 +197,7 @@ export const CATEGORIES: readonly Category[] = [
     popular: [
       'airbnb-cohosting-side-hustle',
       'turo-host-side-hustle',
+      'rent-out-space-side-hustle',
       'event-photo-booth-dumpster-rentals-side-hustle',
     ],
   },

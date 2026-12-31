@@ -21,7 +21,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 20,Mobile Car Detailing,car-detailing-side-hustle,local-services,Tier 1 Flagship,$250-$1000,1-2 weeks,$45-$90/hr,r/AutoDetailing; r/sweatystartup,Wave 2 (Live)
 21,Pressure Washing & Soft Washing,pressure-washing-side-hustle,local-services,Tier 1 Flagship,$400-$1800,1-2 weeks,$60-$150/hr,r/pressurewashing; r/sweatystartup,Wave 2 (Live)
 22,Junk Removal & Hauling,junk-removal-side-hustle,local-services,Tier 1 Flagship,$100-$500 (with truck/trailer),1-2 weeks,$50-$120/hr,r/sweatystartup; r/junkremoval,Wave 3 (Live)
-23,Window Cleaning (Residential & Storefront),window-cleaning-side-hustle,local-services,Tier 2 High-Demand,$150-$400,1-2 weeks,$45-$90/hr,r/WindowCleaning; r/sweatystartup,Wave 3
+23,Window Cleaning (Residential & Storefront),window-cleaning-side-hustle,local-services,Tier 2 High-Demand,$150-$400,1-2 weeks,$45-$90/hr,r/WindowCleaning; r/sweatystartup,Wave 3 (Live)
 24,Holiday & Christmas Light Installation,christmas-light-installation-side-hustle,local-services,Tier 2 High-Demand,$300-$1500,1-2 weeks,$75-$150/hr seasonal,r/sweatystartup,Wave 3
 25,Pet Waste Removal (Pooper Scooper),pet-waste-removal-side-hustle,local-services,Tier 2 High-Demand,$75-$200,1-2 weeks,$40-$75/hr recurring,r/sweatystartup,Wave 3
 26,Moving Help & Furniture Loading,moving-help-side-hustle,local-services,Tier 2 High-Demand,$50-$200,Days,$35-$70/hr,r/sweatystartup; r/TaskRabbit,Wave 3
@@ -32,7 +32,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 31,Pool Cleaning & Maintenance,pool-cleaning-side-hustle,local-services,Tier 2 High-Demand,$300-$800,2-4 weeks,$45-$85/hr recurring,r/pools; r/sweatystartup,Wave 4
 32,Airbnb & Short-Term Rental Turnover Cleaning,airbnb-turnover-cleaning-side-hustle,local-services,Tier 1 Flagship,$100-$300,1-2 weeks,$40-$75/hr,r/sweatystartup; r/AirBnB,Wave 2 (Live)
 33,Commercial Office & Post-Construction Cleaning,commercial-cleaning-side-hustle,local-services,Tier 2 High-Demand,$200-$600,2-6 weeks,$1000-$5000/mo recurring,r/sweatystartup,Wave 3
-34,Mobile Notary & Loan Signing Agent,notary-loan-signing-side-hustle,local-services,Tier 2 High-Demand,$200-$600,2-6 weeks,$50-$150/signing,r/Notary,Wave 3
+34,Mobile Notary & Loan Signing Agent,notary-loan-signing-side-hustle,local-services,Tier 2 High-Demand,$200-$600,2-6 weeks,$50-$150/signing,r/Notary,Wave 3 (Live)
 35,Event Bartending & Catering Server,event-bartending-side-hustle,local-services,Tier 2 High-Demand,$50-$150,1-2 weeks,$25-$60/hr incl. tips,r/bartenders,Wave 4
 36,Youth Sports Refereeing & Officiating,sports-referee-side-hustle,local-services,Tier 2 High-Demand,$100-$250,2-4 weeks,$30-$70/game,r/referees; r/sidehustle,Wave 4
 37,Babysitting & Date-Night Nanny,babysitting-side-hustle,local-services,Tier 2 High-Demand,$0-$100,Days,$20-$35/hr,r/Nanny; r/sidehustle,Wave 4
@@ -77,7 +77,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 76,Notion Templates & Productivity Systems,notion-templates-side-hustle,digital-products,Tier 1 Flagship,$0-$50,1-3 months,$200-$3000/mo,r/Notion; r/SideProject,Wave 2 (Live)
 77,Amazon KDP Self-Publishing (Ebooks & Low-Content),amazon-kdp-side-hustle,digital-products,Tier 1 Flagship,$0-$150,1-3 months,$200-$3000+/mo,r/KDPLowContent; r/selfpublish,Wave 2 (Live)
 78,Spreadsheet Templates (Excel & Google Sheets),spreadsheet-templates-side-hustle,digital-products,Tier 1 Flagship,$0-$50,1-2 months,$300-$3000/mo,r/EtsySellers; r/excel,Wave 2 (Live)
-79,Mini Online Courses & Workshops,online-courses-side-hustle,digital-products,Tier 2 High-Demand,$0-$150,1-3 months,$500-$5000+/mo,r/OnlineCourses; r/Entrepreneur,Wave 3
+79,Mini Online Courses & Workshops,online-courses-side-hustle,digital-products,Tier 2 High-Demand,$0-$150,1-3 months,$500-$5000+/mo,r/OnlineCourses; r/Entrepreneur,Wave 3 (Live)
 80,Canva Templates & Social Media Kits,canva-templates-side-hustle,digital-products,Tier 2 High-Demand,$0-$15/mo,1-3 months,$200-$2000/mo,r/EtsySellers; r/canva,Wave 3
 81,Stock Photography, Video & Drone Footage,stock-media-side-hustle,digital-products,Tier 3 Niche,$0 (with gear),2-6 months,$100-$1000/mo,r/stockphotography,Wave 5
 82,Digital Craft Patterns (SVG, Crochet, Laser Files),craft-patterns-side-hustle,digital-products,Tier 2 High-Demand,$0-$50,1-3 months,$300-$3000/mo,r/EtsySellers; r/Laserengraving,Wave 3
@@ -93,7 +93,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 92,Social Media Management for Local Businesses,social-media-manager-side-hustle,marketing-sales,Tier 1 Flagship,$0-$100,2-6 weeks,$500-$1500/client/mo,r/SocialMediaMarketing; r/freelance,Wave 2 (Live)
 93,Local SEO & Google Business Profile Optimization,local-seo-side-hustle,marketing-sales,Tier 1 Flagship,$0-$150,2-6 weeks,$400-$1500/client/mo,r/LocalSEO; r/SEO,Wave 2 (Live)
 94,Paid Ads Management (Google & Meta Ads),paid-ads-manager-side-hustle,marketing-sales,Tier 1 Flagship,$0-$100,3-8 weeks,$750-$2500/client/mo,r/PPC; r/FacebookAds,Wave 3 (Live)
-95,Email Marketing & Klaviyo Retention Retainers,email-marketing-side-hustle,marketing-sales,Tier 2 High-Demand,$0-$50,3-8 weeks,$750-$2500/client/mo,r/emailmarketing; r/klaviyo,Wave 3
+95,Email Marketing & Klaviyo Retention Retainers,email-marketing-side-hustle,marketing-sales,Tier 2 High-Demand,$0-$50,3-8 weeks,$750-$2500/client/mo,r/emailmarketing; r/klaviyo,Wave 3 (Live)
 96,Affiliate Marketing (Content & Comparison),affiliate-marketing-side-hustle,marketing-sales,Tier 2 High-Demand,$50-$150,3-9 months,$300-$5000+/mo,r/Affiliatemarketing,Wave 3
 97,Remote Appointment Setting & Sales Closing,remote-sales-closing-side-hustle,marketing-sales,Tier 2 High-Demand,$0,2-6 weeks,$2000-$6000/mo commission,r/sales; r/RemoteJobs,Wave 3
 98,Cold Email & B2B Lead Generation,b2b-lead-generation-side-hustle,marketing-sales,Tier 2 High-Demand,$100-$300,3-8 weeks,$1000-$4000/client/mo,r/coldemail; r/agency,Wave 4
@@ -103,7 +103,7 @@ rank,hustle,slug,category,demand_tier,startup_cost,time_to_first_dollar,typical_
 102,Website Maintenance & Care Plans,website-maintenance-side-hustle,tech-ai,Tier 2 High-Demand,$0-$100,2-6 weeks,$75-$250/site/mo recurring,r/Wordpress; r/webdev,Wave 3
 103,Micro-SaaS & Niche Browser Extensions,micro-saas-side-hustle,tech-ai,Tier 2 High-Demand,$50-$300,2-6 months,$500-$10000+/mo,r/SideProject; r/microsaas; r/SaaS,Wave 3
 104,Airbnb & Short-Term Rental Co-Hosting,airbnb-cohosting-side-hustle,asset-rentals,Tier 1 Flagship,$0-$200,3-8 weeks,15%-25% of booking revenue,r/AirBnB; r/airbnb_hosts,Wave 2 (Live)
-105,Renting Out a Spare Room, Parking, or Storage (Neighbor),rent-out-space-side-hustle,asset-rentals,Tier 2 High-Demand,$0-$100,1-4 weeks,$100-$1000/mo,r/sidehustle; r/landlord,Wave 3
+105,Renting Out a Spare Room, Parking, or Storage (Neighbor),rent-out-space-side-hustle,asset-rentals,Tier 2 High-Demand,$0-$100,1-4 weeks,$100-$1000/mo,r/sidehustle; r/landlord,Wave 3 (Live)
 106,Camera, Audio & Party Equipment Rentals,equipment-rental-side-hustle,asset-rentals,Tier 2 High-Demand,$300-$2000,1-3 weeks,$300-$2000/mo,r/sweatystartup; r/videography,Wave 4
 107,Vending Machines & Micro-Markets,vending-machine-side-hustle,asset-rentals,Tier 2 High-Demand,$1500-$4000,1-2 months,$200-$600/mo per machine,r/vending,Wave 4
 108,3D Printing On-Demand & Prototype Services,3d-printing-side-hustle,tech-ai,Tier 2 High-Demand,$300-$900,2-4 weeks,$300-$2500/mo,r/3Dprintmything; r/3Dprinting,Wave 4
