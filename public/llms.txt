@@ -118,6 +118,11 @@ Every playbook belongs to one of 9 global categories:
 - Email Marketing & Klaviyo Retention Retainers Field Playbook: https://makemoneyoptimizer.com/side-hustles/email-marketing-side-hustle/
 - Renting Out a Spare Room, Parking, or Storage (Neighbor) Field Playbook: https://makemoneyoptimizer.com/side-hustles/rent-out-space-side-hustle/
 - Mini Online Courses & Workshops Field Playbook: https://makemoneyoptimizer.com/side-hustles/online-courses-side-hustle/
+- Pet Waste Removal (Pooper Scooper) Field Playbook: https://makemoneyoptimizer.com/side-hustles/pet-waste-removal-side-hustle/
+- On-Demand Shift Apps (Instawork, Shiftsmart & Wonolo) Field Playbook: https://makemoneyoptimizer.com/side-hustles/on-demand-shift-apps-side-hustle/
+- Niche Email Newsletter (Beehiiv vs Substack) Field Playbook: https://makemoneyoptimizer.com/side-hustles/newsletter-side-hustle/
+- Affiliate Marketing (Post-AI & SaaS) Field Playbook: https://makemoneyoptimizer.com/side-hustles/affiliate-marketing-side-hustle/
+- Micro-SaaS & Niche Browser Extensions Field Playbook: https://makemoneyoptimizer.com/side-hustles/micro-saas-side-hustle/
 
 ## Machine-readable feeds
 

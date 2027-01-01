@@ -1,0 +1,354 @@
+---
+title: "Micro-SaaS & Browser Extensions Playbook (2027): Real MRR"
+description: "Micro-SaaS and Chrome extension playbook with 2027 Stripe vs Paddle MoR fee math, Reddit validation tactics, 16 indie-founder tips, and 30-day plan."
+pubDate: 2027-01-01
+updatedDate: 2027-01-01
+category: tech-ai
+tags: [micro-saas, browser-extensions, indie-hacker, tech-ai, recurring-revenue, side-hustle]
+featured: true
+sample: false
+toc:
+  - { label: "Real 2027 MRR & Fee Math", href: "#pay" }
+  - { label: "16 Indie-Founder Tips", href: "#tips" }
+  - { label: "2027 Traps", href: "#traps" }
+  - { label: "30-Day Plan", href: "#30-day-plan" }
+  - { label: "Builder Stack", href: "#recommended-gear" }
+  - { label: "FAQ", href: "#faq" }
+  - { label: "Sources", href: "#sources" }
+howToSteps:
+  - name: "Days 1–5: Mine 1-Star Chrome Store, Shopify App & Subreddit Complaints for One Painful Workflow"
+    text: "Skip brainstorming 'cool AI apps.' Spend 5 days reading 1-star reviews on bloated incumbent tools and searching 'is there a tool for...' across r/bookkeeping, r/shopify, r/ecommerce, and r/sales until you find one narrow pain people already pay to solve."
+  - name: "Days 6–12: Validate With a 1-Page Landing Page, Demo GIF & 5 Pre-Launch Conversations"
+    text: "Build a crisp 1-page site explaining the single workflow fix, show a 30-second clickable mockup or Loom demo, and DM or reply to 20 users complaining about the problem to confirm at least 5 will pay $9–$49/month."
+  - name: "Days 13–21: Ship a Ruthlessly Narrow v1 MVP + Merchant-of-Record Billing (Paddle / Stripe)"
+    text: "Build ONLY the one core feature (a Chrome extension, Shopify micro-app, or lightweight web utility) for under $50/mo in hosting, and wire up Paddle (5% + $0.50 all-in global VAT/tax) or raw Stripe (2.9% + $0.30) before polishing settings pages."
+  - name: "Days 22–30: Launch Inside Ecosystem Marketplaces & High-Intent Community Threads"
+    text: "Publish to the Chrome Web Store / Shopify App Store with keyword-targeted titles, answer 5 high-intent Reddit/forum threads daily with genuine help (not spam), and onboard your first 10–25 paying users ($150–$1,000 MRR)."
+sources:
+  - title: "r/microsaas — Browser Extension to $7K MRR: Real Business Breakdown"
+    url: "https://www.reddit.com/r/microsaas/comments/1sgj9kp/browser_extension_to_7k_mrr_lessons_from_building/"
+    publisher: "Reddit (r/microsaas)"
+  - title: "r/microsaas — Reverse-Engineering 12 Micro-SaaS Tools Making $5K–$15K MRR"
+    url: "https://www.reddit.com/r/microsaas/comments/1shgykp/i_reverseengineered_12_microsaas_tools_making/"
+    publisher: "Reddit (r/microsaas)"
+  - title: "r/microsaas — Reaching $1,000 MRR in 5 Weeks by Commenting in Niche Threads"
+    url: "https://www.reddit.com/r/microsaas/comments/1r9u29z/i_made_1000mmr_in_5weeks_just_by_commenting/"
+    publisher: "Reddit (r/microsaas)"
+  - title: "Paddle vs Lemon Squeezy vs Stripe Managed Payments (2026–2027 MoR Fee Audit)"
+    url: "https://www.paritydeals.com/lemon-squeezy-vs-stripe-fees/"
+    publisher: "Paritydeals Billing Analysis"
+  - title: "Paddle Official — Merchant of Record All-In Pricing (5% + $0.50, Global Tax)"
+    url: "https://www.paddle.com/"
+    publisher: "Paddle Official"
+  - title: "LaunchSaaS — Micro-SaaS Opportunities Validated From 300+ Reddit & HN Threads"
+    url: "https://launchsaas.org/blog/micro-saas-ideas-validated-reddit"
+    publisher: "LaunchSaaS Research"
+---
+
+import StreetVerdict from '../../components/StreetVerdict.astro';
+import OperatorTips from '../../components/OperatorTips.astro';
+import RealityTraps from '../../components/RealityTraps.astro';
+import RecommendedTools from '../../components/RecommendedTools.astro';
+import CommunitySources from '../../components/CommunitySources.astro';
+import Faq from '../../components/Faq.astro';
+
+<StreetVerdict
+  verdict="The highest-leverage solo tech side hustle in 2027 — with 80%–92% gross margins and exit valuations of 3x–5x annual profit — but 90% of first-time builders make $0 because they code for 3 months in secret and ignore distribution. The micro-SaaS tools actually clearing $1,000–$10,000/mo MRR are boring, single-purpose Chrome extensions, Shopify/Slack plugins, and B2B workflow utilities priced at $15–$79/month that solve one annoying gap inside a giant ecosystem."
+  earningsRange="$0–$200 MRR (first 1–2 launches); $500–$3,000/mo MRR on a validated niche extension or micro-app; $5,000–$15,000+/mo MRR for top B2B tools"
+  startupCost="$50–$250 ($12 domain, $5 Chrome Web Store dev fee, $0–$30/mo hosting/DB, optional AI coding IDE subscription)"
+  timeToFirstDollar="3–10 weeks (1–2 weeks validation + 2–4 weeks narrow MVP + ecosystem/community launch)"
+  ceiling="$10,000+/mo solo MRR (or a $50,000–$300,000+ cash exit on Acquire.com / Flippa)"
+  bestFor="Developers, technical operators, and AI-assisted builders who enjoy shipping small utilities, talking directly to B2B users, and iterating on distribution rather than chasing venture capital."
+  skipIf="You need guaranteed cash this month, hate marketing/customer support, or want to build a giant 'all-in-one platform' before getting a single paying user."
+  topRule="Build inside an existing marketplace with built-in buyer search (Chrome Web Store, Shopify App Store, Notion/Figma/Slack) and charge B2B users $19–$49/month instead of fighting for $2.99 consumer impulse buys."
+  sourcesReviewed="r/microsaas & r/SideProject 2026–2027 MRR breakdowns · Paritydeals & Refgrow 2026–2027 MoR billing audits · Paddle official pricing · LaunchSaaS Reddit validation study"
+/>
+
+AI coding tools collapsed the cost of shipping a clean web app or Chrome extension from $15,000 down to a few weekends and under $50/month in hosting. That also created a brutal 2027 reality: **code is no longer the moat — distribution and picking a real, painful workflow are.**
+
+We cross-checked **2026–2027 `r/microsaas` and `r/SideProject` founder postmortems** ([$7K MRR Chrome Extension Breakdown](https://www.reddit.com/r/microsaas/comments/1sgj9kp/browser_extension_to_7k_mrr_lessons_from_building/), [12 Tools at $5K–$15K MRR](https://www.reddit.com/r/microsaas/comments/1shgykp/i_reverseengineered_12_microsaas_tools_making/)), **Merchant-of-Record billing audits covering Stripe's Lemon Squeezy transition** ([Paritydeals](https://www.paritydeals.com/lemon-squeezy-vs-stripe-fees/)), and **LaunchSaaS's Reddit validation research**. Here is the real MRR math and launch playbook.
+
+<h2 id="pay">How much do Micro-SaaS & Browser Extensions actually net in 2027?</h2>
+
+Because hosting and APIs cost $20–$150/month at small scale, **gross margins sit at 80%–92%** — the biggest hidden leak is **global sales tax / VAT compliance and payment processing**. Note a major 2026–2027 billing shift: Stripe acquired Lemon Squeezy and opened migration to **Stripe Managed Payments** (`~6.4% + $0.30` previewed), with Lemon Squeezy sunsetting March 31, 2027 ([Paritydeals](https://www.paritydeals.com/lemon-squeezy-vs-stripe-fees/)). Compare your real net margins below:
+
+| Micro-SaaS / Extension Stage (2027) | Pricing & Active Customers | Gross Monthly MRR | Hosting + AI API + Billing Fees | Realistic Solo Monthly Net |
+|---|---|---|---|---|
+| **Validated Niche Chrome Extension** | **$9/mo × 80 users** | **$720 MRR** | -$95 (Paddle 5%+$0.50 + $20 host) | **$625/mo** (~87% margin) |
+| **B2B Workflow Utility / Shopify App** | **$29/mo × 90 teams** | **$2,610 MRR** | -$290 (MoR fees + $110 API/DB) | **$2,320/mo** (~89% margin) |
+| **High-Retention Niche B2B Micro-SaaS** | **$49/mo × 150 accounts** | **$7,350 MRR** | -$780 (fees + infra + support tool) | **$6,570/mo** (~89% margin) |
+| **Exit Valuation (3x–4x Annual Profit)** | At $3,000/mo net profit | **$36,000/yr net** | Sold on Acquire.com / Flippa | **$108,000 – $144,000** lump sum |
+
+**Want faster cash flow while building your product?** Many indie developers fund their micro-SaaS runway with [AI Consulting & Custom SMB Tools](/side-hustles/ai-consulting-vibe-coding-side-hustle/) or [AI & Workflow Automation Retainers](/side-hustles/ai-automation-side-hustle/) — and then productize the exact script clients keep paying them to build.
+
+<OperatorTips
+  id="tips"
+  heading="16 Proven Micro-SaaS & Browser Extension Tips From $5K–$15K MRR Founders"
+  intro="Synthesized from r/microsaas, r/SideProject, and indie-founder billing audits — grouped by idea validation, ecosystem distribution, pricing & MoR billing, and retention."
+  tips={[
+    {
+      group: "Idea Validation & Narrow Scope",
+      title: "Mine 1-star reviews of bloated $200/mo SaaS tools & build the 1 feature users actually want",
+      detail: "Reverse-engineering 12 micro-SaaS tools doing $5K–$15K MRR shows a clear pattern: they don't invent new categories. They peel off ONE annoying workflow from HubSpot, Shopify, Jira, or Gmail and sell it cleanly for $19–$39/mo.",
+      impact: "Instant pre-validated buyer demand",
+      source: "r/microsaas $5K–$15K reverse-engineering study",
+    },
+    {
+      group: "Idea Validation & Narrow Scope",
+      title: "Build 'Intelligence & Export Layers' on top of platforms people live in 6 hours a day",
+      detail: "Chrome extensions that enhance ChatGPT, LinkedIn, Gmail, Google Sheets, Amazon Seller Central, or Jira enjoy natural daily usage and low churn because users never have to remember to open a separate tab.",
+      impact: "2x higher daily retention than standalone apps",
+      source: "r/microsaas $7K MRR extension breakdown",
+    },
+    {
+      group: "Idea Validation & Narrow Scope",
+      title: "Cap your v1 build at 14–21 days — if it takes 4 months, your scope is too big",
+      detail: "The #1 killer on r/SideProject is spending 4 months coding auth, dark mode, and team roles for an idea nobody wants. Ship ONE working workflow in 2–3 weeks and let paying customers tell you what to build next.",
+      impact: "5x more shots on goal per year",
+      source: "r/SideProject founder consensus",
+    },
+    {
+      group: "Idea Validation & Narrow Scope",
+      title: "Productize a custom tool a freelance client already paid you $1,500+ to build",
+      detail: "If one bookkeeping firm, real estate broker, or Shopify store paid you to build a custom scraper, PDF parser, or dashboard, 500 other companies in that exact industry have the exact same pain.",
+      impact: "Near-zero market validation risk",
+      source: "Indie hacker productization playbook",
+    },
+    {
+      group: "Ecosystem Distribution & Early Users",
+      title: "Publish inside marketplaces with built-in search intent (Chrome Store, Shopify, Atlassian, Slack)",
+      detail: "Getting strangers from X or Product Hunt to visit a cold domain is brutal. Putting your exact keyword in a Chrome Web Store or Shopify App Store listing brings free, high-intent installers every single day.",
+      impact: "Free compounding organic installs",
+      source: "r/microsaas distribution consensus",
+    },
+    {
+      group: "Ecosystem Distribution & Early Users",
+      title: "Win your first $1,000 MRR by replying helpfully inside high-intent subreddit threads within 60 minutes",
+      detail: "Founders on r/microsaas report hitting $1,000 MRR in 5 weeks without paid ads by monitoring niche B2B subreddits (e.g., r/Bookkeeping, r/shopify, r/ecommerce), giving a genuinely helpful answer first, and mentioning their tool only when directly relevant.",
+      impact: "First 20–50 paying users for $0 ad spend",
+      source: "r/microsaas $1K MRR commenting case study",
+    },
+    {
+      group: "Ecosystem Distribution & Early Users",
+      title: "Build 2–3 free mini web tools on your marketing domain to feed organic SEO into your paid SaaS",
+      detail: "A free browser-based formatter, calculator, or validator ranks far faster than generic blog posts and funnels high-intent users directly into your $19–$49/month paid micro-SaaS.",
+      impact: "Compounding free top-of-funnel signups",
+      source: "Indie SaaS programmatic SEO playbook",
+    },
+    {
+      group: "Ecosystem Distribution & Early Users",
+      title: "Skip Product Hunt as a growth plan — treat it as a 1-day backlink, not a business",
+      detail: "Product Hunt traffic consists mostly of other makers who rarely convert into long-term B2B subscribers. Spend 80% of your launch energy where your actual buyers hang out (industry forums, YouTube tutorials, App Store SEO).",
+      impact: "Prevents post-launch traffic cliff",
+      source: "r/SaaS & r/microsaas consensus",
+    },
+    {
+      group: "Pricing, Billing & Merchant of Record (2027)",
+      title: "Use a Merchant of Record (Paddle or Polar) if selling globally — avoid DIY EU/UK VAT nightmares",
+      detail: "Raw Stripe (2.9% + $0.30) leaves YOU legally responsible for registering and remitting VAT/GST in dozens of countries once you sell globally. Paddle (5% + $0.50 all-in) acts as the legal seller and handles global tax compliance automatically.",
+      impact: "Eliminates cross-border tax audit risk",
+      source: "Paritydeals & APIScout 2026–2027 MoR audits",
+    },
+    {
+      group: "Pricing, Billing & Merchant of Record (2027)",
+      title: "Do NOT build new billing on Lemon Squeezy — migrate to Paddle or Stripe Managed Payments",
+      detail: "Following Stripe's acquisition of Lemon Squeezy, merchants are being migrated to Stripe Managed Payments (with Lemon Squeezy sunsetting March 31, 2027). Start directly on Paddle (5% + $0.50 all-in) or Stripe so you don't rewrite billing twice.",
+      impact: "Avoids forced billing migration headaches",
+      source: "SoloBuild & Paritydeals 2026–2027 reports",
+    },
+    {
+      group: "Pricing, Billing & Merchant of Record (2027)",
+      title: "Charge $19–$49/mo for B2B tools — $4.99/mo consumer plans require 10x the support for 1/10th the cash",
+      detail: "Hitting $2,000 MRR at $5/mo requires 400 picky consumer users. Hitting $2,000 MRR at $39/mo takes just 52 small businesses who expense your tool on a company card and barely churn.",
+      impact: "10x fewer customers needed for $2k MRR",
+      source: "r/microsaas pricing consensus",
+    },
+    {
+      group: "Pricing, Billing & Merchant of Record (2027)",
+      title: "Offer a usage-capped Free Tier or 7-day trial — NEVER unlimited free access",
+      detail: "An unlimited free plan attracts thousands of non-buyers who eat your API bill and support inbox. Gate the real value (e.g., 5 free exports/month, unlimited on Pro) so active users naturally hit the paywall.",
+      impact: "3%–8% free-to-paid conversion rate",
+      source: "Chrome extension SaaS benchmarks",
+    },
+    {
+      group: "Retention, Stability & Solo Ops",
+      title: "Keep your tech stack dead simple and under $50/month until $2,000 MRR",
+      detail: "Skip Kubernetes and microservices. A boring monolith (Next.js/Astro + Postgres/Supabase + Cloudflare/Vercel/VPS) costs $5–$35/month and lets one solo builder fix bugs in 10 minutes instead of debugging DevOps.",
+      impact: "90%+ profit margins & fast iteration",
+      source: "Solo founder tech stack consensus",
+    },
+    {
+      group: "Retention, Stability & Solo Ops",
+      title: "Add an automated 1-question cancellation survey on the Cancel button",
+      detail: "When a user clicks Cancel, ask 'What made you leave? (Too expensive / Missing feature / Solved my need / Bug)' and offer a 1-click 50%-off 2-month pause. Saves 15%–25% of churn and hands you your exact roadmap.",
+      impact: "Cuts monthly churn 15%–25%",
+      source: "Paddle churn-reduction benchmarks",
+    },
+    {
+      group: "Retention, Stability & Solo Ops",
+      title: "Avoid scraping brittle DOM selectors on platforms that break weekly without a fallback",
+      detail: "Browser extensions that hook into LinkedIn, X, or ChatGPT UIs will break whenever those sites push CSS updates. Build resilient selectors, automated daily health checks, and fast Manifest V3 patches.",
+      impact: "Prevents 1-star review storms after host updates",
+      source: "Veteran Chrome extension developers",
+    },
+    {
+      group: "Retention, Stability & Solo Ops",
+      title: "Keep clean P&Ls from Month 1 so you can sell the app for 3x–5x annual profit later",
+      detail: "A clean, low-touch micro-SaaS making $2,500/month net with 12+ months of Stripe/Paddle history and documented code can sell for $90,000–$150,000 cash on Acquire.com — turning a side hustle into a down payment.",
+      impact: "Unlocks a 6-figure exit option",
+      source: "Micro-SaaS acquisition market benchmarks",
+    },
+  ]}
+/>
+
+<RealityTraps
+  id="traps"
+  heading="4 Micro-SaaS & Extension Traps That Kill Solo Builders"
+  traps={[
+    {
+      trap: "Building a thin 'ChatGPT wrapper' with zero proprietary workflow or distribution",
+      whyItHurts: "Generic AI prompt wrappers face brutal 20%–35% monthly churn and get wiped out every time OpenAI, Anthropic, or Google ships a native feature update.",
+      fix: "Embed inside a specific B2B workflow (Shopify, Chrome, QuickBooks, Slack) where users pay for automation, integrations, and time saved — not just a chat box.",
+    },
+    {
+      trap: "Ignoring AI API rate limits and runaway token bills on flat-rate plans",
+      whyItHurts: "Offering 'Unlimited AI usage for $19/month' invites power users and scrapers to burn $80/month of LLM API credits on a $19 subscription.",
+      fix: "Always attach clear monthly credit/action limits (e.g., 500 runs/mo on Starter, 2,500 on Pro) and cache repetitive API calls.",
+    },
+    {
+      trap: "Launching on raw Stripe globally without understanding VAT/sales tax thresholds",
+      whyItHurts: "Once you sell software subscriptions across the EU, UK, Canada, and US states, DIY tax filing costs thousands in accounting fees.",
+      fix: "Use a Merchant of Record like Paddle (5% + $0.50 all-in) from day one if you plan to sell globally to international customers.",
+    },
+    {
+      trap: "Giving up on your first $50/mo app instead of iterating distribution for 90 days",
+      whyItHurts: "Going from $0 to $50 MRR proves someone will pull out a credit card. Abandoning it for a shiny new idea resets your SEO, App Store reviews, and trust back to zero.",
+      fix: "Once 3–5 strangers pay for your tool, spend 60–90 days talking to those users, sharpening onboarding, and scaling the exact channel that brought them in.",
+    },
+  ]}
+/>
+
+<h2 id="30-day-plan">Your 30-Day Micro-SaaS & Browser Extension Launch Plan</h2>
+
+1. **Days 1–5 (Pain Mining):** Spend 2 hours/day reading 1-star reviews in the Chrome Web Store, Shopify App Store, and niche B2B subreddits. Pick ONE narrow, recurring workflow complaint that businesses already spend money to fix.
+2. **Days 6–12 (Validation & Stack):** Register a clean domain (~$12), put up a 1-page landing page with a clickable mockup or [Loom](/side-hustles/micro-saas-side-hustle/#recommended-gear) demo, and confirm at least 5 target users want early access at $15–$49/month.
+3. **Days 13–21 (Narrow MVP + Billing):** Code ONLY the single core feature (skip dark mode, complex admin panels, and 10 integrations). Wire up Paddle (or Stripe) with a clear usage-capped Free/Trial tier and deploy on a low-cost stack.
+4. **Days 22–30 (Marketplace & Community Launch):** Submit to the Chrome Web Store ($5 one-time fee) or ecosystem marketplace with keyword-rich screenshots, answer 5 relevant community threads daily, and onboard your first 10 paying users to refine the product.
+
+<RecommendedTools
+  id="recommended-gear"
+  heading="Recommended Micro-SaaS & Extension Builder Stack"
+  intro="Keep fixed monthly burn under $50/month while validating your first $1,000 MRR — spend money on tools that save engineering time or eliminate compliance headaches."
+  items={[
+    {
+      name: "Namecheap (Fast Domain Registration for Micro-SaaS Landing Pages)",
+      category: "Domain & DNS",
+      price: "~$11–$14/year",
+      why: "Grab clean `.com` or `.io` domains with free privacy protection for each micro-SaaS or free lead-gen tool you test.",
+      program: "namecheap",
+      linkLabel: "Register a domain on Namecheap",
+    },
+    {
+      name: "Hostinger (Low-Cost VPS & Static Hosting for Side Projects)",
+      category: "Hosting / VPS",
+      price: "~$4–$10/mo",
+      why: "Run lightweight Node/Python backends, cron jobs, or marketing landing pages for pennies instead of burning $100+/mo on over-engineered cloud bills.",
+      program: "hostinger",
+      linkLabel: "Explore Hostinger VPS",
+    },
+    {
+      name: "Loom (60-Second Interactive Product Demos & Support Replies)",
+      category: "Demos & Onboarding",
+      price: "Free / Starter plan",
+      why: "Embedding a crisp 60-second Loom walkthrough at the top of your landing page and Chrome Store listing lifts trial signups dramatically.",
+      program: "loom",
+      linkLabel: "Record demos with Loom",
+    },
+    {
+      name: "Notion (Public Roadmap, Changelog & Bug-Triage Hub)",
+      category: "Product Ops",
+      price: "Free starter plan",
+      why: "Publish a clean public changelog and help docs in 20 minutes so early B2B buyers see your micro-SaaS is actively maintained.",
+      program: "notion",
+      linkLabel: "Build docs in Notion",
+    },
+    {
+      name: "Wave Accounting (Free Bookkeeping for Indie Software Revenue)",
+      category: "Accounting",
+      price: "$0/mo starter plan",
+      why: "Track Paddle/Stripe payouts, API bills, and contractor expenses cleanly from Day 1 so your P&L is exit-ready if you ever sell on Acquire.com.",
+      program: "wave",
+      linkLabel: "Track P&L free with Wave",
+    },
+  ]}
+/>
+
+<Faq
+  id="faq"
+  heading="Micro-SaaS & Browser Extensions FAQ"
+  items={[
+    {
+      question: "How much can a solo micro-SaaS or Chrome extension realistically make?",
+      answer: "Most first-time launches make $0–$200/month due to weak distribution, while validated niche B2B extensions and workflow utilities commonly reach $1,000–$7,000/month MRR at 80%–90% profit margins — and can later sell for 3x–4x annual net profit.",
+    },
+    {
+      question: "Should I use Stripe, Paddle, or Lemon Squeezy in 2027?",
+      answer: "Avoid starting new projects on Lemon Squeezy, as Stripe acquired it and is migrating merchants to Stripe Managed Payments (with Lemon Squeezy shutting down March 31, 2027). Choose Paddle (5% + $0.50 all-in) if you want a Merchant of Record to handle global VAT/sales tax automatically, or raw Stripe (2.9% + $0.30) if you primarily sell in one domestic market and handle your own tax filings.",
+    },
+    {
+      question: "Can non-coders build a profitable micro-SaaS with AI coding tools in 2027?",
+      answer: "Yes for simple Chrome extensions, Shopify micro-apps, and lightweight SaaS utilities — provided you still learn basic security, authentication, rate-limiting, and billing webhooks so you don't leak user data or blow up your API bill.",
+    },
+    {
+      question: "How much does it cost to publish a Chrome extension?",
+      answer: "Google charges a one-time $5 developer registration fee to publish extensions on the Chrome Web Store. Combined with a $12 domain and free/low-cost serverless hosting, you can launch a commercial extension for under $50.",
+    },
+    {
+      question: "What makes a micro-SaaS idea 'boring' enough to succeed?",
+      answer: "Boring winners solve repetitive B2B admin, data-export, compliance, or reporting tasks inside big ecosystems (Shopify, QuickBooks, Gmail, LinkedIn, Jira, Slack) where a $29/month subscription saves a business owner 3+ hours every month.",
+    },
+  ]}
+/>
+
+<CommunitySources
+  id="sources"
+  heading="Verified Sources & Operator Consensus"
+  items={[
+    {
+      label: "r/microsaas — Browser Extension to $7K MRR Real Breakdown",
+      url: "https://www.reddit.com/r/microsaas/comments/1sgj9kp/browser_extension_to_7k_mrr_lessons_from_building/",
+      platform: "Reddit Community",
+      takeaway: "Solo founder breakdown showing how embedding a paid extension inside a daily-use web app drives high organic retention.",
+    },
+    {
+      label: "r/microsaas — Reverse-Engineering 12 Micro-SaaS Tools at $5K–$15K MRR",
+      url: "https://www.reddit.com/r/microsaas/comments/1shgykp/i_reverseengineered_12_microsaas_tools_making/",
+      platform: "Reddit Community",
+      takeaway: "Identifies the shared traits of profitable micro-SaaS apps: mining competitor 1-star reviews, narrow single-workflow scope, and B2B pricing.",
+    },
+    {
+      label: "r/microsaas — Reaching $1,000 MRR in 5 Weeks via Niche Commenting",
+      url: "https://www.reddit.com/r/microsaas/comments/1r9u29z/i_made_1000mmr_in_5weeks_just_by_commenting/",
+      platform: "Reddit Community",
+      takeaway: "Demonstrates zero-ad-spend customer acquisition by answering high-intent problem threads in target subreddits.",
+    },
+    {
+      label: "Paritydeals — 2026–2027 Stripe vs Lemon Squeezy vs Paddle MoR Fee Audit",
+      url: "https://www.paritydeals.com/lemon-squeezy-vs-stripe-fees/",
+      platform: "Billing Analysis",
+      takeaway: "Documents Stripe's migration of Lemon Squeezy merchants to Stripe Managed Payments (~6.4% + $0.30 previewed) vs. Paddle's 5% + $0.50 all-in MoR rate.",
+    },
+    {
+      label: "Paddle Official — Merchant of Record Pricing & Global Tax Compliance",
+      url: "https://www.paddle.com/",
+      platform: "Official Platform Docs",
+      takeaway: "Confirms Paddle's all-in Merchant of Record model covering global VAT/sales tax collection and remittance across 200+ jurisdictions.",
+    },
+    {
+      label: "LaunchSaaS — 10 Micro-SaaS Ideas Validated From 300+ Reddit & HN Threads",
+      url: "https://launchsaas.org/blog/micro-saas-ideas-validated-reddit",
+      platform: "Operator Research",
+      takeaway: "Shows how systematic subreddit pain-mining uncovers $99–$499/mo B2B micro-SaaS niches with clear 6-week MVP paths.",
+    },
+  ]}
+/>
