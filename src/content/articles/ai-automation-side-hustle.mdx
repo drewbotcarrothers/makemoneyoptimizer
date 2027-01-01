@@ -2,8 +2,8 @@
 title: "AI & Workflow Automation Playbook: n8n, Make & Zapier"
 description: "AI workflow automation playbook from r/n8n & 2026 pricing data: Zapier vs Make vs n8n costs, $1k–$5k SMB builds, maintenance retainers, and license traps."
 pubDate: 2026-12-14
-updatedDate: 2026-12-14
-updateNote: "Built from Oct 2026 Zapier vs Make vs n8n cost benchmarks, n8n Sustainable Use License docs, and r/n8n, r/automation & r/smallbusiness threads."
+updatedDate: 2027-01-01
+updateNote: "Corrected the n8n Pro execution limit to 10,000 per month based on n8n pricing in January 2027"
 category: tech-ai
 tags: [ai-automation, n8n, make, zapier, tech-ai, high-hourly]
 featured: true
@@ -26,6 +26,9 @@ howToSteps:
   - name: "Week 4: Deploy on the Client's Own Account & Attach a Monitoring Retainer"
     text: "Build inside the client's own Make/Zapier/n8n account (respecting n8n licensing), document every node, add Slack/email failure alerts, and attach a $300–$750/mo maintenance and optimization retainer."
 sources:
+  - title: "n8n Plans and Pricing"
+    url: "https://n8n.io/pricing/"
+    publisher: "n8n"
   - title: "Make vs n8n vs Zapier Pricing 2026: Real Workload Cost Benchmarks"
     url: "https://droidcrunch.com/automation-platform-pricing/"
     publisher: "DroidCrunch (Oct 2026)"
@@ -192,7 +195,7 @@ Each platform bills a completely different unit — and picking the wrong one ca
     {
       group: "Retainers & Smart Scaling",
       title: "Watch n8n's plan-tier cliffs and execution timeout limits before quoting",
-      detail: "October 2026 testing highlights a sneaky n8n Cloud quirk: Starter (€20/mo) caps at 2,500 executions AND stops any single run after 5 minutes, while Pro (€50/mo) raises timeouts to 40 minutes and 50,000 executions. Always check batch runtime before picking a client's tier.",
+      detail: "October 2026 testing highlights a sneaky n8n Cloud quirk: Starter (€20/mo) caps at 2,500 executions AND stops any single run after 5 minutes, while Pro (€50/mo, billed annually) raises the timeout to 40 minutes and, as of January 2027, includes 10,000 workflow executions a month (n8n pricing). Always check batch runtime before picking a client's tier.",
       impact: "Prevents mid-run timeouts",
       source: "DroidCrunch Oct 2026 platform analysis",
     },
